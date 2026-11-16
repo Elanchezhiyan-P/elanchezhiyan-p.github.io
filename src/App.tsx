@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import { HashRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { Layout } from "./components/Layout";
 import { PageTransition } from "./components/PageTransition";
@@ -11,10 +11,10 @@ import { lazy, Suspense } from "react";
 const Index = lazy(() => import("./pages/Index"));
 const About = lazy(() => import("./pages/About"));
 const Projects = lazy(() => import("./pages/Projects"));
+const Services = lazy(() => import("./pages/Services"));
 const Blog = lazy(() => import("./pages/Blog"));
 const Testimonials = lazy(() => import("./pages/Testimonials"));
 const Contact = lazy(() => import("./pages/Contact"));
-const Book = lazy(() => import("./pages/Book"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 import { useEffect } from "react";
 import { calculateYearsOfExperience } from "@/utils/dateUtils";
@@ -53,6 +53,11 @@ const DynamicMeta = () => {
       description = `Explore projects by Elanchezhiyan P, showcasing ${yearsOfExperience}+ years of software development expertise in .NET, Azure, React, and cloud solutions.`;
       keywords =
         "Elanchezhiyan P Projects, .NET Projects, Azure Projects, React Projects, Software Development Portfolio, Cloud Solutions, Web Applications, Mobile Apps, API Development";
+    } else if (pathname === "/services") {
+      title = `Software Development Services | Elanchezhiyan P - .NET, APIs & Cloud`;
+      description = `Hire Elanchezhiyan P for custom web apps, API integration, database optimization, cloud deployment and application maintenance. ${yearsOfExperience}+ years of experience.`;
+      keywords =
+        "Software Development Services, .NET Development Services, API Integration, Cloud Deployment, Hire .NET Developer, Freelance Developer India";
     } else if (pathname === "/blog") {
       title = `Blog & Articles | Elanchezhiyan P - Tech Insights & Development Tips`;
       description = `Read blog articles by Elanchezhiyan P on .NET, Azure, software engineering best practices, and modern development techniques.`;
@@ -249,10 +254,11 @@ const App = () => {
                     <Route path="/" element={<Index />} />
                     <Route path="/about" element={<About />} />
                     <Route path="/projects" element={<Projects />} />
+                    <Route path="/services" element={<Services />} />
                     <Route path="/blog" element={<Blog />} />
                     <Route path="/testimonials" element={<Testimonials />} />
                     <Route path="/contact" element={<Contact />} />
-                    <Route path="/book" element={<Book />} />
+                    <Route path="/book" element={<Navigate to="/services" replace />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </PageTransition>

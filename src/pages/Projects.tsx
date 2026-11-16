@@ -24,6 +24,7 @@ import InvoicePilotImage from "@/assets/project/invoice-pdf-image.png";
 import GoHighLevelImage from "@/assets/project/GoHighLevelImage.png";
 import AnjaneyasAssociatesImage from "@/assets/project/anjaneyasassociates.png";
 import ChatbotPdfImage from "@/assets/project/chatbot-pdf.png";
+import TessaImage from "@/assets/project/tessa-windows-assistant.svg";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -51,6 +52,7 @@ const Projects = () => {
     ghl: GoHighLevelImage,
     "anjaneyas-associates": AnjaneyasAssociatesImage,
     "chatbot-pdf": ChatbotPdfImage,
+    "tessa-windows-assistant": TessaImage,
   };
 
   const [filter, setFilter] = useState("all");
@@ -153,13 +155,19 @@ const Projects = () => {
               </div>
             )}
             <div className="relative overflow-hidden aspect-video">
-              <img
-                src={imageMap[project.id]}
-                alt={project.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                loading="lazy"
-                decoding="async"
-              />
+              {imageMap[project.id] ? (
+                <img
+                  src={imageMap[project.id]}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-600 to-purple-600 text-white text-3xl font-bold">
+                  {project.title.charAt(0)}
+                </div>
+              )}
               <div className="absolute inset-0 border-2 border-transparent group-hover:border-t-blue-500 group-hover:border-l-blue-500 theme-green:group-hover:border-t-green-500 theme-green:group-hover:border-l-green-500 transition-all duration-300" />
             </div>
 

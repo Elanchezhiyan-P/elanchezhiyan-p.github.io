@@ -219,15 +219,33 @@ export const ParticleBackground: React.FC = () => {
       ctx.fill();
     };
 
+    // Cards: anything explicitly marked, plus any rounded container that has a
+    // card-like surface (white/gradient/card background plus border or shadow).
+    const CARD_SELECTOR = [
+      "[data-particle-mask]",
+      '[class*="rounded-"][class*="bg-white"][class*="shadow"]',
+      '[class*="rounded-"][class*="bg-white"][class*="border"]',
+      '[class*="rounded-"][class*="bg-gradient"][class*="shadow"]',
+      '[class*="rounded-"][class*="bg-gradient"][class*="border"]',
+      '[class*="rounded-"][class*="bg-card"]',
+    ].join(",");
+    let maskedEls: HTMLElement[] = [];
+    let maskFrame = 0;
+
     const maskParticlesOverCards = () => {
-      const masked = document.querySelectorAll<HTMLElement>(
-        "[data-particle-mask]"
-      );
-      if (!masked.length) return;
+      // Re-scan the DOM only every ~30 frames; rects are read every frame.
+      if (maskFrame++ % 30 === 0) {
+        maskedEls = Array.from(
+          document.querySelectorAll<HTMLElement>(CARD_SELECTOR)
+        ).filter((el) => el.offsetWidth >= 80 && el.offsetHeight >= 40);
+      }
+      if (!maskedEls.length) return;
       ctx.save();
       ctx.globalCompositeOperation = "destination-out";
-      masked.forEach((el) => {
+      maskedEls.forEach((el) => {
+        if (!el.isConnected) return;
         const rect = el.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
         const computed = window.getComputedStyle(el);
         const radius = parseFloat((computed.borderRadius as string) || "16");
         drawRoundedRect(

@@ -475,5 +475,36 @@
     ],
     "technicalImplementation": "Developed using Groq, FAISS & LangChain. The frontend is built with modern HTML5, CSS3, and JavaScript to ensure responsive design across all devices. The system is designed to handle client inquiries, service requests, and provide comprehensive information about insurance and tax services.",
     "projectType": "Web Application"
+  },
+  {
+    "id": "tessa-windows-assistant",
+    "title": "Tessa – AI Companion for Windows",
+    "description": "A free, open-source desktop AI companion for Windows. Talk or type, run PowerShell with approval, set reminders delivered by animated characters. Works with Gemini, Claude, OpenAI-compatible services or local models (Ollama/Qwen).",
+    "image": "tessa-windows-assistant",
+    "technologies": [
+      "C#",
+      ".NET",
+      "WPF",
+      "PowerShell",
+      "Python",
+      "Gemini",
+      "Ollama",
+      "Inno Setup"
+    ],
+    "links": {
+      "github": "https://github.com/Elanchezhiyan-P/tessa-windows-assistant"
+    },
+    "type": "personal",
+    "featured": false,
+    "keyFeatures": [
+      "Ask about your PC in plain language; PowerShell runs with Allow/Deny approval for anything that changes state",
+      "Offline reminders, recurring reminders and timers delivered by animated characters",
+      "Agent mode with editable, saveable and schedulable plans",
+      "Works with Gemini, Claude, OpenAI-compatible services or fully local models",
+      "Document search, clipboard helpers, screen text capture and PC care tools",
+      "Local database for chats, memory and reminders; backup and restore"
+    ],
+    "technicalImplementation": "Native Windows desktop app built with C# and WPF, with PowerShell integration for system tasks and an Inno Setup installer. Supports multiple LLM back ends (Gemini, Claude, OpenAI-compatible APIs, Ollama/LM Studio) with streaming replies, and keeps chat history, memory and reminders in a local database. Risky actions always require explicit user approval.",
+    "projectType": "Desktop Application"
   }
 ]
