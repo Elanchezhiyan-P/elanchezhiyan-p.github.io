@@ -1,22 +1,19 @@
+import { SplitReveal } from "@/components/SplitReveal";
 import React, { useState } from "react";
 import {
   ArrowRight,
   Boxes,
   Check,
   Cloud,
-  Cog,
   Database,
   Github,
   Linkedin,
   Mail,
   Plug,
   Send,
-  Wrench,
   Clock,
-  ShieldCheck,
-  Code2,
   Sparkles,
-  KanbanSquare,
+  HeartPulse,
 } from "lucide-react";
 import emailjs from "emailjs-com";
 import { Button } from "@/components/ui/button";
@@ -38,13 +35,14 @@ const GITHUB = "https://github.com/Elanchezhiyan-P";
 const services = [
   {
     icon: Boxes,
-    title: "Custom Web Application Development",
-    description: "Business applications tailored to specific workflows.",
+    title: "Custom Web Applications",
+    description: "Business applications tailored to your workflows, built and kept healthy.",
     items: [
-      "ASP.NET Core applications",
-      "React and Next.js applications",
-      "Admin dashboards",
-      "Business management systems",
+      ".NET, ASP.NET Core and React / Next.js applications",
+      "Admin dashboards and business management systems",
+      "PHP and ColdFusion websites and portals",
+      "Maintenance, bug fixing and performance tuning",
+      "Legacy .NET modernization and refactoring",
     ],
   },
   {
@@ -52,107 +50,57 @@ const services = [
     title: "API Development & Integration",
     description: "Connect applications and services through secure, reliable APIs.",
     items: [
-      "REST API development",
-      "Third-party API integration",
-      "Payment gateway integration",
-      "Authentication and authorization",
-      "Webhooks",
+      "REST API development with Swagger documentation",
+      "Payment gateway integration (Stripe and others)",
+      "CRM and enterprise integrations: NetSuite, HubSpot, ServiceNow, ConnectWise",
+      "Authentication, SSO and OAuth2",
+      "Webhooks and third-party integrations",
     ],
   },
   {
     icon: Database,
-    title: "Database Development & Optimization",
-    description: "Improve data management and application performance.",
+    title: "Database Solutions",
+    description: "Well-designed data and faster queries.",
     items: [
-      "SQL Server and PostgreSQL",
-      "MongoDB",
-      "Database design",
-      "Query optimization",
+      "SQL Server, PostgreSQL, MySQL and MongoDB",
+      "Database design and data modelling",
+      "Query and performance optimization",
       "Data migration",
+      "Reporting with Power BI, SSRS and SSIS",
     ],
   },
   {
     icon: Cloud,
-    title: "Cloud, Hosting & DevOps",
-    description: "Deploy and maintain applications on the hosting platform that fits your budget.",
+    title: "Cloud & DevOps",
+    description: "Host, deploy and run your software on the platform that fits your budget.",
     items: [
       "Azure, AWS, DigitalOcean and Hostinger hosting",
-      "VPS, shared and managed hosting setup",
-      "Linux server configuration",
+      "Linux servers, Nginx / IIS and SSL",
       "CI/CD pipelines and Docker",
-      "Nginx, IIS, domains and SSL configuration",
+      "Microsoft 365, Entra ID and Azure admin setup",
+      "Jira, ClickUp and Azure DevOps setup",
     ],
   },
   {
-    icon: ShieldCheck,
-    title: "Microsoft 365 & Azure Admin Setup",
-    description: "Get your organisation's accounts, mail and access set up properly.",
+    icon: HeartPulse,
+    title: "Healthcare Interoperability",
+    description: "Secure healthcare applications built on industry data standards.",
     items: [
-      "Microsoft 365 tenant and user setup",
-      "Exchange Online mail and domain configuration",
-      "Entra ID (Azure AD) and access policies",
-      "Azure subscription and resource setup",
-      "Domain, DNS and email authentication (SPF, DKIM, DMARC)",
-    ],
-  },
-  {
-    icon: KanbanSquare,
-    title: "Project Management & DevOps Tooling Setup",
-    description: "Set up the tools your team uses to plan, track and ship work.",
-    items: [
-      "Jira (Kanban/Scrum) projects, workflows and permissions",
-      "ClickUp workspaces, spaces and automations",
-      "Azure DevOps / Azure Boards, repos and pipelines",
-      "Asana, Monday.com and Basecamp setup",
-      "GitLab / GitHub repository and CI/CD setup",
-      "Team onboarding and migration between tools",
-    ],
-  },
-  {
-    icon: Code2,
-    title: "PHP & ColdFusion Development",
-    description: "New builds and upkeep for PHP and Adobe ColdFusion sites.",
-    items: [
-      "PHP websites and business portals",
-      "Adobe ColdFusion application support",
-      "MySQL and SQL Server back ends",
-      "Feature additions and bug fixes",
-      "Migration to modern stacks",
+      "HL7 FHIR and CCDA data exchange",
+      "EHR and clinical system integrations",
+      "Telemedicine and patient management platforms",
+      "Video consultation and secure records handling",
     ],
   },
   {
     icon: Sparkles,
-    title: "AI Integration",
-    description: "Add practical AI features to the software you already run.",
+    title: "AI & Business Automation",
+    description: "Add practical AI and remove repetitive work.",
     items: [
-      "Azure OpenAI / OpenAI API integration",
-      "Chatbots and document Q&A",
-      "AI-assisted workflows and summarisation",
-      "Prompt design and cost control",
-    ],
-  },
-  {
-    icon: Wrench,
-    title: "Application Maintenance & Modernization",
-    description: "Improve existing software instead of rebuilding everything.",
-    items: [
-      "Bug fixing",
-      "Performance improvements",
-      "Legacy .NET migration",
-      "Code refactoring",
-      "Application troubleshooting",
-    ],
-  },
-  {
-    icon: Cog,
-    title: "Business Automation & Integrations",
-    description: "Reduce repetitive work through custom automation.",
-    items: [
-      "Excel and database automation",
-      "Automated reports",
-      "PDF and invoice generation",
-      "Email notifications",
-      "Scheduled background jobs",
+      "Azure OpenAI / OpenAI integration, chatbots and document Q&A",
+      "RAG with LangChain and vector search",
+      "Workflow automation: scheduled jobs, notifications, reports",
+      "PDF and invoice generation, Excel and database automation",
     ],
   },
 ];
@@ -507,11 +455,9 @@ const Services = () => {
 
         {/* 2. Core services */}
         <section id="services" className="max-w-6xl mx-auto scroll-mt-24">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-2">
-            What I Build
-          </h2>
+          <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-2">What I Build</SplitReveal>
           <p className="text-center text-gray-600 dark:text-gray-300 mb-8">
-            Ten service areas covering the full life of your application.
+            Six service areas covering the full life of your application.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((s, i) => (
@@ -549,9 +495,7 @@ const Services = () => {
 
         {/* 3. Packages */}
         <section id="packages" className="max-w-5xl mx-auto scroll-mt-24">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-2">
-            Specialized Development Packages
-          </h2>
+          <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-2">Specialized Development Packages</SplitReveal>
           <p className="text-center text-gray-600 dark:text-gray-300 mb-8">
             Fixed-scope work with a clear price and turnaround.
           </p>
@@ -613,14 +557,12 @@ const Services = () => {
 
         {/* 3b. Book a session (merged from the old /book page) */}
         <section id="book-session" className="max-w-6xl mx-auto scroll-mt-24">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-2">
-            Book a Session
-          </h2>
+          <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-2">Book a Session</SplitReveal>
           <p className="text-center text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
-            Mentoring, reviews and consultations by the hour. Bookings are
-            handled securely through Topmate (prices in INR).
+            Start with a free call, or request a consultation or technical
+            review for your project.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {topmateServices.map((service) => (
               <div
                 key={service.id}
@@ -642,7 +584,11 @@ const Services = () => {
                   {service.duration ? ` • ${service.duration}` : ""}
                 </div>
                 <div className="mb-4">
-                  {service.price === 0 ? (
+                  {!service.link ? (
+                    <span className="text-lg font-bold text-blue-700 dark:text-blue-400">
+                      Quote on request
+                    </span>
+                  ) : service.price === 0 ? (
                     <span className="text-lg font-bold text-green-600">Free</span>
                   ) : service.discountPrice ? (
                     <>
@@ -659,11 +605,23 @@ const Services = () => {
                     </span>
                   )}
                 </div>
-                <Button asChild className="w-full">
-                  <a href={service.link} target="_blank" rel="noopener noreferrer">
-                    Book Now
-                  </a>
-                </Button>
+                {service.link ? (
+                  <Button
+                    asChild
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold"
+                  >
+                    <a href={service.link} target="_blank" rel="noopener noreferrer">
+                      Book Now
+                    </a>
+                  </Button>
+                ) : (
+                  <Button
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold"
+                    onClick={() => requestQuote(service.title)}
+                  >
+                    Request a Session
+                  </Button>
+                )}
               </div>
             ))}
           </div>
@@ -671,9 +629,7 @@ const Services = () => {
 
         {/* 4. Tech stack */}
         <section className="max-w-6xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
-            Technology Stack
-          </h2>
+          <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-8">Technology Stack</SplitReveal>
           <style>{`
             @keyframes tech-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
             @keyframes tech-marquee-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
@@ -748,9 +704,7 @@ const Services = () => {
 
         {/* 5. Process */}
         <section className="max-w-5xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
-            How We Work
-          </h2>
+          <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-8">How We Work</SplitReveal>
           <ol className="grid grid-cols-1 md:grid-cols-5 gap-4">
             {process.map((step, i) => (
               <li key={step.title} data-particle-mask className={`${card} p-5`}>
@@ -768,9 +722,7 @@ const Services = () => {
 
         {/* 6. Why me */}
         <section className="max-w-3xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
-            Why Work With Me?
-          </h2>
+          <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-8">Why Work With Me?</SplitReveal>
           <ul data-particle-mask className={`${card} p-6 space-y-3`}>
             {whyMe.map((w) => (
               <li key={w} className="flex items-start gap-3 text-sm md:text-base">
@@ -787,9 +739,7 @@ const Services = () => {
 
         {/* 7. FAQ */}
         <section className="max-w-3xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
-            Frequently Asked Questions
-          </h2>
+          <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-8">Frequently Asked Questions</SplitReveal>
           <Accordion type="single" collapsible data-particle-mask className={`${card} px-6`}>
             {faqs.map((f, i) => (
               <AccordionItem key={f.q} value={`faq-${i}`}>
@@ -803,20 +753,67 @@ const Services = () => {
         </section>
 
         {/* 8. Contact */}
-        <section id="inquiry" className="max-w-4xl mx-auto scroll-mt-24">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Have a project in mind?
-            </h2>
-            <p className="text-gray-600 dark:text-gray-300">
-              Let's discuss your requirements and find the right technical
-              solution for your business.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+        <section id="inquiry" className="max-w-5xl mx-auto scroll-mt-24">
+          <div
+            data-particle-mask
+            className="grid grid-cols-1 lg:grid-cols-5 rounded-3xl overflow-hidden bg-white dark:bg-gray-900 border border-blue-100 dark:border-blue-900 shadow-xl"
+          >
+            {/* Left: pitch, next steps and direct contact */}
+            <div className="lg:col-span-2 p-8 bg-gradient-to-br from-blue-600 to-purple-700 text-white flex flex-col">
+              <SplitReveal as="h2" className="text-3xl font-bold mb-2">Have a project in mind?</SplitReveal>
+              <p className="text-blue-100 mb-8">
+                Tell me what you need built, fixed or deployed and I'll come
+                back with a clear plan and estimate.
+              </p>
+
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-4">
+                What happens next
+              </h3>
+              <ol className="space-y-4 mb-8">
+                {[
+                  ["You send the details", "A few lines on the problem is enough."],
+                  ["I reply within 24 hours", "With questions, an approach and a rough estimate."],
+                  ["We agree scope and start", "Fixed price or hourly, whichever suits the work."],
+                ].map(([title, text], i) => (
+                  <li key={title} className="flex gap-3">
+                    <span className="shrink-0 h-7 w-7 rounded-full bg-white/20 flex items-center justify-center text-sm font-bold">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <div className="font-semibold leading-tight">{title}</div>
+                      <div className="text-sm text-blue-100">{text}</div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-auto space-y-2">
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-2">
+                  Or reach me directly
+                </h3>
+                {[
+                  { icon: Mail, label: EMAIL, href: `mailto:${EMAIL}` },
+                  { icon: Linkedin, label: "LinkedIn", href: LINKEDIN },
+                  { icon: Github, label: "GitHub", href: GITHUB },
+                ].map((c) => (
+                  <a
+                    key={c.label}
+                    href={c.href}
+                    target={c.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 rounded-lg bg-white/10 hover:bg-white/20 transition-colors px-3 py-2 text-sm break-all"
+                  >
+                    <c.icon className="h-4 w-4 shrink-0" /> {c.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: form */}
             <form
               onSubmit={handleSubmit}
-              data-particle-mask className={`${card} p-6 space-y-4 md:col-span-3`}
+              className="lg:col-span-3 p-8 space-y-4"
+              aria-label="Project inquiry form"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -830,6 +827,7 @@ const Services = () => {
                     value={form.name}
                     onChange={handleChange}
                     className={fieldClass}
+                    placeholder="Your name"
                   />
                 </div>
                 <div>
@@ -844,51 +842,53 @@ const Services = () => {
                     value={form.email}
                     onChange={handleChange}
                     className={fieldClass}
+                    placeholder="you@company.com"
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="sv-service" className="block text-xs font-medium mb-1">
-                    Service required *
-                  </label>
-                  <select
-                    id="sv-service"
-                    name="service"
-                    required
-                    value={form.service}
-                    onChange={handleChange}
-                    className={fieldClass}
-                  >
-                    <option value="" disabled>
-                      Select a service
+              <div>
+                <label htmlFor="sv-service" className="block text-xs font-medium mb-1">
+                  Service required *
+                </label>
+                <select
+                  id="sv-service"
+                  name="service"
+                  required
+                  value={form.service}
+                  onChange={handleChange}
+                  className={fieldClass}
+                >
+                  <option value="" disabled>
+                    Select a service
+                  </option>
+                  {form.service && !serviceOptions.includes(form.service) && (
+                    <option value={form.service}>{form.service}</option>
+                  )}
+                  {serviceOptions.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
                     </option>
-                    {serviceOptions.map((o) => (
-                      <option key={o} value={o}>
-                        {o}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="sv-budget" className="block text-xs font-medium mb-1">
-                    Budget
-                  </label>
-                  <select
-                    id="sv-budget"
-                    name="budget"
-                    value={form.budget}
-                    onChange={handleChange}
-                    className={fieldClass}
-                  >
-                    <option value="">Select a range</option>
-                    {budgetOptions[currency].map((o) => (
-                      <option key={o} value={o}>
-                        {o}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="sv-budget" className="block text-xs font-medium mb-1">
+                  Budget (optional)
+                </label>
+                <select
+                  id="sv-budget"
+                  name="budget"
+                  value={form.budget}
+                  onChange={handleChange}
+                  className={fieldClass}
+                >
+                  <option value="">Select a range</option>
+                  {budgetOptions[currency].map((o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  ))}
+                </select>
               </div>
               <div>
                 <label htmlFor="sv-message" className="block text-xs font-medium mb-1">
@@ -908,37 +908,15 @@ const Services = () => {
               <Button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white"
+                className="w-full h-11 bg-gradient-to-r from-blue-600 to-purple-600 text-white"
               >
                 <Send className="h-4 w-4 mr-2" />
                 {submitting ? "Sending..." : "Start a conversation"}
               </Button>
+              <p className="text-xs text-center text-gray-500 dark:text-gray-400">
+                Your details are only used to reply to this inquiry.
+              </p>
             </form>
-            <div data-particle-mask className={`${card} p-6 md:col-span-2 space-y-4 h-fit`}>
-              <h3 className="font-semibold">Or reach me directly</h3>
-              <a
-                href={`mailto:${EMAIL}`}
-                className="flex items-center gap-3 text-sm hover:text-blue-600"
-              >
-                <Mail className="h-5 w-5 text-blue-600" /> {EMAIL}
-              </a>
-              <a
-                href={LINKEDIN}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-sm hover:text-blue-600"
-              >
-                <Linkedin className="h-5 w-5 text-blue-600" /> LinkedIn
-              </a>
-              <a
-                href={GITHUB}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-sm hover:text-blue-600"
-              >
-                <Github className="h-5 w-5 text-blue-600" /> GitHub
-              </a>
-            </div>
           </div>
         </section>
       </div>

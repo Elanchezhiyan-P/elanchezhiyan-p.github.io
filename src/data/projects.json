@@ -285,7 +285,7 @@
       "github": "https://github.com/artehe/Netimobiledevice"
     },
     "type": "opensource",
-    "featured": true,
+    "featured": false,
     "keyFeatures": [
       "Access iOS device data from Windows",
       "Retrieve detailed device metadata",
@@ -330,7 +330,7 @@
       "medium": "https://elanchezhiyan-p.medium.com/heic-to-jpg-converter-efficiently-convert-heic-images-to-jpg-using-heicjpegtoolkit-148c99c24653"
     },
     "type": "nuget",
-    "featured": true,
+    "featured": false,
     "keyFeatures": [
       "Convert HEIC to JPEG format",
       "Supports additional image conversions",
@@ -386,7 +386,7 @@
       "medium": "https://elanchezhiyan-p.medium.com/from-zero-to-invoicepilot-my-first-nestjs-app-with-pdf-generation-email-delivery-984df1b34409"
     },
     "type": "personal",
-    "featured": false,
+    "featured": true,
     "keyFeatures": [
       "CCDA standard for patient data exchange",
       "HL7 FHIR standard compliance",
@@ -415,7 +415,7 @@
       "live": "https://formsync-test.azurewebsites.net/syncstatus"
     },
     "type": "client",
-    "featured": false,
+    "featured": true,
     "keyFeatures": [
       "Integration with FreshSales for CRM",
       "Integration with GHL",
@@ -428,8 +428,8 @@
   },
   {
     "id": "anjaneyas-associates",
-    "title": "Anjaneyas Associates",
-    "description": "A comprehensive insurance and tax services website built with PHP, offering professional consultation and services for individuals and businesses. Currently under active development to provide seamless user experience and comprehensive service offerings.",
+    "title": "Anjaneyas Associates – Business Website",
+    "description": "A professional business website for an insurance and tax services firm, presenting company and service information with a clean, responsive layout and a direct inquiry and contact flow.",
     "image": "anjaneyasassociatesImage",
     "technologies": [
       "PHP",
@@ -443,15 +443,8 @@
     },
     "type": "outsourcing",
     "featured": false,
-    "status": "Under Development",
-    "keyFeatures": [
-      "Insurance services consultation",
-      "Tax planning and preparation",
-      "Professional advisory services",
-      "Responsive web design",
-      "Client portal and management"
-    ],
-    "technicalImplementation": "Developed using PHP for backend logic and MySQL for data management. The frontend is built with modern HTML5, CSS3, and JavaScript to ensure responsive design across all devices. The system is designed to handle client inquiries, service requests, and provide comprehensive information about insurance and tax services.",
+    "keyFeatures": ["Professional business website development", "Responsive design for desktop and mobile", "Service and company information presentation", "Business inquiry and contact integration", "SEO-friendly website structure"],
+    "technicalImplementation": "Built with PHP and MySQL, with HTML5, CSS3 and JavaScript on the frontend for a responsive layout across devices. Inquiries and contact requests are handled through integrated forms, and pages use an SEO-friendly structure.",
     "projectType": "Web Application"
   },
   {
@@ -495,7 +488,7 @@
       "github": "https://github.com/Elanchezhiyan-P/tessa-windows-assistant"
     },
     "type": "personal",
-    "featured": false,
+    "featured": true,
     "keyFeatures": [
       "Ask about your PC in plain language; PowerShell runs with Allow/Deny approval for anything that changes state",
       "Offline reminders, recurring reminders and timers delivered by animated characters",

@@ -1,3 +1,4 @@
+import { FadeUp } from "@/components/Reveal";
 import React, { useState, useEffect } from "react";
 
 interface SkillCardProps {
@@ -122,7 +123,7 @@ import { calculateYearsOfExperience } from "@/utils/dateUtils";
 import { MobileTimeline } from "@/components/MobileTimeline";
 import { Helmet } from "react-helmet-async";
 import { Badge } from "@/components/ui/badge";
-import { topmateServices } from "@/data/topmateServices";
+import { careerServices as topmateServices } from "@/data/topmateServices";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Accordion,
@@ -836,7 +837,7 @@ const About = () => {
           content=".NET + AI developer with expertise in .NET, Azure, CRM integrations, and intelligent application development."
         />
         <meta property="og:type" content="profile" />
-        <link rel="canonical" href="https://elanchezhiyan.dev/about" />
+        <link rel="canonical" href="https://codebyelan.in/about" />
       </Helmet>
 
       <div className="container mx-auto px-2 py-8 space-y-16 relative z-10">
@@ -910,9 +911,9 @@ const About = () => {
 
         {/* Experience Timeline */}
         <section>
-          <h2 className="text-3xl font-bold text-center mb-10 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
+          <FadeUp><h2 className="text-3xl font-bold text-center mb-10 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
             Professional Journey
-          </h2>
+          </h2></FadeUp>
           {isMobile ? (
             <MobileTimeline experiences={experiences} />
           ) : (
@@ -1020,9 +1021,9 @@ const About = () => {
 
         {/* Technical Expertise Section */}
         <section>
-          <h2 className="text-3xl font-bold text-center mb-6 bg-gradient-to-r from-blue-300 to-purple-600 theme-green:from-green-300 theme-green:to-emerald-300 bg-clip-text text-transparent">
+          <FadeUp><h2 className="text-3xl font-bold text-center mb-6 bg-gradient-to-r from-blue-300 to-purple-600 theme-green:from-green-300 theme-green:to-emerald-300 bg-clip-text text-transparent">
             Technical Expertise
-          </h2>
+          </h2></FadeUp>
 
           {/* Mobile: Accordion for compactness */}
           <div className="md:hidden">
@@ -1239,9 +1240,9 @@ const About = () => {
 
         {/* Certifications */}
         <section>
-          <h2 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
+          <FadeUp><h2 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
             Certifications & Achievements
-          </h2>
+          </h2></FadeUp>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {certifications.map((cert, index) => (
               <Card
@@ -1305,9 +1306,9 @@ const About = () => {
 
         {/* Professional Services Section */}
         <section className="mt-16">
-          <h2 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
+          <FadeUp><h2 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
             Professional Services & Mentorship
-          </h2>
+          </h2></FadeUp>
           <p className="text-lg text-gray-600 dark:text-gray-300 text-center mb-12 max-w-3xl mx-auto">
             Beyond development, I offer personalized guidance and support to
             help you grow in your career and projects

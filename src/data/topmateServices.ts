@@ -8,7 +8,7 @@ export type TopmateService = {
   price: number;
   discountPrice?: number;
   badge?: string;
-  link: string;
+  link?: string; // omitted = handled through the inquiry form
   packageDetails?: Array<{
     title: string;
     duration: string;
@@ -16,7 +16,54 @@ export type TopmateService = {
   }>;
 };
 
+// Developer-focused sessions shown on the Services page.
 export const topmateServices: TopmateService[] = [
+  {
+    id: "discovery-call",
+    title: "Free Discovery Call",
+    description:
+      "Explore how I can help with your project: scope, approach and a rough estimate.",
+    type: "Video Meeting",
+    duration: "15 min",
+    price: 0,
+    badge: "Popular",
+    link: "https://topmate.io/elanchezhiyan_poosamani/1648346",
+  },
+  {
+    id: "technical-consultation",
+    title: "Technical Consultation",
+    description:
+      "Talk through a technical problem, a design decision or a tech stack choice with a senior .NET and Azure developer.",
+    type: "Video Meeting",
+    duration: "Scheduled on request",
+    price: 0,
+    badge: "Consulting",
+  },
+  {
+    id: "architecture-review",
+    title: "Architecture Review",
+    description:
+      "A review of your system design, cloud setup and scalability, with a written list of risks and recommendations.",
+    type: "Review",
+    duration: "Scoped per project",
+    price: 0,
+    badge: "Review",
+  },
+  {
+    id: "code-review",
+    title: "Code Review",
+    description:
+      "A focused review of your .NET, React or SQL code for bugs, security, performance and maintainability.",
+    type: "Review",
+    duration: "Scoped per project",
+    price: 0,
+    badge: "Review",
+  },
+];
+
+// Career and mentoring offerings. Not shown on /services; reserved for a
+// separate career page so the services page stays focused on development work.
+export const careerServices: TopmateService[] = [
   {
     id: "quick-chat",
     title: "Quick Chat",

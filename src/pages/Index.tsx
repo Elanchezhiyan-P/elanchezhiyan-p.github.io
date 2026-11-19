@@ -19,7 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { calculateYearsOfExperience } from "@/utils/dateUtils";
 import projectsData from "@/data/projects.json";
-import { topmateServices } from "@/data/topmateServices";
+import { careerServices as topmateServices } from "@/data/topmateServices";
 import {
   Card,
   CardHeader,
@@ -46,6 +46,9 @@ import SSOIntegrationImage from "@/assets/project/SSOIntegration.png";
 import NetimobiledeviceImage from "@/assets/project/Netimobiledevice.png";
 import HeicJpegToolkitImage from "@/assets/project/HeicJpegToolkit.png";
 import ArcticCodeImage from "@/assets/project/arctic-code.png";
+import { SplitReveal } from "@/components/SplitReveal";
+import { CountUp } from "@/components/CountUp";
+import { RevealWipe, SlideIn } from "@/components/Reveal";
 import TeleMedixImage from "@/assets/project/telemedix.png";
 import InvoicePilotImage from "@/assets/project/invoice-pdf-image.png";
 import GoHighLevelImage from "@/assets/project/GoHighLevelImage.png";
@@ -58,7 +61,8 @@ const Index = () => {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
-  const featuredProjects = projectsData.filter((project) => project.featured);
+  const featuredProjects: ((typeof projectsData)[number] & { status?: string })[] =
+    projectsData.filter((project) => project.featured).slice(0, 4);
   const extendedProjects = [
     featuredProjects[featuredProjects.length - 1],
     ...featuredProjects,
@@ -243,7 +247,7 @@ const Index = () => {
                   aria-hidden="true"
                 />
                 <span className="text-2xl md:text-3xl font-bold text-blue-600 dark:text-blue-400 theme-green:text-green-600">
-                  {yearsOfExperience}+
+                  <CountUp to={Number(yearsOfExperience)} suffix="+" />
                 </span>
                 <span className="text-sm text-gray-700 dark:text-gray-300 mt-1 text-center">
                   Years
@@ -259,7 +263,7 @@ const Index = () => {
                   aria-hidden="true"
                 />
                 <span className="text-2xl md:text-3xl font-bold text-blue-600 dark:text-blue-400 theme-green:text-green-600">
-                  30+
+                  <CountUp to={30} suffix="+" />
                 </span>
                 <span className="text-sm text-gray-700 dark:text-gray-300 mt-1 text-center">
                   Projects
@@ -275,7 +279,7 @@ const Index = () => {
                   aria-hidden="true"
                 />
                 <span className="text-2xl md:text-3xl font-bold text-blue-600 dark:text-blue-400 theme-green:text-green-600">
-                  40%
+                  <CountUp to={40} suffix="%" />
                 </span>
                 <span className="text-sm text-gray-700 dark:text-gray-300 mt-1 text-center">
                   Improvement
@@ -305,16 +309,18 @@ const Index = () => {
 
           {/* Right side - Profile image */}
           <div className="w-full lg:w-1/3 flex items-center justify-center lg:justify-end">
-            <div className="group relative flex items-center justify-center p-4">
-              <img
-                src="/Elan.jpg"
-                alt="Elanchezhiyan - Professional headshot"
-                className="w-48 h-48 md:w-64 md:h-64 object-cover rounded-full shadow-2xl border-4 border-blue-200 dark:border-blue-800 transition-transform duration-500 group-hover:scale-105 group-hover:brightness-105"
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-              />
-            </div>
+            <RevealWipe>
+              <div className="group relative flex items-center justify-center p-4">
+                <img
+                  src="/Elan.jpg"
+                  alt="Elanchezhiyan - Professional headshot"
+                  className="w-48 h-48 md:w-64 md:h-64 object-cover rounded-full shadow-2xl border-4 border-blue-200 dark:border-blue-800 transition-transform duration-500 group-hover:scale-105 group-hover:brightness-105"
+                  loading="eager"
+                  decoding="async"
+                  {...{ fetchpriority: "high" }}
+                />
+              </div>
+            </RevealWipe>
           </div>
         </div>
       </section>
@@ -437,12 +443,13 @@ const Index = () => {
         }}
       >
         <div className="text-center mb-12">
-          <h2
+          <SplitReveal
+            as="h2"
             id="projects-heading"
             className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white"
           >
             Featured Projects
-          </h2>
+          </SplitReveal>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
             Showcasing scalable solutions and innovative architectures
           </p>
@@ -755,7 +762,7 @@ const Index = () => {
           containIntrinsicSize: "800px" as any,
         }}
       >
-        <div className="mx-auto max-w-3xl rounded-2xl border-2 border-blue-200 dark:border-blue-800 theme-green:border-green-200 theme-green:dark:border-green-800 bg-white dark:bg-gray-900 shadow-2xl p-10 md:p-14 flex flex-col items-center">
+        <SlideIn className="mx-auto max-w-3xl rounded-2xl border-2 border-blue-200 dark:border-blue-800 theme-green:border-green-200 theme-green:dark:border-green-800 bg-white dark:bg-gray-900 shadow-2xl p-10 md:p-14 flex flex-col items-center">
           <h3
             id="cta-heading"
             className="text-3xl md:text-4xl font-extrabold mb-6 flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent"
@@ -777,7 +784,7 @@ const Index = () => {
               Let's Connect
             </Button>
           </Link>
-        </div>
+        </SlideIn>
       </section>
     </div>
   );
