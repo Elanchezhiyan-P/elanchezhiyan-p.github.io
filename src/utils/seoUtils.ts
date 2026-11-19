@@ -200,7 +200,7 @@ export const getPageSpecificSEO = (pathname: string): SEOConfig => {
         description: `Book a consultation or mentorship session with Elanchezhiyan P. Get expert guidance on .NET, Azure, software architecture, and career development.`,
         keywords: 'Book Elanchezhiyan P, Tech Consultation, Development Mentorship, .NET Mentoring, Azure Consulting, Software Architecture Consultation, Career Development',
         url: `${BASE_URL}/book`,
-        type: 'service'
+        type: 'website'
       };
     
     default:
