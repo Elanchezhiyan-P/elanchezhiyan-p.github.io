@@ -10,7 +10,9 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run build",
+    "prerender": "node scripts/prerender.mjs",
+    "build:prerender": "vite build && node scripts/prerender.mjs",
+    "predeploy": "npm run build:prerender",
     "deploy": "gh-pages -d dist",
     "seo-check": "node scripts/seo-check.js"
   },
@@ -83,6 +85,7 @@
     "gh-pages": "^6.3.0",
     "globals": "^15.9.0",
     "postcss": "^8.4.47",
+    "puppeteer-core": "^25.18.1",
     "rollup-plugin-visualizer": "^6.0.3",
     "tailwindcss": "^3.4.11",
     "typescript": "^5.5.3",
