@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <!-- Restore real URL after the GitHub Pages 404.html redirect, and upgrade legacy "/#/page" links -->
+    <script>
+      (function (l) {
+        if (l.search[1] === "/") {
+          var d = l.search.slice(1).split("&").map(function (s) { return s.replace(/~and~/g, "&"); }).join("?");
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + d + l.hash);
+        } else if (l.hash.indexOf("#/") === 0) {
+          window.history.replaceState(null, null, l.hash.slice(1));
+        }
+      })(window.location);
+    </script>
     <!-- Google Tag Manager -->
     <script>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
