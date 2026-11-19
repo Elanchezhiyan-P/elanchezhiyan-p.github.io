@@ -2,7 +2,8 @@ import { SplitReveal } from "@/components/SplitReveal";
 import { Eyebrow } from "@/components/Eyebrow";
 import { CountUp } from "@/components/CountUp";
 import { FadeUp } from "@/components/Reveal";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import {
   ArrowRight,
   Boxes,
@@ -354,6 +355,15 @@ const Services = () => {
 
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+  // Deep links like /services#book-session (the router scrolls to top first, so wait a beat).
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.slice(1);
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 500);
+    return () => clearTimeout(t);
+  }, [hash]);
 
   const requestQuote = (service: string) => {
     setForm((f) => ({ ...f, service: `Package: ${service}` }));
@@ -754,8 +764,8 @@ const Services = () => {
           />
           <ol className="relative grid grid-cols-1 md:grid-cols-5 gap-4">
             {process.map((step, i) => (
-              <FadeUp key={step.title} delay={i * 100} className="h-full">
-              <li data-particle-mask className={`${card} h-full p-5`}>
+              <FadeUp as="li" key={step.title} delay={i * 100} className="h-full">
+              <div data-particle-mask className={`${card} h-full p-5`}>
                 <div className="h-8 w-8 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-bold flex items-center justify-center mb-3">
                   {i + 1}
                 </div>
@@ -763,7 +773,7 @@ const Services = () => {
                 <p className="text-xs text-gray-600 dark:text-gray-300">
                   {step.description}
                 </p>
-              </li>
+              </div>
               </FadeUp>
             ))}
           </ol>

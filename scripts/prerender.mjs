@@ -79,6 +79,8 @@ try {
         // Show scroll-reveal content in the static HTML (React re-renders it on load).
         document.querySelectorAll(".split-reveal").forEach((e) => e.classList.add("split-revealed"));
         document.querySelectorAll(".slide-in,.fade-up,.reveal-wipe").forEach((e) => e.classList.add("is-in"));
+        // Time-dependent UI (e.g. the live clock) must not be frozen into static HTML.
+        document.querySelectorAll("[data-prerender-skip]").forEach((e) => e.remove());
         // GTM's inline loader runs again in real browsers; drop the node it injected here.
         document
           .querySelectorAll('script[src*="googletagmanager.com"]')

@@ -36,19 +36,17 @@ export const SlideIn: React.FC<RevealProps> = ({ children, className }) => {
 };
 
 /** Fade + rise on scroll into view; safe around gradient (bg-clip-text) headings. */
-export const FadeUp: React.FC<RevealProps & { delay?: number }> = ({
-  children,
-  className,
-  delay,
-}) => {
-  const [ref, inView] = useInView<HTMLDivElement>("0px 0px -10% 0px");
+export const FadeUp: React.FC<
+  RevealProps & { delay?: number; as?: "div" | "li" }
+> = ({ children, className, delay, as: Tag = "div" }) => {
+  const [ref, inView] = useInView<HTMLElement>("0px 0px -10% 0px");
   return (
-    <div
-      ref={ref}
+    <Tag
+      ref={ref as React.RefObject<never>}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
       className={`fade-up ${inView ? "is-in" : ""} ${className ?? ""}`}
     >
       {children}
-    </div>
+    </Tag>
   );
 };
