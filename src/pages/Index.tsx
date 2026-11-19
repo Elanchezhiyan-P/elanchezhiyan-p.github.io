@@ -47,6 +47,8 @@ import NetimobiledeviceImage from "@/assets/project/Netimobiledevice.webp";
 import HeicJpegToolkitImage from "@/assets/project/HeicJpegToolkit.webp";
 import ArcticCodeImage from "@/assets/project/arctic-code.webp";
 import { SplitReveal } from "@/components/SplitReveal";
+import { Eyebrow } from "@/components/Eyebrow";
+import { ServiceCard } from "@/components/ServiceCard";
 import { CountUp } from "@/components/CountUp";
 import { RevealWipe, SlideIn } from "@/components/Reveal";
 import TeleMedixImage from "@/assets/project/telemedix.webp";
@@ -54,6 +56,30 @@ import InvoicePilotImage from "@/assets/project/invoice-pdf-image.webp";
 import GoHighLevelImage from "@/assets/project/GoHighLevelImage.webp";
 import AnjaneyasAssociatesImage from "@/assets/project/AnjaneyasAssociates.webp";
 import ChatbotPdfImage from "@/assets/project/chatbot-pdf.webp";
+
+const whatIDo = [
+  {
+    id: "fullstack-title",
+    icon: Code,
+    title: "Full-Stack Development",
+    description:
+      "Building scalable applications with .NET Core, React, and modern JavaScript frameworks.",
+  },
+  {
+    id: "cloud-title",
+    icon: Cloud,
+    title: "Cloud Solutions",
+    description:
+      "Azure expertise in App Services, SQL Database, Blob Storage, and serverless architectures.",
+  },
+  {
+    id: "devops-title",
+    icon: Zap,
+    title: "DevOps & Automation",
+    description:
+      "CI/CD pipelines, Infrastructure as Code, and automated deployment strategies.",
+  },
+];
 
 const Index = () => {
   // Infinite carousel logic
@@ -219,6 +245,13 @@ const Index = () => {
           {/* Left side - Main heading and intro */}
           <div className="w-full lg:w-2/3 space-y-6">
             <header className="space-y-4">
+              <span className="inline-flex items-center gap-2 rounded-full border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 px-3 py-1 text-sm font-medium text-green-700 dark:text-green-300">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+                </span>
+                Available for consulting &amp; mentorship
+              </span>
               <h1
                 id="hero-heading"
                 className="text-4xl md:text-6xl font-extrabold leading-tight bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent"
@@ -311,6 +344,10 @@ const Index = () => {
           <div className="w-full lg:w-1/3 flex items-center justify-center lg:justify-end">
             <RevealWipe>
               <div className="group relative flex items-center justify-center p-4">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-2 -z-10 rounded-full bg-gradient-to-tr from-blue-500/40 via-purple-500/30 to-pink-500/40 blur-2xl transition-opacity duration-500 group-hover:opacity-100 opacity-70"
+                />
                 <img
                   src="/Elan.jpg"
                   alt="Elanchezhiyan - Professional headshot"
@@ -336,6 +373,7 @@ const Index = () => {
         }}
       >
         <div className="text-center mb-12">
+          <Eyebrow>Services</Eyebrow>
           <h2
             id="services-heading"
             className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white"
@@ -349,86 +387,9 @@ const Index = () => {
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {/* Full-Stack Development Card */}
-          <Card
-            data-particle-mask
-            className="group relative overflow-hidden border-2 border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-gray-900 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:border-blue-500 theme-green:hover:border-green-500 focus-within:ring-4 focus-within:ring-blue-300 dark:focus-within:ring-blue-600"
-            role="article"
-            aria-labelledby="fullstack-title"
-          >
-            <div className="flex flex-col items-center p-8 text-center">
-              <div className="flex items-center justify-center w-20 h-20 mb-6 rounded-full border-2 border-blue-100 dark:border-blue-900/30 theme-green:border-green-100 theme-green:dark:border-green-900/30 bg-blue-50 dark:bg-blue-900/10 theme-green:bg-green-50 theme-green:dark:bg-green-900/10 transition-colors">
-                <Code
-                  className="w-10 h-10 text-blue-600 theme-green:text-green-600"
-                  aria-hidden="true"
-                />
-              </div>
-              <h3
-                id="fullstack-title"
-                className="text-xl font-bold mb-3 text-gray-900 dark:text-white group-hover:text-blue-600 theme-green:group-hover:text-green-600 transition-colors"
-              >
-                Full-Stack Development
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300 text-base leading-relaxed">
-                Building scalable applications with .NET Core, React, and modern
-                JavaScript frameworks.
-              </p>
-            </div>
-          </Card>
-
-          {/* Cloud Solutions Card */}
-          <Card
-            data-particle-mask
-            className="group relative overflow-hidden border-2 border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-gray-900 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:border-blue-500 theme-green:hover:border-green-500 focus-within:ring-4 focus-within:ring-blue-300 dark:focus-within:ring-blue-600"
-            role="article"
-            aria-labelledby="cloud-title"
-          >
-            <div className="flex flex-col items-center p-8 text-center">
-              <div className="flex items-center justify-center w-20 h-20 mb-6 rounded-full border-2 border-blue-100 dark:border-blue-900/30 theme-green:border-green-100 theme-green:dark:border-green-900/30 bg-blue-50 dark:bg-blue-900/10 theme-green:bg-green-50 theme-green:dark:bg-green-900/10 transition-colors">
-                <Cloud
-                  className="w-10 h-10 text-blue-600 theme-green:text-green-600"
-                  aria-hidden="true"
-                />
-              </div>
-              <h3
-                id="cloud-title"
-                className="text-xl font-bold mb-3 text-gray-900 dark:text-white group-hover:text-blue-600 theme-green:group-hover:text-green-600 transition-colors"
-              >
-                Cloud Solutions
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300 text-base leading-relaxed">
-                Azure expertise in App Services, SQL Database, Blob Storage, and
-                serverless architectures.
-              </p>
-            </div>
-          </Card>
-
-          {/* DevOps & Automation Card */}
-          <Card
-            data-particle-mask
-            className="group relative overflow-hidden border-2 border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-gray-900 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:border-blue-500 theme-green:hover:border-green-500 focus-within:ring-4 focus-within:ring-blue-300 dark:focus-within:ring-blue-600"
-            role="article"
-            aria-labelledby="devops-title"
-          >
-            <div className="flex flex-col items-center p-8 text-center">
-              <div className="flex items-center justify-center w-20 h-20 mb-6 rounded-full border-2 border-blue-100 dark:border-blue-900/30 theme-green:border-green-100 theme-green:dark:border-green-900/30 bg-blue-50 dark:bg-blue-900/10 theme-green:bg-green-50 theme-green:dark:bg-green-900/10 transition-colors">
-                <Zap
-                  className="w-10 h-10 text-blue-600 theme-green:text-green-600"
-                  aria-hidden="true"
-                />
-              </div>
-              <h3
-                id="devops-title"
-                className="text-xl font-bold mb-3 text-gray-900 dark:text-white group-hover:text-blue-600 theme-green:group-hover:text-green-600 transition-colors"
-              >
-                DevOps & Automation
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300 text-base leading-relaxed">
-                CI/CD pipelines, Infrastructure as Code, and automated
-                deployment strategies.
-              </p>
-            </div>
-          </Card>
+          {whatIDo.map((item, i) => (
+            <ServiceCard key={item.id} index={i + 1} {...item} />
+          ))}
         </div>
       </section>
 
@@ -443,6 +404,7 @@ const Index = () => {
         }}
       >
         <div className="text-center mb-12">
+          <Eyebrow>Selected Work</Eyebrow>
           <SplitReveal
             as="h2"
             id="projects-heading"
@@ -621,6 +583,7 @@ const Index = () => {
         }}
       >
         <div className="text-center mb-12">
+          <Eyebrow>Mentorship & Consulting</Eyebrow>
           <h2
             id="services-professional-heading"
             className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white"

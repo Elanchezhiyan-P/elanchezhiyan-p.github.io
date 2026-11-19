@@ -525,7 +525,8 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       </footer>
 
       {/* Floating Components */}
-      <div className="hidden md:block">
+      {/* Only where there is side margin; below xl it covered page content */}
+      <div className="hidden xl:block">
         <FloatingSocialSidebar />
       </div>
       <div className="block">
