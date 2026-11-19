@@ -1,4 +1,7 @@
 import { SplitReveal } from "@/components/SplitReveal";
+import { Eyebrow } from "@/components/Eyebrow";
+import { CountUp } from "@/components/CountUp";
+import { FadeUp } from "@/components/Reveal";
 import React, { useState } from "react";
 import {
   ArrowRight,
@@ -409,7 +412,11 @@ const Services = () => {
     >
       <div className="container mx-auto px-4 py-12 space-y-20">
         {/* 1. Hero */}
-        <section className="text-center max-w-3xl mx-auto">
+        <section className="relative text-center max-w-3xl mx-auto">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-0 -z-10 h-64 w-[36rem] max-w-full -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-500/25 via-purple-500/25 to-pink-500/20 blur-3xl"
+          />
           <Badge className="mb-4 bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 tracking-widest">
             SOFTWARE DEVELOPMENT SERVICES
           </Badge>
@@ -441,6 +448,26 @@ const Services = () => {
               Explore Services <ArrowRight className="h-4 w-4 ml-2" />
             </Button>
           </div>
+          <dl className="mt-8 grid grid-cols-3 gap-3 max-w-md mx-auto">
+            {[
+              { value: Number(calculateYearsOfExperience()), suffix: "+", label: "Years experience" },
+              { value: 30, suffix: "+", label: "Projects delivered" },
+              { value: 24, suffix: "h", label: "Response time" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-xl border border-blue-100 dark:border-blue-900 bg-white dark:bg-gray-900 py-3 px-2 shadow-sm"
+              >
+                <dt className="sr-only">{stat.label}</dt>
+                <dd className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                  <CountUp to={stat.value} suffix={stat.suffix} />
+                </dd>
+                <p className="text-xs text-gray-600 dark:text-gray-400" aria-hidden="true">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </dl>
           <p className="mt-6 text-sm font-medium text-gray-500 dark:text-gray-400">
             Experienced Development. Practical Solutions. Reliable Delivery.
           </p>
@@ -455,19 +482,24 @@ const Services = () => {
 
         {/* 2. Core services */}
         <section id="services" className="max-w-6xl mx-auto scroll-mt-24">
+          <div className="text-center"><Eyebrow>Services</Eyebrow></div>
           <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-2">What I Build</SplitReveal>
           <p className="text-center text-gray-600 dark:text-gray-300 mb-8">
             Six service areas covering the full life of your application.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((s, i) => (
+              <FadeUp key={s.title} delay={(i % 3) * 100} className="h-full">
               <div
-                key={s.title}
-                data-particle-mask className={`${card} p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300`}
+                data-particle-mask className={`${card} group relative h-full overflow-hidden p-6 hover:shadow-lg hover:-translate-y-1 hover:border-blue-400 transition-all duration-300`}
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-blue-600 to-purple-600 transition-transform duration-500 group-hover:scale-x-100"
+                />
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/30">
-                    <s.icon className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                  <div className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/30 transition-colors duration-300 group-hover:bg-gradient-to-br group-hover:from-blue-600 group-hover:to-purple-600">
+                    <s.icon className="h-5 w-5 text-blue-600 dark:text-blue-400 transition-colors duration-300 group-hover:text-white" />
                   </div>
                   <span className="text-xs font-semibold text-gray-400">
                     {String(i + 1).padStart(2, "0")}
@@ -489,23 +521,25 @@ const Services = () => {
                   ))}
                 </ul>
               </div>
+              </FadeUp>
             ))}
           </div>
         </section>
 
         {/* 3. Packages */}
         <section id="packages" className="max-w-5xl mx-auto scroll-mt-24">
+          <div className="text-center"><Eyebrow>Pricing</Eyebrow></div>
           <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-2">Specialized Development Packages</SplitReveal>
           <p className="text-center text-gray-600 dark:text-gray-300 mb-8">
             Fixed-scope work with a clear price and turnaround.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {packages.map((p) => (
+            {packages.map((p, i) => (
+              <FadeUp key={p.title} delay={i * 120} className="h-full">
               <div
-                key={p.title}
-                data-particle-mask className={`${card} p-6 flex flex-col ${
+                data-particle-mask className={`${card} h-full p-6 flex flex-col transition-shadow duration-300 hover:shadow-lg ${
                   p.featured
-                    ? "ring-2 ring-blue-500 md:-translate-y-2"
+                    ? "ring-2 ring-blue-500 shadow-xl shadow-blue-500/20 md:-translate-y-2 bg-gradient-to-b from-blue-50/80 to-white dark:from-blue-950/40 dark:to-gray-900"
                     : ""
                 }`}
               >
@@ -523,7 +557,7 @@ const Services = () => {
                   <span className="block text-xs text-gray-500 dark:text-gray-400">
                     Starting from
                   </span>
-                  <span className="text-3xl font-bold">{p.price[currency]}</span>
+                  <span className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">{p.price[currency]}</span>
                 </div>
                 <ul className="space-y-2 mb-4 flex-1">
                   {p.items.map((item) => (
@@ -542,11 +576,16 @@ const Services = () => {
                 </p>
                 <Button
                   onClick={() => requestQuote(p.title)}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                  className={`w-full text-white ${
+                    p.featured
+                      ? "bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                      : "bg-blue-600 hover:bg-blue-700"
+                  }`}
                 >
                   Request a Quote
                 </Button>
               </div>
+              </FadeUp>
             ))}
           </div>
           <p className="text-center text-xs text-gray-500 dark:text-gray-400 mt-5">
@@ -557,6 +596,7 @@ const Services = () => {
 
         {/* 3b. Book a session (merged from the old /book page) */}
         <section id="book-session" className="max-w-6xl mx-auto scroll-mt-24">
+          <div className="text-center"><Eyebrow>Mentorship</Eyebrow></div>
           <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-2">Book a Session</SplitReveal>
           <p className="text-center text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
             Start with a free call, or request a consultation or technical
@@ -629,6 +669,7 @@ const Services = () => {
 
         {/* 4. Tech stack */}
         <section className="max-w-6xl mx-auto">
+          <div className="text-center"><Eyebrow>Tools</Eyebrow></div>
           <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-8">Technology Stack</SplitReveal>
           <style>{`
             @keyframes tech-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -704,10 +745,17 @@ const Services = () => {
 
         {/* 5. Process */}
         <section className="max-w-5xl mx-auto">
+          <div className="text-center"><Eyebrow>Process</Eyebrow></div>
           <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-8">How We Work</SplitReveal>
-          <ol className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div className="relative">
+          <div
+            aria-hidden="true"
+            className="absolute left-[10%] right-[10%] top-9 hidden h-0.5 bg-gradient-to-r from-blue-300 via-purple-400 to-blue-300 md:block"
+          />
+          <ol className="relative grid grid-cols-1 md:grid-cols-5 gap-4">
             {process.map((step, i) => (
-              <li key={step.title} data-particle-mask className={`${card} p-5`}>
+              <FadeUp key={step.title} delay={i * 100} className="h-full">
+              <li data-particle-mask className={`${card} h-full p-5`}>
                 <div className="h-8 w-8 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-bold flex items-center justify-center mb-3">
                   {i + 1}
                 </div>
@@ -716,12 +764,15 @@ const Services = () => {
                   {step.description}
                 </p>
               </li>
+              </FadeUp>
             ))}
           </ol>
+          </div>
         </section>
 
         {/* 6. Why me */}
         <section className="max-w-3xl mx-auto">
+          <div className="text-center"><Eyebrow>Why me</Eyebrow></div>
           <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-8">Why Work With Me?</SplitReveal>
           <ul data-particle-mask className={`${card} p-6 space-y-3`}>
             {whyMe.map((w) => (
@@ -739,6 +790,7 @@ const Services = () => {
 
         {/* 7. FAQ */}
         <section className="max-w-3xl mx-auto">
+          <div className="text-center"><Eyebrow>FAQ</Eyebrow></div>
           <SplitReveal as="h2" className="text-2xl md:text-3xl font-bold text-center mb-8">Frequently Asked Questions</SplitReveal>
           <Accordion type="single" collapsible data-particle-mask className={`${card} px-6`}>
             {faqs.map((f, i) => (
