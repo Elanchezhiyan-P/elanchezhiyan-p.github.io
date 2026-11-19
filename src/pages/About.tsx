@@ -1,4 +1,6 @@
-import { FadeUp } from "@/components/Reveal";
+import { FadeUp, RevealWipe } from "@/components/Reveal";
+import { Eyebrow } from "@/components/Eyebrow";
+import { CountUp } from "@/components/CountUp";
 import React, { useState, useEffect } from "react";
 
 interface SkillCardProps {
@@ -842,76 +844,109 @@ const About = () => {
 
       <div className="container mx-auto px-2 py-8 space-y-16 relative z-10">
         {/* Hero Section */}
-        <section className="text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent">
-            About Me
-          </h1>
-          <div className="rounded-2xl p-6 max-w-3xl mx-auto bg-white dark:bg-gray-900 shadow border border-blue-100 dark:border-blue-900">
-            <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-              I'm a{" "}
-              <span className="font-bold text-blue-600 theme-green:text-green-600">
-                seasoned software developer
-              </span>{" "}
-              with
-              <span className="font-bold text-blue-600 theme-green:text-green-600">
-                {" "}
-                {yearsOfExperience}+ years
-              </span>{" "}
-              of experience building scalable, secure cloud applications. My
-              expertise includes .NET technologies,{" "}
-              <span className="font-bold text-indigo-600 theme-green:text-emerald-600">
-                Azure cloud services
-              </span>
-              , CRM integrations, and modern web development frameworks. I'm
-              passionate about continuous learning and currently expanding my
-              skills in{" "}
-              <span className="font-bold text-purple-600 theme-green:text-green-600">
-                AI and machine learning
-              </span>
-              .
-            </p>
-          </div>
-        </section>
+        <section className="max-w-5xl mx-auto">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+            <div className="text-center lg:text-left">
+              <Eyebrow>About</Eyebrow>
+              <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent">
+                About Me
+              </h1>
+              <div className="rounded-2xl p-6 bg-white dark:bg-gray-900 shadow border border-blue-100 dark:border-blue-900 text-left">
+                <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                  I'm a{" "}
+                  <span className="font-bold text-blue-600 theme-green:text-green-600">
+                    seasoned software developer
+                  </span>{" "}
+                  with
+                  <span className="font-bold text-blue-600 theme-green:text-green-600">
+                    {" "}
+                    {yearsOfExperience}+ years
+                  </span>{" "}
+                  of experience building scalable, secure cloud applications. My
+                  expertise includes .NET technologies,{" "}
+                  <span className="font-bold text-indigo-600 theme-green:text-emerald-600">
+                    Azure cloud services
+                  </span>
+                  , CRM integrations, and modern web development frameworks. I'm
+                  passionate about continuous learning and currently expanding my
+                  skills in{" "}
+                  <span className="font-bold text-purple-600 theme-green:text-green-600">
+                    AI and machine learning
+                  </span>
+                  .
+                </p>
+              </div>
 
-        {/* Resume Download Section */}
-        <section className="text-center">
-          <div className="rounded-2xl p-6 max-w-xl mx-auto bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/10 dark:to-indigo-900/10 shadow border border-blue-100 dark:border-blue-900">
-            <h3 className="text-xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
-              Resume
-            </h3>
-            <p className="text-gray-600 dark:text-gray-300 mb-4">
-              Get a detailed overview of my experience, skills, and
-              achievements.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button
-                asChild
-                className="bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 hover:from-blue-700 hover:to-purple-700 theme-green:hover:from-green-700 theme-green:hover:to-emerald-700 text-white px-6 py-2 text-base font-semibold rounded-xl shadow transition-all duration-300 hover:scale-105"
-              >
-                <a
-                  href="/resume/Elanchezhiyan_P.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
+              {/* Quick facts */}
+              <dl className="mt-6 grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0">
+                {[
+                  { value: Number(yearsOfExperience), suffix: "+", label: "Years" },
+                  { value: experiences.length, suffix: "", label: "Roles" },
+                  { value: certifications.length, suffix: "", label: "Certifications" },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-xl border border-blue-100 dark:border-blue-900 bg-white dark:bg-gray-900 py-3 px-2 text-center shadow-sm"
+                  >
+                    <dt className="sr-only">{stat.label}</dt>
+                    <dd className="text-2xl font-bold text-blue-600 dark:text-blue-400 theme-green:text-green-600">
+                      <CountUp to={stat.value} suffix={stat.suffix} />
+                    </dd>
+                    <p className="text-xs text-gray-600 dark:text-gray-400" aria-hidden="true">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </dl>
+
+              {/* Resume actions */}
+              <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+                <Button
+                  asChild
+                  className="bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 hover:from-blue-700 hover:to-purple-700 theme-green:hover:from-green-700 theme-green:hover:to-emerald-700 text-white px-6 py-2 text-base font-semibold rounded-xl shadow transition-all duration-300 hover:scale-105"
                 >
-                  <ExternalLink className="w-5 h-5 mr-2" />
-                  View Resume PDF
-                </a>
-              </Button>
-              <Button
-                onClick={handleResumeDownload}
-                variant="outline"
-                className="border-2 border-blue-600 theme-green:border-green-600 text-blue-600 theme-green:text-green-600 hover:bg-blue-50 theme-green:hover:bg-green-50 px-6 py-2 text-base font-semibold rounded-xl transition-all duration-300 hover:scale-105"
-              >
-                <Download className="w-5 h-5 mr-2" />
-                Download Resume PDF
-              </Button>
+                  <a
+                    href="/resume/Elanchezhiyan_P.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ExternalLink className="w-5 h-5 mr-2" />
+                    View Resume PDF
+                  </a>
+                </Button>
+                <Button
+                  onClick={handleResumeDownload}
+                  variant="outline"
+                  className="border-2 border-blue-600 theme-green:border-green-600 text-blue-600 theme-green:text-green-600 hover:bg-blue-50 theme-green:hover:bg-green-50 px-6 py-2 text-base font-semibold rounded-xl transition-all duration-300 hover:scale-105"
+                >
+                  <Download className="w-5 h-5 mr-2" />
+                  Download Resume PDF
+                </Button>
+              </div>
             </div>
+
+            <RevealWipe className="order-first lg:order-last mx-auto">
+              <div className="relative p-4">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-2 -z-10 rounded-full bg-gradient-to-tr from-blue-500/40 via-purple-500/30 to-pink-500/40 blur-2xl opacity-70"
+                />
+                <img
+                  src="/Elan.jpg"
+                  alt="Elanchezhiyan P - Senior .NET and Azure developer"
+                  width={288}
+                  height={288}
+                  className="h-52 w-52 md:h-72 md:w-72 rounded-full object-cover border-4 border-blue-200 dark:border-blue-800 shadow-2xl"
+                  decoding="async"
+                />
+              </div>
+            </RevealWipe>
           </div>
         </section>
 
         {/* Experience Timeline */}
         <section>
-          <FadeUp><h2 className="text-3xl font-bold text-center mb-10 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
+          <FadeUp className="text-center"><Eyebrow>Experience</Eyebrow><h2 className="text-3xl font-bold text-center mb-10 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
             Professional Journey
           </h2></FadeUp>
           {isMobile ? (
@@ -921,8 +956,8 @@ const About = () => {
               <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-blue-200 via-blue-500 to-blue-800 theme-green:from-green-200 theme-green:via-green-500 theme-green:to-green-800 rounded-full shadow-lg"></div>
               <div className="space-y-12">
                 {experiences.map((exp, index) => (
+                  <FadeUp key={index}>
                   <div
-                    key={index}
                     className={`flex items-center ${
                       index % 2 === 0 ? "flex-row" : "flex-row-reverse"
                     } relative`}
@@ -1013,6 +1048,7 @@ const About = () => {
                       </div>
                     </div>
                   </div>
+                  </FadeUp>
                 ))}
               </div>
             </div>
@@ -1021,7 +1057,7 @@ const About = () => {
 
         {/* Technical Expertise Section */}
         <section>
-          <FadeUp><h2 className="text-3xl font-bold text-center mb-6 bg-gradient-to-r from-blue-300 to-purple-600 theme-green:from-green-300 theme-green:to-emerald-300 bg-clip-text text-transparent">
+          <FadeUp className="text-center"><Eyebrow>Skills</Eyebrow><h2 className="text-3xl font-bold text-center mb-6 bg-gradient-to-r from-blue-300 to-purple-600 theme-green:from-green-300 theme-green:to-emerald-300 bg-clip-text text-transparent">
             Technical Expertise
           </h2></FadeUp>
 
@@ -1240,7 +1276,7 @@ const About = () => {
 
         {/* Certifications */}
         <section>
-          <FadeUp><h2 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
+          <FadeUp className="text-center"><Eyebrow>Credentials</Eyebrow><h2 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
             Certifications & Achievements
           </h2></FadeUp>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -1306,7 +1342,7 @@ const About = () => {
 
         {/* Professional Services Section */}
         <section className="mt-16">
-          <FadeUp><h2 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
+          <FadeUp className="text-center"><Eyebrow>Services</Eyebrow><h2 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
             Professional Services & Mentorship
           </h2></FadeUp>
           <p className="text-lg text-gray-600 dark:text-gray-300 text-center mb-12 max-w-3xl mx-auto">
