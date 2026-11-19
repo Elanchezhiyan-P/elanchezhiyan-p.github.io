@@ -12,14 +12,23 @@ export const Loader: React.FC = () => {
           <span className="absolute w-12 h-12 rounded-full border-2 border-blue-200 dark:border-purple-300 animate-wave delay-600" />
           <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-blue-500 dark:border-purple-500 shadow-xl flex items-center justify-center bg-white dark:bg-gray-900 animate-pulse">
             <img
-              src="https://avatars.githubusercontent.com/u/29861348?v=4"
+              src="/Elan.jpg"
               alt="Elanchezhiyan P"
               className="w-full h-full object-cover"
             />
           </div>
         </div>
-        <h1 className="text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-indigo-600 via-blue-500 to-purple-600 bg-clip-text text-transparent tracking-wide drop-shadow-lg">
-          Elanchezhiyan P
+        {/* Outline wordmark that fills left-to-right (AIT-style) */}
+        <h1
+          className="outline-fill relative mb-2 text-4xl md:text-5xl font-extrabold tracking-[0.2em]"
+          aria-label="Elanchezhiyan P"
+        >
+          <span aria-hidden="true" className="outline-fill-base">
+            ELAN
+          </span>
+          <span aria-hidden="true" className="outline-fill-top">
+            ELAN
+          </span>
         </h1>
         <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-2 font-medium italic">
           Seasoned Software Developer
@@ -33,6 +42,28 @@ export const Loader: React.FC = () => {
         }
         .animate-wave {
           animation: wave 1.8s cubic-bezier(0.4,0,0.2,1) infinite;
+        }
+        .outline-fill-base {
+          color: transparent;
+          -webkit-text-stroke: 1.5px #3b82f6;
+        }
+        .outline-fill-top {
+          position: absolute;
+          left: 0;
+          top: 0;
+          height: 100%;
+          width: 0;
+          overflow: hidden;
+          white-space: nowrap;
+          color: #3b82f6;
+          animation: outline-fill 2.4s ease-in-out infinite;
+        }
+        @keyframes outline-fill {
+          0% { width: 0; }
+          70%, 100% { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .outline-fill-top { animation: none; width: 100%; }
         }
         .delay-300 {
           animation-delay: 0.3s;

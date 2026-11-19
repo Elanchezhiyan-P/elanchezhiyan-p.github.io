@@ -30,6 +30,8 @@ import { FloatingChatbot } from "./FloatingChatbot";
 import { ParticleBackground } from "./ParticleBackground";
 import { ThemeSettings } from "./ThemeSettings";
 import { Loader } from "./Loader";
+import { ScrollToTop } from "./ScrollToTop";
+import { DragCursor } from "./DragCursor";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -316,12 +318,12 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
       {/* Mobile Header */}
       <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/80 dark:bg-black/80 border-b border-gray-200 dark:border-gray-700 shadow-md md:hidden">
-        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center w-full">
             <div className="flex flex-col">
               <Link
                 to="/"
-                className="text-lg font-bold bg-gradient-to-r from-blue-700 to-indigo-700 theme-green:from-green-700 theme-green:to-emerald-700 bg-clip-text text-transparent tracking-wide dark:text-white whitespace-nowrap"
+                className="text-base sm:text-lg font-bold bg-gradient-to-r from-blue-700 to-indigo-700 theme-green:from-green-700 theme-green:to-emerald-700 bg-clip-text text-transparent tracking-wide dark:text-white whitespace-nowrap"
                 style={{
                   WebkitTextStroke: "0.5px #222",
                   textShadow: "0 1px 8px rgba(0,0,0,0.25)",
@@ -335,14 +337,14 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             </div>
             <div className="flex-1" />
             {/* Social Icons flush right */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5">
               {socialLinks.map(({ icon: Icon, href, label, color }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`rounded-full p-2 transition ${color}`}
+                  className={`rounded-full p-1.5 sm:p-2 transition ${color}`}
                   aria-label={label}
                   style={{ lineHeight: 0 }}
                 >
@@ -386,12 +388,12 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="fixed bottom-4 left-4 right-4 z-40 bg-white/90 dark:bg-black/90 backdrop-blur-md rounded-3xl shadow-lg flex justify-around py-3 px-6 border border-gray-200 dark:border-gray-700 md:hidden">
+      <nav className="fixed bottom-4 left-4 right-4 z-40 bg-white/90 dark:bg-black/90 backdrop-blur-md rounded-3xl shadow-lg flex justify-around py-3 px-2 border border-gray-200 dark:border-gray-700 md:hidden">
         {navigation.map((item) => (
           <Link
             key={item.name}
             to={item.href}
-            className={`nav-link flex flex-col items-center text-xs font-semibold transition-colors duration-300 ${
+            className={`nav-link flex flex-col items-center text-[10px] font-semibold transition-colors duration-300 ${
               isActive(item.href)
                 ? "text-blue-700 dark:text-blue-400 theme-green:text-green-700 theme-green:dark:text-green-400"
                 : "text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 theme-green:hover:text-green-600 theme-green:dark:hover:text-green-400"
@@ -433,7 +435,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`rounded-full p-2 transition ${color}`}
+                  className={`rounded-full p-1.5 sm:p-2 transition ${color}`}
                   aria-label={label}
                   style={{ lineHeight: 0 }}
                 >
@@ -529,6 +531,8 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       <div className="block">
         <FloatingChatbot />
       </div>
+      <ScrollToTop />
+      <DragCursor />
 
       {/* Theme Settings Panel */}
       {showSettings && <ThemeSettings onClose={() => setShowSettings(false)} />}

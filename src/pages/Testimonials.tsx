@@ -113,7 +113,7 @@ const Testimonials = () => {
       </div>
 
       {/* Testimonials Carousel for Remaining */}
-      <div className="max-w-3xl mx-auto mb-14 relative">
+      <div className="max-w-3xl mx-auto mb-14 relative" data-cursor="Drag">
         <Carousel opts={{ align: "start", loop: true }} className="w-full">
           <CarouselContent className="-ml-1 md:-ml-2">
             {carouselTestimonials.map((testimonial) => (
