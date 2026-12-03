@@ -1,0 +1,33 @@
+{
+  "base": "https://codebyelan.in",
+  "routes": {
+    "/": {
+      "title": "Elanchezhiyan P - Seasoned Software Developer | .NET & Azure Expert",
+      "description": "Hire Elanchezhiyan P — Senior .NET & Azure Developer. Open for freelance projects. Cloud, DevOps, React."
+    },
+    "/about": {
+      "title": "About Elanchezhiyan P - Senior .NET & Azure Developer | 5+ Years Experience",
+      "description": "Learn about Elanchezhiyan P, a seasoned software developer with 5+ years of experience in .NET Core, Azure Cloud, CRM integrations, and modern web technologies."
+    },
+    "/projects": {
+      "title": "Projects - Elanchezhiyan P | Portfolio & Case Studies",
+      "description": "Explore Elanchezhiyan P's portfolio of enterprise-grade applications including .NET applications, Azure cloud solutions, CRM integrations, and modern web technologies."
+    },
+    "/services": {
+      "title": "Services - Elanchezhiyan P | .NET Performance Audit & Healthcare Integration",
+      "description": "Fixed-scope services from Elanchezhiyan P: a .NET performance audit for slow APIs, memory leaks and database load, and a healthcare .NET integration sprint."
+    },
+    "/blog": {
+      "title": "Blog - Elanchezhiyan P | Articles & Insights",
+      "description": "Read articles and insights from Elanchezhiyan P on .NET development, Azure cloud architecture, software engineering best practices, and modern web technologies."
+    },
+    "/testimonials": {
+      "title": "Testimonials - Elanchezhiyan P | Client & Leadership Feedback",
+      "description": "Feedback from clients and technical leadership Elanchezhiyan P has worked with — on .NET development, scalable architecture, and delivery."
+    },
+    "/contact": {
+      "title": "Contact - Elanchezhiyan P | Let's Build Something",
+      "description": "Get in touch with Elanchezhiyan P, a Senior .NET & Azure Developer, about cloud architecture, backend engineering, API integrations, or technical consulting."
+    }
+  }
+}

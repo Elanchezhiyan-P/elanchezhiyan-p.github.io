@@ -23,6 +23,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { RecognitionSection } from "@/components/RecognitionSection";
 import { BuildCTA } from "@/components/BuildCTA";
+import { TestimonialsPreview } from "@/components/TestimonialsPreview";
 import { Certifications } from "@/components/Certifications";
 import { calculateYearsOfExperience } from "@/utils/dateUtils";
 import { useCountUp } from "@/hooks/useCountUp";
@@ -611,6 +612,8 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <Certifications limit={4} />
         </div>
+
+        <TestimonialsPreview />
 
         <RecognitionSection />
 

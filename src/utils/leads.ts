@@ -1,0 +1,81 @@
+import emailjs from "emailjs-com";
+
+export interface LeadPayload {
+  name: string;
+  email: string;
+  inquiryType: string;
+  subject: string;
+  message: string;
+  turnstileToken: string;
+}
+
+const OUTBOX_KEY = "lead_outbox";
+
+const EMAILJS = {
+  serviceID: "elan_contact_us",
+  templateID: "template_contactus",
+  userID: "vg0hRqmxIAQA94rHt",
+};
+
+const store = async (lead: LeadPayload) => {
+  const res = await fetch("/api/lead", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(lead),
+    keepalive: true,
+  });
+  if (!res.ok) throw new Error(`lead store failed: ${res.status}`);
+};
+
+const notify = (lead: LeadPayload) =>
+  emailjs.send(
+    EMAILJS.serviceID,
+    EMAILJS.templateID,
+    {
+      name: lead.name,
+      email: lead.email,
+      inquiry_type: lead.inquiryType,
+      subject: `[${lead.inquiryType}] ${lead.subject}`,
+      message: lead.message,
+      turnstileToken: lead.turnstileToken,
+    },
+    EMAILJS.userID,
+  );
+
+const readOutbox = (): Omit<LeadPayload, "turnstileToken">[] => {
+  try {
+    return JSON.parse(localStorage.getItem(OUTBOX_KEY) ?? "[]");
+  } catch {
+    return [];
+  }
+};
+
+const queueLocally = (lead: LeadPayload) => {
+  try {
+    // The Turnstile token is single-use, so it is not worth keeping.
+    const { turnstileToken: _t, ...rest } = lead;
+    localStorage.setItem(
+      OUTBOX_KEY,
+      JSON.stringify([...readOutbox(), rest].slice(-5)),
+    );
+  } catch {
+    /* storage unavailable */
+  }
+};
+
+/**
+ * Persists the lead server-side AND emails a notification. The submission
+ * counts as sent if either succeeds, so a lead is no longer lost when
+ * EmailJS fails. If both fail it throws, and a copy is kept in
+ * localStorage so the visitor's text is not silently discarded.
+ */
+export const submitLead = async (lead: LeadPayload): Promise<void> => {
+  const [stored, emailed] = await Promise.allSettled([
+    store(lead),
+    notify(lead),
+  ]);
+  if (stored.status === "rejected" && emailed.status === "rejected") {
+    queueLocally(lead);
+    throw new Error("Lead could not be sent");
+  }
+};

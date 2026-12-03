@@ -17,6 +17,7 @@ import {
   BookOpen,
   MessageSquare,
   Phone,
+  Briefcase,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FloatingSocialSidebar } from "./FloatingSocialSidebar";
@@ -105,6 +106,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     { name: "Home", href: "/", icon: Home },
     { name: "About", href: "/about", icon: User },
     { name: "Projects", href: "/projects", icon: FolderOpen },
+    { name: "Services", href: "/services", icon: Briefcase },
     { name: "Blog", href: "/blog", icon: BookOpen },
     { name: "Testimonials", href: "/testimonials", icon: MessageSquare },
     { name: "Contact", href: "/contact", icon: Phone },

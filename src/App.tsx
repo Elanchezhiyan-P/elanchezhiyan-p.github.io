@@ -19,6 +19,7 @@ const About = React.lazy(() => import("./pages/About"));
 const Projects = React.lazy(() => import("./pages/Projects"));
 const Blog = React.lazy(() => import("./pages/Blog"));
 const Testimonials = React.lazy(() => import("./pages/Testimonials"));
+const Services = React.lazy(() => import("./pages/Services"));
 const Contact = React.lazy(() => import("./pages/Contact"));
 const NotFound = React.lazy(() => import("./pages/NotFound"));
 
@@ -71,8 +72,7 @@ const App = () => {
           <Sonner />
           <BrowserRouter>
             <ScrollToTop />
-            <Helmet>
-              <title>Elanchezhiyan P - Seasoned Software Developer | .NET &amp; Azure Expert</title>
+            <Helmet>
               <meta name="description" content={`Senior .NET & Azure Developer with ${yearsOfExperience}+ years building scalable cloud applications. Expert in DevOps, automation, and modern web technologies.`} />
             </Helmet>
             <JsonLd />
@@ -83,6 +83,7 @@ const App = () => {
                   <Route path="/about" element={<About />} />
                   <Route path="/projects" element={<Projects />} />
                   <Route path="/blog" element={<Blog />} />
+                  <Route path="/services" element={<Services />} />
                   <Route path="/testimonials" element={<Testimonials />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="*" element={<NotFound />} />

@@ -8,6 +8,7 @@ const breadcrumbMap: Record<string, string> = {
   "/": "Home",
   "/about": "About",
   "/projects": "Projects",
+  "/services": "Services",
   "/blog": "Blog",
   "/testimonials": "Testimonials",
   "/contact": "Contact",

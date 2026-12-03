@@ -22,7 +22,9 @@ import {
 } from "@/components/ui/accordion";
 import { useToast } from "@/hooks/use-toast";
 import { Helmet } from "react-helmet-async";
-import emailjs from "emailjs-com";
+import { submitLead } from "@/utils/leads";
+import { offers } from "@/data/offers";
+import { useSearchParams } from "react-router-dom";
 import { Turnstile } from "@marsidev/react-turnstile";
 import { trackContactFormSubmit, trackBookCall } from "@/utils/analytics";
 import { EXPERTISE_DOMAINS } from "@/data/technicalExpertise";
@@ -100,11 +102,13 @@ const FAQS = [
 const Contact = () => {
   const prefersReducedMotion = useReducedMotion();
   const formMountTime = useRef(Date.now());
+  const [searchParams] = useSearchParams();
+  const requestedOffer = offers.find((o) => o.id === searchParams.get("offer"));
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    inquiryType: "",
-    subject: "",
+    inquiryType: requestedOffer ? "Consultation" : "",
+    subject: requestedOffer ? requestedOffer.name : "",
     message: "",
     company: "",
   });
@@ -164,21 +168,15 @@ const Contact = () => {
 
       setIsSubmitting(true);
 
-      const serviceID = "elan_contact_us";
-      const templateID = "template_contactus";
-      const userID = "vg0hRqmxIAQA94rHt";
-
-      const templateParams = {
-        name: formData.name,
-        email: formData.email,
-        inquiry_type: formData.inquiryType,
-        subject: `[${formData.inquiryType}] ${formData.subject}`,
-        message: formData.message,
-        turnstileToken,
-      };
-
       try {
-        await emailjs.send(serviceID, templateID, templateParams, userID);
+        await submitLead({
+          name: formData.name,
+          email: formData.email,
+          inquiryType: formData.inquiryType,
+          subject: formData.subject,
+          message: formData.message,
+          turnstileToken,
+        });
 
         trackContactFormSubmit();
         toast({

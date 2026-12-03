@@ -10,6 +10,7 @@ import {
   type BlogPost,
 } from "@/utils/blogService";
 import { trackBlogClick } from "@/utils/analytics";
+import { OfferCTA } from "@/components/OfferCTA";
 
 const Blog: React.FC = () => {
   const [hoveredPost, setHoveredPost] = useState<number | null>(null);
@@ -247,6 +248,7 @@ const Blog: React.FC = () => {
                       {latestPost.views} views
                     </span>
                   </div>
+                  <OfferCTA title={latestPost.title} tags={latestPost.tags} />
                 </CardContent>
               </div>
             </Card>
@@ -355,6 +357,7 @@ const Blog: React.FC = () => {
                         <ExternalLink className="h-4 w-4" />
                       </a>
                     </Button>
+                    <OfferCTA title={post.title} tags={post.tags} />
                   </CardContent>
                 </Card>
               ))}
