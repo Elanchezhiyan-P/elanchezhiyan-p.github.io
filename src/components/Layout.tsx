@@ -309,7 +309,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <NewsletterSignup variant="footer" />
                 <Link
                   to="/contact"
-                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 theme-green:bg-green-600 theme-green:hover:bg-green-700 rounded-lg transition-colors text-xs font-semibold"
+                  className="px-3 py-1.5 bg-blue-700 hover:bg-blue-800 theme-green:bg-green-700 theme-green:hover:bg-green-800 text-white rounded-lg transition-colors text-xs font-semibold"
                 >
                   Contact Me
                 </Link>
@@ -348,7 +348,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <p className="text-xs md:text-sm mb-1.5">Ready to build something amazing together?</p>
                 <Link
                   to="/contact"
-                  className="inline-block mt-1.5 md:mt-2 px-3 md:px-4 py-1 md:py-1.5 bg-blue-600 hover:bg-blue-700 theme-green:bg-green-600 theme-green:hover:bg-green-700 rounded-lg transition-colors text-xs md:text-sm font-semibold"
+                  className="inline-block mt-1.5 md:mt-2 px-3 md:px-4 py-1 md:py-1.5 bg-blue-700 hover:bg-blue-800 theme-green:bg-green-700 theme-green:hover:bg-green-800 text-white rounded-lg transition-colors text-xs md:text-sm font-semibold"
                 >
                   Contact Me
                 </Link>
@@ -357,7 +357,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           )}
         </div>
 
-        <div className={`${isMobile ? 'mt-3 pt-3' : 'mt-4 md:mt-6 pt-3 md:pt-4'} border-t border-gray-800 text-center text-xs md:text-sm text-gray-500 select-none`}>
+        <div className={`${isMobile ? 'mt-3 pt-3' : 'mt-4 md:mt-6 pt-3 md:pt-4'} border-t border-gray-800 text-center text-xs md:text-sm text-gray-400 select-none`}>
           &copy; {new Date().getFullYear()} Elanchezhiyan P. All rights
           reserved.
         </div>

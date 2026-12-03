@@ -503,6 +503,9 @@ const Index = () => {
                     transition={SPRING}
                     className="flex-shrink-0 px-2 md:px-3"
                     aria-hidden={!isCurrent}
+                    // `inert` removes the off-screen slide's links/buttons from the tab order
+                    // (aria-hidden alone leaves them focusable, which axe flags).
+                    {...(!isCurrent ? ({ inert: "" } as Record<string, string>) : {})}
                   >
                     <div className="group grid md:grid-cols-2 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm hover:shadow-xl transition-shadow duration-500">
                       {/* Image */}
@@ -979,7 +982,7 @@ const TerminalHero: React.FC<{
           <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-green-500/70" />
         </div>
         <img
-          src="/Elan.jpg"
+          src="/Elan-48.webp"
           alt="Elanchezhiyan P"
           width={18}
           height={18}

@@ -16,7 +16,7 @@ export const Preloader: React.FC = () => {
   useEffect(() => {
     if (!visible) return;
     sessionStorage.setItem("preloaderShown", "true");
-    const timer = setTimeout(() => setVisible(false), prefersReducedMotion ? 0 : 900);
+    const timer = setTimeout(() => setVisible(false), prefersReducedMotion ? 0 : 500);
     return () => clearTimeout(timer);
   }, [visible, prefersReducedMotion]);
 

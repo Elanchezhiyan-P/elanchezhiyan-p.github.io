@@ -98,7 +98,8 @@ export const ParticleBackground: React.FC<ParticleBackgroundProps> = ({
         ctx.save();
         ctx.globalAlpha = particle.opacity;
         ctx.fillStyle = `rgb(${rgb})`;
-        ctx.shadowBlur = particle.size * 4;
+        // Canvas shadows are costly on phones; skip them on small screens.
+        ctx.shadowBlur = window.innerWidth < 768 ? 0 : particle.size * 4;
         ctx.shadowColor = `rgb(${rgb})`;
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);

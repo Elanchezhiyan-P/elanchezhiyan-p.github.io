@@ -21,6 +21,7 @@ export const FloatingChatbot: React.FC<FloatingChatbotProps> = ({
           isMobile ? "bottom-[6rem] right-6" : "bottom-6 right-6"
         }`}
         onClick={() => setIsOpen(!isOpen)}
+      aria-label={isOpen ? "Close chat" : "Open chat"}
       >
         {isOpen ? (
           <X className="w-6 h-6" />
