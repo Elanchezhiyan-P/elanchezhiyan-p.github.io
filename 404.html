@@ -3,21 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Content Security Policy - Note: If CSP is set in Cloudflare dashboard, update it there instead -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://codebyelan.in https://*.cloudflare.com https://cdn-cgi.workers.dev https://static.cloudflareinsights.com https://www.google.com https://www.gstatic.com https://challenges.cloudflare.com https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://www.gstatic.com; img-src 'self' data: https: blob: https://anjaneyasassociates.com https://*.anjaneyasassociates.com; connect-src 'self' https://api.emailjs.com https://*.emailjs.com https://api.rss2json.com https://medium.com https://codebyelan.in https://*.cloudflare.com https://static.cloudflareinsights.com https://www.google.com https://*.clarity.ms; frame-src 'self' https://www.google.com https://*.google.com https://www.recaptcha.net https://challenges.cloudflare.com https://www.youtube.com https://youtube.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <!-- CSP is sent as a real HTTP header: see public/_headers -->
 
-    <title>Elanchezhiyan P - Senior .NET & Azure Developer</title>
+    <title>404 - Page Not Found | Elanchezhiyan P</title>
 
     <!-- SEO Meta Tags -->
     <!-- Note: description, keywords, and canonical are set per-page via react-helmet-async -->
     <meta name="author" content="Elanchezhiyan P" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="noindex" />
 
     <!-- Open Graph Meta Tags (For Social Media Sharing) -->
     <!-- og:title, og:description, og:type, and canonical are set per-page via react-helmet-async -->
     <meta property="og:image" content="https://codebyelan.in/Elan.jpg"/>
-    <meta property="og:url" content="https://codebyelan.in" />
+    <meta property="og:url" content="https://codebyelan.in/404" />
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -38,31 +36,23 @@
     <!-- Link to Manifest for Progressive Web App -->
     <link rel="manifest" href="/manifest.json">
 
-    <!-- Preload hero image for LCP -->
-    <link rel="preload" as="image" href="/Elan.jpg">
-
     <!-- Google Fonts (non-render-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+    <script src="/font-loader.js" defer></script>
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
 
     <!-- Placeholder for images or SVGs -->
     <link rel="icon" href="placeholder.svg" type="image/svg+xml" />
 
-    <!-- Microsoft Clarity -->
-    <script>
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "wavpr2530j");
-    </script>
-    <script type="module" crossorigin src="/assets/index-U0Q2E8Fm.js"></script>
+    <!-- Microsoft Clarity (external file so CSP needs no unsafe-inline) -->
+    <script src="/clarity-init.js" async></script>
+    <script type="module" crossorigin src="/assets/index-DXqMzrHd.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-ui-6xXX1PxO.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-utils-CZg22GCF.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-react-faRvhHzj.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-Boh--1Dx.css">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-BwhDoYX8.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CO2hl6M9.css">
+  
   </head>
 
   <body>
