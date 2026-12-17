@@ -17,6 +17,7 @@ import { Certifications } from "@/components/Certifications";
 import { TechnicalExpertise } from "@/components/TechnicalExpertise";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import ElanCutout from "@/assets/elan-cutout.webp";
 
 const VIEWPORT = { once: true, margin: "-80px" };
 
@@ -212,13 +213,10 @@ const About = () => {
                   <Download className="w-4 h-4 md:w-5 md:h-5" />
                 </button>
               </motion.div>
-            </div>
 
-            {/* Right: key metrics — 5 of 12 columns, 2x2 dark stat cards */}
-            <div className="lg:col-span-5">
               <motion.div
                 variants={stagger(0.06)}
-                className="grid grid-cols-2 gap-3 md:gap-4"
+                className="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4 pt-2"
               >
                 {[
                   {
@@ -258,6 +256,34 @@ const About = () => {
                     </div>
                   </motion.div>
                 ))}
+              </motion.div>
+            </div>
+
+            {/* Right: portrait card — 5 of 12 columns */}
+            <div className="lg:col-span-5">
+              <motion.div
+                variants={fadeUp}
+                className="relative isolate flex h-[360px] md:h-[460px] items-end pt-10 justify-center overflow-hidden rounded-2xl border border-indigo-100 dark:border-slate-800 bg-gradient-to-b from-indigo-50 via-white to-indigo-100 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 theme-green:from-emerald-50 theme-green:to-emerald-100 shadow-lg shadow-indigo-100/50"
+              >
+                {/* Soft glow behind the figure */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-[45%] -z-10 h-[75%] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-400/40 dark:bg-indigo-500/30 theme-green:bg-emerald-400/40 blur-3xl"
+                />
+                {/* Shadow on a wrapper so it follows the faded (masked) alpha instead of being clipped to the image box */}
+                <div className="relative h-full drop-shadow-[0_24px_30px_rgba(30,27,75,0.35)]">
+                  <img
+                    src={ElanCutout}
+                    alt="Cartoon illustration of Elanchezhiyan"
+                    width={640}
+                    height={860}
+                    className="h-full w-auto max-w-full object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_62%,rgba(0,0,0,0.5)_82%,transparent_100%)]"
+                    decoding="async"
+                  />
+                </div>
+                <div className="absolute left-3 bottom-3 z-10 rounded-full border border-white/60 dark:border-white/10 bg-white/70 dark:bg-slate-800/70 backdrop-blur px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  Senior .NET &amp; Azure Developer
+                </div>
               </motion.div>
             </div>
           </div>

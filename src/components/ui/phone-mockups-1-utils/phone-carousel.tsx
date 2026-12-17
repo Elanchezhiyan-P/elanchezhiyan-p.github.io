@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export type ImageItem = {
   src: string;
@@ -28,8 +29,8 @@ const FRAME_CONFIG: Record<
     rotation: 25,
   },
   tablet: {
-    stageHeight: "h-[340px]",
-    frameSize: "h-[280px] w-[380px]",
+    stageHeight: "h-[240px] sm:h-[340px]",
+    frameSize: "h-[190px] w-[270px] sm:h-[280px] sm:w-[380px]",
     spacing: 210,
     rotation: 18,
   },
@@ -44,7 +45,10 @@ export function PhoneCarousel({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const count = images.length;
-  const config = FRAME_CONFIG[variant];
+  const isMobile = useIsMobile();
+  const base = FRAME_CONFIG[variant];
+  // Narrower fan on small screens so neighbours do not spill past the card.
+  const config = { ...base, spacing: isMobile ? Math.round(base.spacing * 0.7) : base.spacing };
 
   const goTo = useCallback(
     (index: number) => setActiveIndex(((index % count) + count) % count),
@@ -67,7 +71,7 @@ export function PhoneCarousel({
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className={cn("relative w-full max-w-3xl [perspective:1200px]", config.stageHeight)}>
+      <div className={cn("relative w-full max-w-3xl overflow-hidden [perspective:1200px] md:overflow-visible", config.stageHeight)}>
         {images.map((image, index) => {
           let offset = index - activeIndex;
           if (offset > count / 2) offset -= count;
