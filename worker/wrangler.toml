@@ -1,0 +1,22 @@
+# Lead intake Worker. The site itself is on GitHub Pages; Cloudflare only
+# proxies the domain, and this Worker answers POST codebyelan.in/api/lead.
+name = "lead-intake"
+main = "lead-worker.ts"
+compatibility_date = "2024-01-01"
+
+routes = [
+  { pattern = "codebyelan.in/api/lead", zone_name = "codebyelan.in" }
+]
+
+# Optional KV copy of every lead. Create a namespace, then uncomment:
+#   npx wrangler kv namespace create LEADS
+# [[kv_namespaces]]
+# binding = "LEADS"
+# id = "<namespace id>"
+
+# Secrets (set once, not stored in this file):
+#   npx wrangler secret put SHEETS_WEBHOOK_URL
+#   npx wrangler secret put SHEETS_SECRET
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put TELEGRAM_CHAT_ID
+#   npx wrangler secret put TURNSTILE_SECRET

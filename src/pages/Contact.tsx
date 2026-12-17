@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useCallback, useRef, lazy, Suspense } from "react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import {
   Mail,
@@ -25,9 +25,12 @@ import { Helmet } from "react-helmet-async";
 import { submitLead } from "@/utils/leads";
 import { offers } from "@/data/offers";
 import { useSearchParams } from "react-router-dom";
-import { Turnstile } from "@marsidev/react-turnstile";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { trackContactFormSubmit, trackBookCall } from "@/utils/analytics";
+import { getAttribution } from "@/utils/attribution";
 import { EXPERTISE_DOMAINS } from "@/data/technicalExpertise";
+
+const LocationMap = lazy(() => import("@/components/LocationMap"));
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 16 },
@@ -115,7 +118,7 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
-  const turnstileRef = useRef<any>(null);
+  const turnstileRef = useRef<TurnstileInstance>();
   const { toast } = useToast();
 
   const handleChange = (
@@ -176,9 +179,10 @@ const Contact = () => {
           subject: formData.subject,
           message: formData.message,
           turnstileToken,
+          offer: requestedOffer?.id,
         });
 
-        trackContactFormSubmit();
+        trackContactFormSubmit(getAttribution(), requestedOffer?.id);
         toast({
           title: "Message sent successfully!",
           description:
@@ -209,7 +213,7 @@ const Contact = () => {
         setIsSubmitting(false);
       }
     },
-    [formData, toast, turnstileToken],
+    [formData, toast, turnstileToken, requestedOffer?.id],
   );
 
   const contactInfo = [
@@ -525,6 +529,12 @@ const Contact = () => {
                   Available for remote collaboration
                 </div>
               </div>
+
+              <div className="mt-4">
+                <Suspense fallback={<div className="h-56 rounded-xl bg-slate-100 dark:bg-slate-800" />}>
+                  <LocationMap />
+                </Suspense>
+              </div>
             </div>
           </motion.div>
 
@@ -650,7 +660,7 @@ const Contact = () => {
                   <Turnstile
                     ref={turnstileRef}
                     siteKey="0x4AAAAAACewOzRpVzmZoHfo"
-                    appearance="interaction-only"
+                    options={{ appearance: "interaction-only" }}
                     onSuccess={(token) => {
                       setTurnstileToken(token);
                       setFormError(null);

@@ -43,8 +43,19 @@ export const trackWhatsAppClick = () => {
   trackEvent("Lead Generation", "WhatsApp Click", "WhatsApp Chat");
 };
 
-export const trackContactFormSubmit = () => {
+export const trackContactFormSubmit = (
+  attribution?: { source: string; medium: string; campaign: string } | null,
+  offer?: string,
+) => {
   trackEvent("Lead Generation", "Contact Form Submit", "Contact Page");
+  // GA4 recommended conversion event, tagged with the campaign that drove it.
+  window.zaraz?.track("generate_lead", {
+    event_category: "Lead Generation",
+    event_label: offer || "contact_form",
+    lead_source: attribution?.source ?? "unknown",
+    lead_medium: attribution?.medium ?? "unknown",
+    lead_campaign: attribution?.campaign ?? "",
+  });
 };
 
 export const trackResumeDownload = () => {

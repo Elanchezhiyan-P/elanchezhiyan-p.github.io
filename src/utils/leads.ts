@@ -1,4 +1,5 @@
 import emailjs from "emailjs-com";
+import { getAttribution, type Attribution } from "@/utils/attribution";
 
 export interface LeadPayload {
   name: string;
@@ -7,6 +8,7 @@ export interface LeadPayload {
   subject: string;
   message: string;
   turnstileToken: string;
+  offer?: string;
 }
 
 const OUTBOX_KEY = "lead_outbox";
@@ -21,11 +23,18 @@ const store = async (lead: LeadPayload) => {
   const res = await fetch("/api/lead", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(lead),
+    body: JSON.stringify({ ...lead, attribution: getAttribution() }),
     keepalive: true,
   });
   if (!res.ok) throw new Error(`lead store failed: ${res.status}`);
 };
+
+const describeSource = (a: Attribution | null) =>
+  a
+    ? [a.source, a.medium, a.campaign, a.clickId && "click-id", a.landingPath]
+        .filter(Boolean)
+        .join(" / ")
+    : "unknown";
 
 const notify = (lead: LeadPayload) =>
   emailjs.send(
@@ -37,6 +46,8 @@ const notify = (lead: LeadPayload) =>
       inquiry_type: lead.inquiryType,
       subject: `[${lead.inquiryType}] ${lead.subject}`,
       message: lead.message,
+      source: describeSource(getAttribution()),
+      offer: lead.offer ?? "",
       turnstileToken: lead.turnstileToken,
     },
     EMAILJS.userID,
