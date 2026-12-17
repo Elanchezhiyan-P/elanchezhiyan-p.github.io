@@ -124,6 +124,15 @@ const STATIC_FALLBACK_POSTS: BlogPost[] = [
   },
 ];
 
+interface RssItem {
+  title: string;
+  description: string;
+  pubDate: string;
+  author?: string;
+  categories?: string[];
+  link?: string;
+}
+
 export const fetchBlogPosts = async (): Promise<{ posts: BlogPost[]; mediumLink: string }> => {
   try {
     const res = await axios.get(
@@ -137,16 +146,16 @@ export const fetchBlogPosts = async (): Promise<{ posts: BlogPost[]; mediumLink:
       return { posts: STATIC_FALLBACK_POSTS, mediumLink: MEDIUM_PROFILE_URL };
     }
 
-    const items = res.data.items;
+    const items: RssItem[] = res.data.items;
     const mediumLink = res.data.feed?.link || MEDIUM_PROFILE_URL;
 
     const sortedItems = items.sort(
-      (a: any, b: any) =>
+      (a, b) =>
         new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime()
     );
 
     const mappedPosts: BlogPost[] = sortedItems.map(
-      (item: any, index: number) => {
+      (item, index) => {
         const plainText = item.description.replace(/<\/?[^>]+(>|$)/g, "");
         const imgMatch = item.description.match(/<img[^>]+src="([^">]+)"/);
         const extractedImg = imgMatch?.[1];
