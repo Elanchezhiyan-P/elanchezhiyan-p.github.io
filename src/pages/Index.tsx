@@ -27,6 +27,7 @@ import { TestimonialsPreview } from "@/components/TestimonialsPreview";
 import { Certifications } from "@/components/Certifications";
 import { calculateYearsOfExperience } from "@/utils/dateUtils";
 import { useCountUp } from "@/hooks/useCountUp";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { trackBookCall, trackProjectView, trackCertificationClick } from "@/utils/analytics";
 import projectsData from "@/data/projects.json";
 
@@ -38,6 +39,7 @@ import ScoutImage from "@/assets/project/Scout.webp";
 import IOSBackupToolImage from "@/assets/project/Scout-iOS.webp";
 import Qliq1sImage from "@/assets/project/Qliq1s.webp";
 import ExpertConnectImage from "@/assets/project/expertconnectlegal.webp";
+import AnjaneyasAssociatesImage from "@/assets/project/anjaneyas-associates.webp";
 import KuralInsightsImage from "@/assets/project/kural-insights.webp";
 import GitHubUserSearchImage from "@/assets/project/github-user-search.webp";
 import WorldCountryExplorerImage from "@/assets/project/WorldCountryExplorer.webp";
@@ -130,6 +132,7 @@ const Index = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [selectedTech, setSelectedTech] = useState<number | null>(null);
+  const isMobile = useIsMobile();
   const prefersReducedMotion = useReducedMotion();
 
   const featuredProjects = projectsData.filter((project) => project.featured);
@@ -144,6 +147,7 @@ const Index = () => {
     "ios-backup-tool": IOSBackupToolImage,
     qliq1s: Qliq1sImage,
     "expert-connect-legal": ExpertConnectImage,
+    "anjaneyas-associates": AnjaneyasAssociatesImage,
     "kural-insights": KuralInsightsImage,
     "gitHub-user-search": GitHubUserSearchImage,
     "world-country-explorer": WorldCountryExplorerImage,
@@ -343,13 +347,14 @@ const Index = () => {
             ];
             const arcCenter = (techs.length - 1) / 2;
             return (
-              <div className="flex justify-center gap-3 sm:gap-4 md:gap-6 overflow-x-auto md:overflow-visible pb-3 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="grid grid-cols-4 gap-x-2 gap-y-4 justify-items-center pb-3 px-1 sm:gap-x-4 md:flex md:justify-center md:gap-6">
                 {techs.map((tech, index) => {
                   const normalized = (index - arcCenter) / arcCenter; // -1..1
                   // True arc: a parabola across the whole row, not just the
                   // middle few — center sits highest, edges settle lowest.
-                  const lift = 34 * (1 - normalized * normalized);
-                  const rotate = normalized * 14;
+                  // Arc is desktop-only: on mobile the badges sit in a plain grid.
+                  const lift = isMobile ? 0 : 34 * (1 - normalized * normalized);
+                  const rotate = isMobile ? 0 : normalized * 14;
                   const isSelected = selectedTech === index;
                   return (
                     <motion.button

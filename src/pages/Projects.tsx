@@ -11,6 +11,7 @@ import ScoutImage from "@/assets/project/Scout.webp";
 import IOSBackupToolImage from "@/assets/project/Scout-iOS.webp";
 import Qliq1sImage from "@/assets/project/Qliq1s.webp";
 import ExpertConnectImage from "@/assets/project/expertconnectlegal.webp";
+import AnjaneyasAssociatesImage from "@/assets/project/anjaneyas-associates.webp";
 import KuralInsightsImage from "@/assets/project/kural-insights.webp";
 import GitHubUserSearchImage from "@/assets/project/github-user-search.webp";
 import WorldCountryExplorerImage from "@/assets/project/WorldCountryExplorer.webp";
@@ -40,6 +41,7 @@ const Projects = () => {
     "ios-backup-tool": IOSBackupToolImage,
     qliq1s: Qliq1sImage,
     "expert-connect-legal": ExpertConnectImage,
+    "anjaneyas-associates": AnjaneyasAssociatesImage,
     "kural-insights": KuralInsightsImage,
     "gitHub-user-search": GitHubUserSearchImage,
     "world-country-explorer": WorldCountryExplorerImage,

@@ -158,6 +158,32 @@
     "projectType": "Web Application"
   },
   {
+    "id": "anjaneyas-associates",
+    "title": "Anjaneyas Associates",
+    "description": "A business website for an HR, tax, finance and insurance consultancy in Namakkal, presenting its services and testimonials and making it easy for visitors to request a free consultation.",
+    "image": "AnjaneyasAssociatesImage",
+    "technologies": [
+      "PHP",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "links": {
+      "live": "https://anjaneyasassociates.com/"
+    },
+    "type": "client",
+    "featured": false,
+    "keyFeatures": [
+      "Service pages for health, life and general insurance, tax services and financial planning",
+      "Free consultation call-to-action and WhatsApp contact",
+      "Client testimonials and photo gallery",
+      "Responsive layout for mobile and desktop",
+      "Search-friendly page titles and descriptions"
+    ],
+    "technicalImplementation": "Built in PHP as a multi-page business website with a responsive layout, shared header and footer, and clear calls-to-action for consultation requests.",
+    "projectType": "Web Application"
+  },
+  {
     "id": "kural-insights",
     "title": "Kural Insights",
     "description": "A minimalistic React web app that displays a random Thirukural verse with its English and Tamil translations every time the page is refreshed.",
