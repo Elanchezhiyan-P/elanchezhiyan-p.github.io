@@ -220,8 +220,8 @@ const Contact = () => {
     {
       icon: Mail,
       label: "Email",
-      value: "elanche97@gmail.com",
-      href: "mailto:elanche97@gmail.com",
+      value: "info@codebyelan.in",
+      href: "mailto:info@codebyelan.in",
     },
     {
       icon: Phone,
@@ -474,7 +474,7 @@ const Contact = () => {
               </Button>
             </a>
             <a
-              href="mailto:elanche97@gmail.com"
+              href="mailto:info@codebyelan.in"
               className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors underline-offset-4 hover:underline"
             >
               or email me directly

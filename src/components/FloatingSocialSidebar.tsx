@@ -32,7 +32,7 @@ export const FloatingSocialSidebar: React.FC = () => {
     },
     {
       icon: Mail,
-      href: "mailto:elanche97@gmail.com",
+      href: "mailto:info@codebyelan.in",
       label: "Email",
       hoverColor:
         "hover:bg-red-600 hover:shadow-red-500/25 dark:hover:bg-red-500 dark:hover:shadow-red-400/25",

@@ -54,7 +54,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     },
     {
       icon: Mail,
-      href: "mailto:elanche97@gmail.com",
+      href: "mailto:info@codebyelan.in",
       label: "Email",
       color:
         "bg-white dark:bg-gray-900 text-red-600 dark:text-red-400 border border-red-300 dark:border-red-700 hover:bg-red-100 dark:hover:bg-red-800",
