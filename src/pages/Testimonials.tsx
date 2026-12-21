@@ -165,7 +165,7 @@ const Testimonials = () => {
           content="Feedback from clients and technical leadership on .NET development, scalable architecture, and delivery."
         />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://codebyelan.in/testimonials" />
+        <link rel="canonical" href="https://codebyelan.in/testimonials/" />
       </Helmet>
 
       <div className="container mx-auto px-4 py-8 md:py-12">

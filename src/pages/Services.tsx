@@ -110,7 +110,7 @@ const Services: React.FC = () => {
           name="description"
           content="Fixed-scope services from Elanchezhiyan P: Azure security and private networking, Azure deployment, .NET performance, code and architecture review, API integration, React and React Native."
         />
-        <link rel="canonical" href="https://codebyelan.in/services" />
+        <link rel="canonical" href="https://codebyelan.in/services/" />
       </Helmet>
 
       <div className="relative overflow-hidden pt-12 md:pt-20 pb-10">

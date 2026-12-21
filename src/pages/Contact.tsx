@@ -431,7 +431,7 @@ const Contact = () => {
           content="Get in touch about cloud architecture, backend engineering, API integrations, or technical consulting."
         />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://codebyelan.in/contact" />
+        <link rel="canonical" href="https://codebyelan.in/contact/" />
       </Helmet>
 
       <div className="container mx-auto px-4 py-8 md:py-16">

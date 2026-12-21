@@ -30,7 +30,9 @@ const homeShell = renderHomeShell();
 await vite.close();
 
 const render = (path, { title, description }, { noindex = false } = {}) => {
-  const url = base + (path === "/" ? "" : path);
+  // GitHub Pages serves each route as <route>/index.html and 301-redirects the
+  // slash-less URL to the slash one, so the canonical URL must end in a slash.
+  const url = base + (path === "/" ? "" : path + "/");
   let html = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(

@@ -146,7 +146,7 @@ const About = () => {
           content="Team Lead and Full Stack .NET Developer with expertise in Azure, distributed systems, AI engineering and healthcare interoperability."
         />
         <meta property="og:type" content="profile" />
-        <link rel="canonical" href="https://codebyelan.in/about" />
+        <link rel="canonical" href="https://codebyelan.in/about/" />
       </Helmet>
 
       <div className="container mx-auto px-4 pt-8 pb-4 md:py-12">

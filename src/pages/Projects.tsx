@@ -142,7 +142,7 @@ const Projects = () => {
           content="Explore a portfolio of enterprise-grade applications built for scalability, performance, and impact."
         />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://codebyelan.in/projects" />
+        <link rel="canonical" href="https://codebyelan.in/projects/" />
       </Helmet>
       <div className="container mx-auto px-4 py-8 md:py-20">
         <div className="text-center mb-8 md:mb-16">
