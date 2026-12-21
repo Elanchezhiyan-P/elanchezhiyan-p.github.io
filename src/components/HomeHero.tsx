@@ -92,7 +92,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
               <span className="font-semibold text-gray-900 dark:text-gray-100">
                 {yearsOfExperience}+ years
               </span>{" "}
-              leading 20+ engineers across six concurrent products and architecting scalable, secure Azure cloud applications and AI features — built for the
+              of experience leading 20+ engineers across six concurrent products and architecting scalable, secure Azure cloud applications and AI features — built for the
               load, the audit, and the 2&nbsp;a.m. page.
             </motion.p>
           </div>
@@ -166,7 +166,7 @@ const AnimatedStats: React.FC<{ yearsOfExperience: number }> = ({
     suffix: "+",
   });
   const performanceCounter = useCountUp({
-    end: 40,
+    end: 30,
     duration: 1800,
     suffix: "%",
   });
@@ -182,7 +182,7 @@ const AnimatedStats: React.FC<{ yearsOfExperience: number }> = ({
     },
     {
       ...performanceCounter,
-      label: "Faster",
+      label: "Faster APIs",
     },
   ];
 
