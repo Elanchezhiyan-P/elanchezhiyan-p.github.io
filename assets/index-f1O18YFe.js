@@ -1,0 +1,1 @@
+import{b as e,h as s}from"./vendor-react--yx4kTym.js";import{f as u}from"./index-DrWEyPw1.js";var c=s.useId||(()=>{}),f=0;function i(t){const[r,a]=e.useState(c());return u(()=>{a(o=>o??String(f++))},[t]),t||(r?`radix-${r}`:"")}export{i as u};
