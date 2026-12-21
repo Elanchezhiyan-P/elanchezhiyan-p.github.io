@@ -72,7 +72,7 @@ const ReviewerIdentity: React.FC<{
   testimonial: Testimonial;
   avatarSize?: string;
 }> = ({ testimonial, avatarSize = "w-12 h-12" }) => (
-  <div className="flex items-center gap-3">
+  <div className="flex min-w-0 max-w-full items-center gap-3">
     <img
       src={testimonial.avatar}
       alt=""
@@ -82,7 +82,7 @@ const ReviewerIdentity: React.FC<{
     />
     <div className="min-w-0">
       <div className="flex items-center gap-1.5">
-        <span className="font-bold text-slate-900 dark:text-white text-sm truncate">
+        <span className="font-bold text-slate-900 dark:text-white text-sm break-words min-w-0">
           {testimonial.name}
         </span>
         {testimonial.linkedin && (
@@ -97,7 +97,7 @@ const ReviewerIdentity: React.FC<{
           </a>
         )}
       </div>
-      <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+      <div className="text-xs text-slate-500 dark:text-slate-400 break-words">
         {testimonial.role} &middot; {testimonial.company}
       </div>
     </div>
@@ -212,12 +212,12 @@ const Testimonials = () => {
           >
             Featured Feedback
           </h2>
-          <div className="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-gray-900 p-6 md:p-8 shadow-sm">
+          <div className="relative overflow-hidden rounded-3xl border border-blue-100 dark:border-slate-700 bg-gradient-to-br from-white via-blue-50/70 to-indigo-50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950 theme-green:via-green-50/70 theme-green:to-emerald-50 theme-green:dark:via-slate-900 theme-green:dark:to-green-950 p-6 md:p-10 shadow-lg shadow-blue-900/5">
             <Quote
-              className="absolute top-6 right-6 w-6 h-6 text-slate-200 dark:text-slate-700"
+              className="w-10 h-10 p-2.5 rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-900/50 dark:text-blue-300 theme-green:bg-green-100 theme-green:text-green-700 theme-green:dark:bg-green-900/50 theme-green:dark:text-green-300 mb-5"
               aria-hidden="true"
             />
-            <blockquote className="text-base md:text-lg font-medium text-slate-800 dark:text-slate-100 leading-relaxed mb-6 pr-8">
+            <blockquote className="text-base md:text-lg font-medium text-slate-800 dark:text-slate-100 leading-relaxed mb-6">
               "{featuredTestimonial.quote}"
             </blockquote>
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -247,7 +247,7 @@ const Testimonials = () => {
           </h2>
 
           <div
-            className="relative px-8 md:px-12"
+            className="relative pb-14 md:pb-0 md:px-12"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onFocusCapture={() => setIsPaused(true)}
@@ -268,9 +268,9 @@ const Testimonials = () => {
                     key={testimonial.id}
                     className="pl-4 md:pl-6 basis-full sm:basis-1/2"
                   >
-                    <div className="h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-gray-900 p-6 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col">
+                    <div className="h-full rounded-3xl border border-blue-100 dark:border-slate-800 bg-white dark:bg-gray-900 p-6 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col">
                       <Quote
-                        className="w-5 h-5 text-slate-200 dark:text-slate-700 mb-3"
+                        className="w-9 h-9 p-2 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300 theme-green:bg-green-50 theme-green:text-green-700 theme-green:dark:bg-green-900/40 theme-green:dark:text-green-300 mb-4"
                         aria-hidden="true"
                       />
                       <blockquote className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-5 flex-1">
@@ -294,7 +294,7 @@ const Testimonials = () => {
               type="button"
               onClick={() => api?.scrollPrev()}
               aria-label="Previous feedback"
-              className="absolute left-0 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="absolute left-0 bottom-0 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
             >
               <ChevronLeft className="w-4 h-4 text-slate-600 dark:text-slate-300" />
             </button>
@@ -302,14 +302,14 @@ const Testimonials = () => {
               type="button"
               onClick={() => api?.scrollNext()}
               aria-label="Next feedback"
-              className="absolute right-0 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="absolute right-0 bottom-0 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
             >
               <ChevronRight className="w-4 h-4 text-slate-600 dark:text-slate-300" />
             </button>
           </div>
 
           {scrollSnaps.length > 1 && (
-            <div className="flex justify-center gap-1.5 mt-6">
+            <div className="relative w-fit mx-auto flex justify-center gap-4 -mt-7 mb-3 md:mt-6 md:mb-0">
               {scrollSnaps.map((_, index) => (
                 <button
                   key={index}
@@ -317,7 +317,7 @@ const Testimonials = () => {
                   onClick={() => api?.scrollTo(index)}
                   aria-label={`Go to feedback ${index + 1}`}
                   aria-current={index === current}
-                  className={`h-1.5 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
+                  className={`relative before:absolute before:-inset-x-2 before:-inset-y-4 before:content-[''] h-1.5 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
                     index === current
                       ? "bg-blue-600 theme-green:bg-green-600 w-6"
                       : "w-1.5 bg-slate-300 dark:bg-slate-600 hover:bg-blue-400 dark:hover:bg-blue-500"

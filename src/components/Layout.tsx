@@ -56,6 +56,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [isMobile, setIsMobile] = useState(() => typeof window !== "undefined" && window.innerWidth < 768);
+  const [isCompactNav, setIsCompactNav] = useState(() => typeof window !== "undefined" && window.innerWidth < 1200);
   const location = useLocation();
   const idle = useIdle();
   const [showParticles, setShowParticles] = useState(false);
@@ -106,7 +107,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       root.classList.add("theme-blue");
     }
 
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    const checkMobile = () => { setIsMobile(window.innerWidth < 768); setIsCompactNav(window.innerWidth < 1200); };
 
     window.addEventListener("resize", checkMobile);
 
@@ -147,7 +148,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       )}
 
       {/* Desktop Header */}
-      {!isMobile && (
+      {!isCompactNav && (
         <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-black/80 border-b border-gray-200/50 dark:border-gray-700/50 shadow-lg shadow-blue-500/5 dark:shadow-blue-500/10 transition-all duration-300">
           <div className="container mx-auto px-6 py-4 flex items-center justify-between">
             {/* Logo */}
@@ -211,9 +212,9 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       )}
 
       {/* Mobile Header */}
-      {isMobile && (
+      {isCompactNav && (
         <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-black/85 border-b border-gray-200/50 dark:border-gray-700/50 shadow-lg shadow-blue-500/5 dark:shadow-blue-500/10">
-          <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="container mx-auto px-3 sm:px-6 py-4 flex items-center justify-between">
             <div className="flex items-center w-full min-w-0">
               <Link
                 to="/"
@@ -227,7 +228,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               </Link>
               <div className="flex-1 min-w-0" />
               {/* Social Icons flush right */}
-              <div className="flex items-center gap-2 ml-2 flex-shrink-0">
+              <div className="flex items-center gap-1 ml-1 sm:gap-2 sm:ml-2 flex-shrink-0">
                 {socialLinks.map(({ icon: Icon, href, label, color }) => (
                   <a
                     key={label}
@@ -242,7 +243,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   </a>
                 ))}
               </div>
-              <div className="flex items-center gap-2 ml-2">
+              <div className="flex items-center gap-1 ml-1 sm:gap-2 sm:ml-2">
                 <Button
                   variant="ghost"
                   size="sm"
@@ -274,15 +275,15 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Main Content */}
       <main
         className={
-          isMobile ? "pt-20 pb-2 px-4" : "pt-0 pb-2 px-8 max-w-6xl mx-auto"
+          isCompactNav ? "pt-20 pb-2 px-4" : "pt-0 pb-2 px-8 max-w-6xl mx-auto"
         }
       >
         {children}
       </main>
 
       {/* Mobile Bottom Navigation */}
-      {isMobile && (
-        <nav className="fixed bottom-4 left-4 right-4 z-40 bg-white/90 dark:bg-black/90 backdrop-blur-md rounded-3xl shadow-lg flex justify-around items-center py-2.5 px-2 border border-gray-200 dark:border-gray-700">
+      {isCompactNav && (
+        <nav className="fixed bottom-4 left-2 right-2 sm:left-4 sm:right-4 z-40 bg-white/90 dark:bg-black/90 backdrop-blur-md rounded-3xl shadow-lg flex justify-around items-center py-2.5 px-0 gap-px sm:px-2 sm:gap-0 border border-gray-200 dark:border-gray-700">
           {navigation.map((item) => (
             <Link
               key={item.name}
@@ -295,14 +296,14 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               aria-current={isActive(item.href) ? "page" : undefined}
             >
               <item.icon className="w-5 h-5 mb-0.5 flex-shrink-0" />
-              <span className="text-[10px] leading-tight text-center truncate w-full">{item.name}</span>
+              <span className="text-[10px] leading-tight text-center truncate w-full">{item.name === "Testimonials" ? "Reviews" : item.name}</span>
             </Link>
           ))}
         </nav>
       )}
 
       {/* Footer */}
-      <footer className={`bg-gray-900 dark:bg-black/95 backdrop-blur-sm text-gray-300 ${isMobile ? 'py-4 pb-44' : 'py-6 md:py-8'} mt-2`}>
+      <footer className={`bg-gray-900 dark:bg-black/95 backdrop-blur-sm text-gray-300 ${isCompactNav ? 'py-4 pb-44' : 'py-6 md:py-8'} mt-2`}>
         <div className={`container mx-auto px-4 md:px-6 ${isMobile ? 'space-y-3' : 'grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6'}`}>
           {isMobile ? (
             <>
@@ -347,7 +348,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             <>
               {/* Desktop: Original 4-column layout */}
               <div>
-                <h3 className="text-lg md:text-xl font-extrabold mb-1.5 md:mb-2 bg-gradient-to-r from-blue-500 to-indigo-500 theme-green:from-green-500 theme-green:to-emerald-500 bg-clip-text text-transparent">
+                <h3 className="whitespace-nowrap text-base lg:text-xl font-extrabold mb-1.5 md:mb-2 bg-gradient-to-r from-blue-500 to-indigo-500 theme-green:from-green-500 theme-green:to-emerald-500 bg-clip-text text-transparent">
                   Elanchezhiyan P
                 </h3>
                 <p className="text-xs md:text-sm leading-relaxed max-w-xs">
@@ -394,10 +395,10 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Floating Components */}
       {idle && (
         <Suspense fallback={null}>
-          {!isMobile && <FloatingSocialSidebar />}
-          <FloatingChatbot isMobile={isMobile} />
-          <FloatingWhatsApp isMobile={isMobile} />
-        </Suspense>
+          {!isCompactNav && <FloatingSocialSidebar />}
+          <FloatingChatbot isMobile={isCompactNav} />
+          {isCompactNav && <FloatingWhatsApp isMobile={isCompactNav} />}
+                  </Suspense>
       )}
 
       {/* Theme Settings Panel */}

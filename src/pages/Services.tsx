@@ -179,12 +179,18 @@ const Services: React.FC = () => {
             </ul>
           </section>
 
-          {/* Filter: scrolls sideways on small screens */}
-          <div className="-mx-4 mb-7 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+          {/* Filter: mobile dropdown and desktop category buttons */}
+          <div className="mb-7">
+            <label className="block space-y-2 sm:hidden">
+              <span className="block text-sm font-semibold">Filter services</span>
+              <select value={filter} onChange={(event) => setFilter(event.target.value as Filter)} className="h-12 w-full rounded-xl border border-border bg-card px-4 text-base font-medium text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                {FILTERS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
+                </select>
+            </label>
             <div
               role="group"
               aria-label="Filter services"
-              className="mx-auto flex w-max items-center gap-1 rounded-full border bg-card/80 p-1 backdrop-blur"
+              className="mx-auto hidden w-max items-center gap-1 rounded-full border bg-card/80 p-1 backdrop-blur sm:flex"
             >
               {FILTERS.map((f) => {
                 const active = filter === f.id;
@@ -194,7 +200,7 @@ const Services: React.FC = () => {
                     type="button"
                     onClick={() => setFilter(f.id)}
                     aria-pressed={active}
-                    className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                    className={`relative min-h-[44px] min-w-0 rounded-full px-2 py-2 text-xs leading-tight font-medium transition-colors sm:min-h-0 sm:shrink-0 sm:whitespace-nowrap sm:px-4 sm:text-sm ${
                       active ? "text-white" : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
@@ -237,7 +243,7 @@ const Services: React.FC = () => {
             </h2>
             <ol className="grid gap-3 md:grid-cols-3 md:gap-4">
               {STEPS.map((s, i) => (
-                <li key={s.title} className="flex gap-4 rounded-2xl border bg-card p-5 md:block">
+                <motion.li key={s.title} initial={reduce ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : i * 0.1 }} className="flex gap-4 rounded-2xl border bg-card p-5 md:block">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white theme-green:from-green-600 theme-green:to-emerald-600 md:mb-4">
                     {i + 1}
                   </span>
@@ -245,7 +251,7 @@ const Services: React.FC = () => {
                     <h3 className="mb-1 font-semibold">{s.title}</h3>
                     <p className="text-sm text-muted-foreground">{s.text}</p>
                   </div>
-                </li>
+                </motion.li>
               ))}
             </ol>
           </motion.section>

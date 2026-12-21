@@ -776,11 +776,11 @@ const Contact = () => {
           </h3>
           <Accordion type="single" collapsible className="w-full">
             {FAQS.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`}>
-                <AccordionTrigger className="text-left text-sm font-semibold text-slate-800 dark:text-slate-100">
+              <AccordionItem key={index} value={`item-${index}`} className="mb-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-colors data-[state=open]:border-blue-300 dark:border-slate-800 dark:bg-slate-900 dark:data-[state=open]:border-blue-700 last:mb-0">
+                <AccordionTrigger className="text-left text-sm font-semibold text-slate-800 dark:text-slate-100 px-5 py-4 md:text-base hover:no-underline data-[state=open]:text-blue-700 dark:data-[state=open]:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                <AccordionContent className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed px-5">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>

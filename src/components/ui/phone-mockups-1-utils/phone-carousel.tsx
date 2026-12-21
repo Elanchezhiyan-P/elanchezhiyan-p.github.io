@@ -30,8 +30,8 @@ const FRAME_CONFIG: Record<
   },
   tablet: {
     stageHeight: "h-[240px] sm:h-[340px]",
-    frameSize: "h-[190px] w-[270px] sm:h-[280px] sm:w-[380px]",
-    spacing: 210,
+    frameSize: "w-[min(270px,80%)] aspect-[27/19] sm:w-[min(380px,70%)] sm:aspect-[19/14]",
+    spacing: 150,
     rotation: 18,
   },
 };
@@ -71,7 +71,7 @@ export function PhoneCarousel({
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className={cn("relative w-full max-w-3xl overflow-hidden [perspective:1200px] md:overflow-visible", config.stageHeight)}>
+      <div className={cn("relative w-full max-w-3xl overflow-hidden [perspective:1200px] ", config.stageHeight)}>
         {images.map((image, index) => {
           let offset = index - activeIndex;
           if (offset > count / 2) offset -= count;

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ExternalLink, Github, Filter, Star, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Helmet } from "react-helmet-async";
 import projectsData from "../data/projects.json";
 import SeahorseImage from "@/assets/project/Seahorse.webp";
@@ -39,8 +40,12 @@ import TessaImage from "@/assets/project/tessa.webp";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { PhoneCarousel } from "@/components/ui/phone-mockups-1-utils/phone-carousel";
+import { motion, useReducedMotion } from "motion/react";
+const MotionCard = motion.create(Card);
+
 
 const Projects = () => {
+  const reduce = useReducedMotion();
   const imageMap = {
     "seahorse-analytics": SeahorseImage,
     "mps-finance": MpsImage,
@@ -162,7 +167,7 @@ const Projects = () => {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search projects by name, tech, or keyword…"
+              placeholder="Search projects…"
               aria-label="Search projects"
               className="w-full pl-9 pr-9 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-500 theme-green:focus:ring-green-400 transition-shadow"
             />
@@ -178,7 +183,8 @@ const Projects = () => {
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2 justify-center">
+                    <div className="space-y-2 sm:hidden"><span className="block text-sm font-semibold text-gray-700 dark:text-gray-200">Filter projects</span><Select value={filter} onValueChange={setFilter}><SelectTrigger aria-label="Filter projects" className="h-auto min-h-12 gap-2 rounded-xl [&>span]:line-clamp-2 border-blue-200 bg-white px-3 font-medium shadow-sm transition-colors hover:border-blue-400 focus:ring-blue-500 dark:border-blue-900 dark:bg-gray-900 [&>span]:flex-1 [&>span]:text-left"><Filter className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" /><SelectValue /></SelectTrigger><SelectContent position="popper" sideOffset={6} className="max-h-[50vh] w-[var(--radix-select-trigger-width)] rounded-xl border-blue-100 bg-white p-1 shadow-xl dark:border-blue-900 dark:bg-gray-900"><SelectItem value="all" className="my-0.5 rounded-lg py-3 font-medium focus:bg-blue-50 focus:text-blue-700 data-[state=checked]:bg-blue-50 data-[state=checked]:text-blue-700 dark:focus:bg-blue-950 dark:focus:text-blue-200 dark:data-[state=checked]:bg-blue-950 dark:data-[state=checked]:text-blue-200">All Projects</SelectItem>{allprojectType.slice(0, 100).sort((a, b) => a.localeCompare(b)).map((tech) => <SelectItem key={tech} value={tech} className="my-0.5 rounded-lg py-3 font-medium focus:bg-blue-50 focus:text-blue-700 data-[state=checked]:bg-blue-50 data-[state=checked]:text-blue-700 dark:focus:bg-blue-950 dark:focus:text-blue-200 dark:data-[state=checked]:bg-blue-950 dark:data-[state=checked]:text-blue-200">{tech}</SelectItem>)}</SelectContent></Select></div>
+                              <div className="hidden sm:flex flex-wrap gap-2 justify-center">
             <div className="group relative">
               <div className="absolute inset-0 border-2 border-transparent group-hover:border-t-blue-500 group-hover:border-l-blue-500 theme-green:group-hover:border-t-green-500 theme-green:group-hover:border-l-green-500 transition-all duration-300 rounded-md" />
               <Button
@@ -227,14 +233,14 @@ const Projects = () => {
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
         {filteredProjects.map((project, index) => (
-          <Card
+          <MotionCard
             key={project.id}
-            className={`group overflow-hidden hover:shadow-xl transition-all duration-500 relative ${
+            className={`group overflow-hidden hover:shadow-xl transition-shadow duration-500 relative ${
               project.featured
                 ? "ring-2 ring-blue-500 ring-opacity-50 dark:ring-blue-400 theme-green:ring-green-500 theme-green:dark:ring-green-400 shadow-lg"
                 : ""
             }`}
-            style={{ animationDelay: `${index * 100}ms` }}
+            initial={reduce ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-32px" }} transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : (index % 3) * 0.08 }}
           >
             {project.featured && (
               <div className="absolute top-3 right-3 z-10">
@@ -360,7 +366,7 @@ const Projects = () => {
                 </Button>
               </div>
             </CardContent>
-          </Card>
+          </MotionCard>
         ))}
       </div>
     </div>

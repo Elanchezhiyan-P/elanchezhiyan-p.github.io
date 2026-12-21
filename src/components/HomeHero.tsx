@@ -71,7 +71,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
 
             <motion.h1
               variants={heroRise}
-              className="font-mono font-bold text-4xl md:text-5xl lg:text-6xl leading-[1.02] tracking-tight text-balance text-gray-900 dark:text-gray-100"
+              className="font-mono font-bold text-[clamp(1.5rem,8vw,2.25rem)] md:text-5xl lg:text-6xl leading-[1.02] tracking-tight text-balance text-gray-900 dark:text-gray-100"
             >
               Elanchezhiyan P
               <span className="sr-only"> — Team Lead | Full Stack .NET Developer | Azure Cloud &amp; Distributed Systems | AI Engineering</span>
@@ -88,22 +88,32 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
               variants={heroRise}
               className="font-plex text-base leading-relaxed text-gray-600 dark:text-gray-400 max-w-[46ch]"
             >
-              Team Lead with{" "}
-              <span className="font-semibold text-gray-900 dark:text-gray-100">
-                {yearsOfExperience}+ years
-              </span>{" "}
-              of experience leading 20+ engineers across six concurrent products and architecting scalable, secure Azure cloud applications and AI features — built for the
-              load, the audit, and the 2&nbsp;a.m. page.
-            </motion.p>
+              I help teams build scalable, secure .NET and Azure applications and AI features. With {yearsOfExperience}+ years of experience and a background leading 20+ engineers across six concurrent products, I bring technical leadership to your project.
+                          </motion.p>
           </div>
 
-          <motion.div variants={stagger(0.05)} className="flex flex-wrap gap-2">
+          <motion.div variants={stagger(0.05)} className="grid grid-cols-2 gap-2">
+            <motion.div variants={fadeUp} {...pressable} className="col-span-2">
+              <a
+                href="https://topmate.io/elanchezhiyan_poosamani/1648346"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={trackBookCall}
+              >
+                <Button
+                  size="lg"
+                  className="w-full h-auto min-h-11 whitespace-normal text-center bg-blue-700 theme-green:bg-green-700 text-white px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm hover:bg-blue-800 theme-green:hover:bg-green-800"
+                                  >
+                  Book a free 15-minute discovery call
+                </Button>
+              </a>
+            </motion.div>
             <motion.div variants={fadeUp} {...pressable}>
               <Link to="/projects">
                 <Button
                   size="lg"
-                  className="group relative bg-blue-700 theme-green:bg-green-700 text-white px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm hover:bg-blue-800 theme-green:hover:bg-green-800 transition-colors duration-200"
-                >
+                  variant="outline" className="w-full group border-gray-500 text-gray-800 hover:bg-gray-100 dark:border-gray-400 dark:text-gray-100 dark:hover:bg-gray-800 transition-colors duration-200 px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm"
+                                  >
                   <span className="flex items-center gap-2">
                     View my work
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -112,27 +122,11 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
               </Link>
             </motion.div>
             <motion.div variants={fadeUp} {...pressable}>
-              <a
-                href="https://topmate.io/elanchezhiyan_poosamani"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={trackBookCall}
-              >
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="group px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm border-2 border-gray-400 dark:border-gray-600 bg-white dark:bg-gray-900 shadow-sm text-gray-800 dark:text-gray-200 hover:border-blue-700 dark:hover:border-blue-400 theme-green:hover:border-green-700 hover:text-blue-700 dark:hover:text-blue-400 theme-green:hover:text-green-700 transition-colors duration-200"
-                >
-                  Book a call
-                </Button>
-              </a>
-            </motion.div>
-            <motion.div variants={fadeUp} {...pressable}>
               <Link to="/contact">
                 <Button
                   size="lg"
-                  variant="ghost"
-                  className="px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm text-gray-600 dark:text-gray-400 hover:text-blue-700 dark:hover:text-blue-400 theme-green:hover:text-green-700 hover:bg-gray-100 dark:hover:bg-gray-800/60 transition-colors duration-200"
+                  variant="outline"
+                  className="px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm w-full border-gray-500 text-gray-800 hover:bg-gray-100 dark:border-gray-400 dark:text-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
                 >
                   Get in touch
                 </Button>

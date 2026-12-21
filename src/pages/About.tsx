@@ -17,7 +17,7 @@ import { Certifications } from "@/components/Certifications";
 import { TechnicalExpertise } from "@/components/TechnicalExpertise";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import ElanCutout from "@/assets/elan-cutout.webp";
+import ElanPortrait from "@/assets/elan-portrait-transparent.png";
 
 const VIEWPORT = { once: true, margin: "-80px" };
 
@@ -34,6 +34,7 @@ const stagger = (staggerChildren: number): Variants => ({
 
 
 const About = () => {
+  const prefersReducedMotion = useReducedMotion();
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const yearsOfExperience = calculateYearsOfExperience();
 
@@ -259,23 +260,8 @@ const About = () => {
                 variants={fadeUp}
                 className="relative isolate flex h-[360px] md:h-[460px] items-end pt-10 justify-center overflow-hidden rounded-2xl border border-indigo-100 dark:border-slate-800 bg-gradient-to-b from-indigo-50 via-white to-indigo-100 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 theme-green:from-emerald-50 theme-green:to-emerald-100 shadow-lg shadow-indigo-100/50"
               >
-                {/* Soft glow behind the figure */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-[45%] -z-10 h-[75%] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-400/40 dark:bg-indigo-500/30 theme-green:bg-emerald-400/40 blur-3xl"
-                />
-                {/* Shadow on a wrapper so it follows the faded (masked) alpha instead of being clipped to the image box */}
-                <div className="relative h-full drop-shadow-[0_24px_30px_rgba(30,27,75,0.35)]">
-                  <img
-                    src={ElanCutout}
-                    alt="Cartoon illustration of Elanchezhiyan"
-                    width={640}
-                    height={860}
-                    className="h-full w-auto max-w-full object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_62%,rgba(0,0,0,0.5)_82%,transparent_100%)]"
-                    decoding="async"
-                  />
-                </div>
-                <div className="absolute left-3 bottom-3 z-10 rounded-full border border-white/60 dark:border-white/10 bg-white/70 dark:bg-slate-800/70 backdrop-blur px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <img src={ElanPortrait} alt="Portrait of Elanchezhiyan in a dark suit" className="absolute inset-0 h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_62%,rgba(0,0,0,0.5)_82%,transparent_100%)]" decoding="async" />
+                                <div className="absolute left-3 bottom-3 z-10 rounded-full border border-white/60 dark:border-white/10 bg-white/70 dark:bg-slate-800/70 backdrop-blur px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
                   Team Lead | Full Stack .NET Developer
                 </div>
               </motion.div>
@@ -285,9 +271,9 @@ const About = () => {
 
         {/* Experience Timeline */}
         <section className="mb-6 md:mb-12">
-          <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-center mb-6 md:mb-12 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent">
+          <motion.h2 initial={prefersReducedMotion ? false : "hidden"} whileInView="show" viewport={VIEWPORT} variants={fadeUp} className="text-2xl md:text-4xl lg:text-5xl font-bold text-center mb-6 md:mb-12 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent">
             Professional Journey
-          </h2>
+          </motion.h2>
 
           {isMobile ? (
             <MobileTimeline experiences={experiences} />
@@ -319,11 +305,6 @@ interface Experience {
   companyWebsite?: string;
 }
 
-/**
- * A single milestone on the trail: blurred and shrunk while off-center,
- * sharp and full-size once it crosses into the viewport's middle band —
- * the "coming into focus as you scroll" effect.
- */
 const TrailNode: React.FC<{
   exp: Experience;
   index: number;
@@ -336,27 +317,16 @@ const TrailNode: React.FC<{
   const focused = isCurrent || prefersReducedMotion || inFocus;
   const isEven = index % 2 === 0;
 
-  // 0 = oldest (furthest away), 1 = most recent — every role still gets its
-  // own card, but past ones sit smaller and dimmer the further back they
-  // are, then sharpen to full size as they scroll through the focus band.
+  // Dot size grows towards the current role.
   const depth = total > 1 ? index / (total - 1) : 1;
   const dotSize = isCurrent ? 26 : Math.round(10 + depth * 8);
-  const restOpacity = isCurrent ? 1 : 0.5 + depth * 0.4;
-  const restScale = isCurrent ? 1 : 0.88 + depth * 0.1;
-  const restBlur = isCurrent ? 0 : Math.max(0, (1 - depth) * 1.2 - 0.15);
 
   const RoleIcon = exp.type === "promotion" ? Trophy : Briefcase;
 
   const dot = (
     <div
-      className={`relative z-10 justify-self-center flex-shrink-0 md:[grid-column:2] md:[grid-row:1] ${
-        isCurrent
-          ? ""
-          : isEven
-            ? "md:translate-x-[-16px]"
-            : "md:translate-x-[16px]"
-      }`}
-    >
+      className="relative z-10 justify-self-center flex-shrink-0 md:[grid-column:2] md:[grid-row:1]"
+          >
       {isCurrent && (
         <>
           <span className="absolute -inset-2 rounded-full bg-emerald-400/30 blur-md" />
@@ -386,26 +356,13 @@ const TrailNode: React.FC<{
 
   const card = (
     <div
-      className={`group relative glass rounded-2xl border-2 shadow-lg transition-shadow duration-500 hover:shadow-xl p-5 md:p-6 ${
+      className={`group relative bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm rounded-2xl border-2 shadow-lg transition-shadow duration-500 hover:shadow-xl p-5 md:p-6 ${
         isCurrent
           ? "border-green-400/70 dark:border-green-500/70 shadow-xl"
           : "border-blue-300/50 dark:border-blue-700/40 theme-green:border-green-300/50 theme-green:dark:border-green-700/40"
       }`}
-      style={
-        isCurrent
-          ? undefined
-          : {
-              opacity: focused ? 1 : restOpacity,
-              transform: focused ? undefined : `scale(${restScale})`,
-              filter:
-                focused || restBlur <= 0.05
-                  ? undefined
-                  : `blur(${restBlur}px)`,
-              transition:
-                "opacity 0.7s ease-out, filter 0.7s ease-out, transform 0.7s ease-out",
-            }
-      }
-    >
+      style={!isCurrent && focused ? { boxShadow: "0 12px 28px rgba(37, 99, 235, 0.2)" } : undefined}
+          >
       <div className="flex items-start gap-3 mb-3">
         <div
           className={`w-9 h-9 md:w-10 md:h-10 rounded-lg flex items-center justify-center shadow-sm flex-shrink-0 ${
@@ -419,10 +376,8 @@ const TrailNode: React.FC<{
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
             <span
-              className={`font-mono font-semibold text-blue-600 dark:text-blue-400 theme-green:text-green-600 ${
-                isCurrent ? "text-xs" : "text-[11px]"
-              }`}
-            >
+              className="font-mono font-semibold text-sm text-blue-600 dark:text-blue-400 theme-green:text-green-600"
+                          >
               {exp.year}
             </span>
             {isCurrent && (
@@ -437,7 +392,7 @@ const TrailNode: React.FC<{
             )}
           </div>
           <h3
-            className={`font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent leading-tight ${
+            className={`font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 dark:from-blue-300 dark:via-purple-300 dark:to-indigo-300 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent leading-tight ${
               isCurrent ? "text-xl md:text-2xl" : "text-base md:text-lg"
             }`}
           >
@@ -452,7 +407,7 @@ const TrailNode: React.FC<{
           target="_blank"
           rel="noopener noreferrer"
           className={`inline-flex items-center gap-2 font-semibold text-blue-700 dark:text-blue-300 theme-green:text-green-700 hover:underline ${
-            isCurrent ? "mb-4 text-sm" : "mb-2 text-xs md:text-sm"
+            isCurrent ? "mb-4 text-sm" : "mb-2 text-sm"
           }`}
         >
           <ExternalLink className="w-3.5 h-3.5" />
@@ -461,7 +416,7 @@ const TrailNode: React.FC<{
       ) : (
         <div
           className={`font-semibold text-gray-700 dark:text-gray-300 ${
-            isCurrent ? "mb-4 text-sm" : "mb-2 text-xs md:text-sm"
+            isCurrent ? "mb-4 text-sm" : "mb-2 text-sm"
           }`}
         >
           {exp.company}
@@ -470,7 +425,7 @@ const TrailNode: React.FC<{
 
       <div
         className={`flex items-center gap-2 text-gray-600 dark:text-gray-400 ${
-          isCurrent ? "mb-3 text-sm" : "mb-2 text-xs"
+          isCurrent ? "mb-3 text-sm" : "mb-2 text-sm"
         }`}
       >
         <MapPin
@@ -491,7 +446,7 @@ const TrailNode: React.FC<{
 
       <p
         className={`text-gray-700 dark:text-gray-300 leading-relaxed ${
-          isCurrent ? "text-sm md:text-base" : "text-xs md:text-sm"
+          isCurrent ? "text-sm md:text-base" : "text-sm md:text-base"
         }`}
       >
         {exp.description}
@@ -504,6 +459,7 @@ const TrailNode: React.FC<{
       ref={ref}
       className="relative grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4 md:gap-8"
     >
+      <div aria-hidden="true" className="hidden md:block absolute left-1/2 -translate-x-1/2 w-3 rounded-full border-x border-white/70 shadow-md pointer-events-none" style={{ top: index === 0 ? "50%" : "-24px", bottom: index === total - 1 ? "50%" : "-24px", background: "repeating-linear-gradient(to bottom, white 0 8px, transparent 8px 16px) center / 2px 100% no-repeat, rgba(51, 65, 85, 0.8)" }} />
       {dot}
       <div className={`md:[grid-row:1] ${isEven ? "md:[grid-column:1]" : "md:[grid-column:3]"}`}>
         {card}
@@ -512,16 +468,11 @@ const TrailNode: React.FC<{
   );
 };
 
-/**
- * Professional Journey as a receding trail over the hand-picked landscape
- * illustration — the artwork itself carries the winding path, so the cards
- * just need to sit on top of it, no synthetic connecting line required.
- */
 const TrailJourney: React.FC<{ experiences: Experience[] }> = ({
   experiences,
 }) => {
   return (
-    <div className="relative isolate overflow-hidden rounded-3xl max-w-4xl mx-auto px-4 py-8 md:px-10 md:py-14">
+    <div className="relative isolate overflow-hidden rounded-3xl max-w-5xl mx-auto px-4 py-8 md:px-10 md:py-14">
       {/* Landscape backdrop — a gradient fallback under the real, hand-picked
           trail illustration (low-poly trees, stone path, bridge, compass).
           The image is dimmed way down in dark mode rather than swapped,

@@ -111,19 +111,21 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-2">
-          <div className="flex gap-2">
+          {/* Stacked: the footer column is narrow, and an input has an intrinsic
+              minimum width, so a side-by-side row pushed the button out of it. */}
+          <div className="flex flex-col gap-2">
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="your@email.com"
               required
-              className="flex-1 px-3 py-1.5 rounded-lg border border-gray-600 bg-gray-800 text-white text-xs focus:ring-2 focus:ring-blue-500 theme-green:focus:ring-green-500 focus:border-transparent transition-colors placeholder-gray-400"
+              className="w-full min-w-0 px-3 py-1.5 rounded-lg border border-gray-600 bg-gray-800 text-white text-xs focus:ring-2 focus:ring-blue-500 theme-green:focus:ring-green-500 focus:border-transparent transition-colors placeholder-gray-400"
             />
             <button
               type="submit"
               disabled={status === "loading"}
-              className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 theme-green:bg-green-600 theme-green:hover:bg-green-700 rounded-lg transition-colors text-xs font-semibold text-white"
+              className="w-full px-3 py-1.5 bg-blue-600 hover:bg-blue-700 theme-green:bg-green-600 theme-green:hover:bg-green-700 rounded-lg transition-colors text-xs font-semibold text-white"
             >
               {status === "loading" ? "..." : "Subscribe"}
             </button>

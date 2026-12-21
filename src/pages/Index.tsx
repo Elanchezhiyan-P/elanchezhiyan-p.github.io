@@ -217,7 +217,7 @@ const Index = () => {
                       <span
                         className={`absolute -inset-1.5 rounded-full border-2 border-dashed transition-opacity duration-300 ${
                           isSelected
-                            ? "opacity-100 border-blue-500 dark:border-blue-400 theme-green:border-green-500 animate-spin"
+                            ? "opacity-100 border-blue-500 dark:border-blue-400 theme-green:border-green-500 motion-safe:animate-spin"
                             : "opacity-0 border-transparent"
                         }`}
                         style={{ animationDuration: "4s" }}
@@ -266,10 +266,10 @@ const Index = () => {
                 key={index}
                 variants={fadeUp}
                 {...pressable}
-                className="glass rounded-xl p-4 border-2 border-blue-200/50 dark:border-blue-800/50 theme-green:border-green-200/50 theme-green:dark:border-green-800/50 hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 theme-green:dark:hover:border-green-600 transition-colors duration-300 hover:shadow-lg"
+                className="group glass rounded-xl p-4 border-2 border-blue-200/50 dark:border-blue-800/50 theme-green:border-green-200/50 theme-green:dark:border-green-800/50 hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 theme-green:dark:hover:border-green-600 transition-colors duration-300 hover:shadow-lg"
               >
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 theme-green:from-green-500 theme-green:to-emerald-600 flex items-center justify-center text-white shadow-md">
+                  <div className="transition-transform duration-300 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:scale-110 w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 theme-green:from-green-500 theme-green:to-emerald-600 flex items-center justify-center text-white shadow-md">
                     {achievement.icon}
                   </div>
                   <h3 className="text-sm font-bold text-gray-900 dark:text-white">
@@ -628,7 +628,7 @@ const WhatIDoSection: React.FC = () => {
         {/* Fanned photo stack — hover/click a service on the right to bring
             its screenshot to the front; the rest settle into a dimmed fan
             behind it. Pure state + Framer Motion, no extra library. */}
-        <div className="relative h-40 sm:h-48 md:h-56 max-w-xs" aria-hidden="true">
+        <div className="relative h-40 sm:h-48 md:h-56 max-w-xs overflow-hidden sm:overflow-visible" aria-hidden="true">
           {SERVICES.map((service, index) => {
             const isActive = index === activeIndex;
             const offset = index - activeIndex;
