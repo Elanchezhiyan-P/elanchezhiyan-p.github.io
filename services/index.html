@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="/theme-init.js"></script>
     <!-- CSP is sent as a real HTTP header: see public/_headers -->
 
     <title>Services - Elanchezhiyan P | Azure Security, .NET, Node.js, PHP &amp; React</title>
@@ -36,22 +37,20 @@
     <!-- Link to Manifest for Progressive Web App -->
     <link rel="manifest" href="/manifest.json">
 
-    <!-- Google Fonts (non-render-blocking) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script src="/font-loader.js" defer></script>
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+    <!-- Fonts are self-hosted (see @font-face in src/index.css); preload only the ones the pre-rendered first screen uses (more would compete with CSS and JS for bandwidth) -->
+    <link rel="preload" href="/fonts/ibm-plex-mono-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Placeholder for images or SVGs -->
     <link rel="icon" href="placeholder.svg" type="image/svg+xml" />
 
     <!-- Microsoft Clarity (external file so CSP needs no unsafe-inline) -->
     <script src="/clarity-init.js" async></script>
-    <script type="module" crossorigin src="/assets/index-zix9_o42.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/vendor-ui-CrvcWrZp.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-utils-DWLBRg_f.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-react-B4b6qe1L.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DxrF-H8y.css">
+    <script type="module" crossorigin src="/assets/index-C9960Idx.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react--yx4kTym.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DFZ2gxfP.css">
   
     <meta name="description" content="Fixed-scope services from Elanchezhiyan P: Azure security and private networking, Azure deployment, .NET performance, code and architecture review, API integration, React and React Native." />
     <link rel="canonical" href="https://codebyelan.in/services" />
