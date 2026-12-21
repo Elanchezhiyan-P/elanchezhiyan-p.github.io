@@ -18,14 +18,14 @@ export const FloatingSocialSidebar: React.FC = () => {
   const socialLinks = [
     {
       icon: Github,
-      href: "https://github.com/elanchezhiyan-p",
+      href: "https://github.com/Elanchezhiyan-P",
       label: "GitHub",
       hoverColor:
         "hover:bg-gray-800 hover:shadow-gray-500/25 dark:hover:bg-gray-700 dark:hover:shadow-gray-400/25",
     },
     {
       icon: Linkedin,
-      href: "https://linkedin.com/in/elanchezhiyan-p",
+      href: "https://linkedin.com/in/Elanchezhiyan-P",
       label: "LinkedIn",
       hoverColor:
         "hover:bg-blue-700 hover:shadow-blue-500/25 dark:hover:bg-blue-600 dark:hover:shadow-blue-400/25 theme-green:hover:bg-green-700 theme-green:hover:shadow-green-500/25 theme-green:dark:hover:bg-green-600 theme-green:dark:hover:shadow-green-400/25",

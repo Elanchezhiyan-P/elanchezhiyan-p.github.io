@@ -1,6 +1,6 @@
 # Elanchezhiyan P's portfolio
 
-A modern portfolio and project showcase web application for Elanchezhiyan P, a seasoned software developer specializing in .NET, Azure, CRM integrations, and cloud-native solutions.
+A modern portfolio and project showcase web application for Elanchezhiyan P, a Team Lead and Full Stack .NET Developer specializing in Azure, distributed systems, AI engineering, and cloud-native solutions.
 
 ## Features
 

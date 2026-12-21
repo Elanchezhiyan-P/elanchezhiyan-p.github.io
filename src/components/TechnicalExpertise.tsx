@@ -7,6 +7,9 @@ import {
   Database,
   Activity,
   Layers,
+  Brain,
+  ShieldCheck,
+  HeartPulse,
   ChevronDown,
 } from "lucide-react";
 import {
@@ -35,6 +38,9 @@ const DOMAIN_ICONS: Record<string, React.FC<{ className?: string }>> = {
   "data-persistence": Database,
   "devops-reliability": Activity,
   "architecture-practices": Layers,
+  "ai-llm": Brain,
+  "identity-security": ShieldCheck,
+  healthcare: HeartPulse,
 };
 
 /** How many supporting (secondary) pills show before a card needs "+N more". */

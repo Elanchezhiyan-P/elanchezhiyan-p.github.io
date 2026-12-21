@@ -27,6 +27,15 @@ import GoHighLevelImage from "@/assets/project/GoHighLevelImage.webp";
 import ClinicalDischargePdfImage from "@/assets/project/ClinicalDischargePdf.webp";
 import SmartFinanceSystemImage from "@/assets/project/SmartFinanceSystem.webp";
 import PythonPackageVisualizerImage from "@/assets/project/python-package-visualizer.webp";
+import MathKangarooImage from "@/assets/project/Mathkangaroo.webp";
+import MathKangarooTeamImage from "@/assets/project/Mathkangaroo-Team.webp";
+import ScantronImage from "@/assets/project/Scantron.webp";
+import AiDocumentChatbotImage from "@/assets/project/AiDocumentChatbot.webp";
+import TitaniumWebProxyImage from "@/assets/project/TitaniumWebProxy.webp";
+import Html2CanvasImage from "@/assets/project/Html2Canvas.webp";
+import ClassClimateParityImage from "@/assets/project/ClassClimateParity.webp";
+import PenvascImage from "@/assets/project/Penvasc.webp";
+import TessaImage from "@/assets/project/tessa.webp";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { PhoneCarousel } from "@/components/ui/phone-mockups-1-utils/phone-carousel";
@@ -57,6 +66,15 @@ const Projects = () => {
     "clinical-discharge-pdf-engine": ClinicalDischargePdfImage,
     "smart-finance-system": SmartFinanceSystemImage,
     "python-package-visualizer": PythonPackageVisualizerImage,
+    "math-kangaroo": MathKangarooImage,
+    "math-kangaroo-team": MathKangarooTeamImage,
+    penvasc: PenvascImage,
+    "class-climate-parity": ClassClimateParityImage,
+    scantron: ScantronImage,
+    "ai-document-chatbot": AiDocumentChatbotImage,
+    "titanium-web-proxy": TitaniumWebProxyImage,
+    html2canvas: Html2CanvasImage,
+    "tessa-windows-assistant": TessaImage,
   };
 
   const [filter, setFilter] = useState("all");
@@ -226,11 +244,21 @@ const Projects = () => {
               </div>
             )}
             <div className="relative overflow-hidden aspect-video">
-              <img
-                src={imageMap[project.id]}
-                alt={project.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-              />
+              {imageMap[project.id] ? (
+                <img
+                  src={imageMap[project.id]}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+              ) : (
+                <div
+                  className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-700 theme-green:from-green-600 theme-green:to-emerald-700 px-4 text-center text-lg font-bold text-white"
+                  role="img"
+                  aria-label={project.title}
+                >
+                  {project.title}
+                </div>
+              )}
               <div className="absolute inset-0 border-2 border-transparent group-hover:border-t-blue-500 group-hover:border-l-blue-500 theme-green:group-hover:border-t-green-500 theme-green:group-hover:border-l-green-500 transition-all duration-300" />
             </div>
 

@@ -2,12 +2,12 @@
   "base": "https://codebyelan.in",
   "routes": {
     "/": {
-      "title": "Elanchezhiyan P - Seasoned Software Developer | .NET & Azure Expert",
-      "description": "Hire Elanchezhiyan P — Senior .NET & Azure Developer. Open for freelance projects. Cloud, DevOps, React."
+      "title": "Elanchezhiyan P - Team Lead | Full Stack .NET Developer | Azure & AI Engineering",
+      "description": "Elanchezhiyan P — Team Lead and Full Stack .NET Developer. Azure cloud, distributed systems and AI engineering (RAG, Semantic Kernel, MCP). Open for freelance projects."
     },
     "/about": {
-      "title": "About Elanchezhiyan P - Senior .NET & Azure Developer | 5+ Years Experience",
-      "description": "Learn about Elanchezhiyan P, a seasoned software developer with 5+ years of experience in .NET Core, Azure Cloud, CRM integrations, and modern web technologies."
+      "title": "About Elanchezhiyan P - Team Lead | Full Stack .NET Developer | 7+ Years Experience",
+      "description": "Learn about Elanchezhiyan P, a Team Lead and Full Stack .NET Developer with 7+ years of experience in C#, ASP.NET Core, React, Angular, Microsoft Azure, distributed systems and AI engineering."
     },
     "/projects": {
       "title": "Projects - Elanchezhiyan P | Portfolio & Case Studies",
@@ -27,7 +27,7 @@
     },
     "/contact": {
       "title": "Contact - Elanchezhiyan P | Let's Build Something",
-      "description": "Get in touch with Elanchezhiyan P, a Senior .NET & Azure Developer, about cloud architecture, backend engineering, API integrations, or technical consulting."
+      "description": "Get in touch with Elanchezhiyan P, a Team Lead and Full Stack .NET Developer, about cloud architecture, backend engineering, API integrations, or technical consulting."
     }
   }
 }

@@ -224,6 +224,12 @@ const Contact = () => {
       href: "mailto:info@codebyelan.in",
     },
     {
+      icon: Mail,
+      label: "Email (job opportunities)",
+      value: "elanche97@gmail.com",
+      href: "mailto:elanche97@gmail.com",
+    },
+    {
       icon: Phone,
       label: "Phone",
       value: "+91 9942644999",
@@ -232,8 +238,8 @@ const Contact = () => {
     {
       icon: Linkedin,
       label: "LinkedIn",
-      value: "linkedin.com/in/elanchezhiyan-p",
-      href: "https://linkedin.com/in/elanchezhiyan-p",
+      value: "linkedin.com/in/Elanchezhiyan-P",
+      href: "https://linkedin.com/in/Elanchezhiyan-P",
       external: true,
     },
   ];
@@ -410,7 +416,7 @@ const Contact = () => {
         <title>Contact - Elanchezhiyan P | Let's Build Something</title>
         <meta
           name="description"
-          content="Get in touch with Elanchezhiyan P, a Senior .NET & Azure Developer, about cloud architecture, backend engineering, API integrations, or technical consulting."
+          content="Get in touch with Elanchezhiyan P, a Team Lead and Full Stack .NET Developer, about cloud architecture, backend engineering, API integrations, or technical consulting."
         />
         <meta
           name="keywords"

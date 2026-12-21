@@ -26,8 +26,8 @@ export const JsonLd = () => {
     name: "Elanchezhiyan P",
     url: BASE_URL,
     image: `${BASE_URL}/Elan.jpg`,
-    jobTitle: "Senior Software Developer",
-    description: `B.E (Bachelor of Engineering) graduate and Seasoned Software Developer with ${yearsOfExperience}+ years of experience in .NET, Azure, CRM integrations, and cloud architecture.`,
+    jobTitle: "Team Lead",
+    description: `Team Lead and Full Stack .NET Developer with ${yearsOfExperience}+ years of experience in C#, ASP.NET Core, React, Angular, Microsoft Azure, distributed systems and AI engineering. B.E. in Electrical & Electronics Engineering, Anna University.`,
     email: "info@codebyelan.in",
     telephone: "+919942644999",
     address: {
@@ -37,13 +37,19 @@ export const JsonLd = () => {
       addressCountry: "IN",
     },
     sameAs: [
-      "https://github.com/elanchezhiyan-p",
-      "https://linkedin.com/in/elanchezhiyan-p",
+      "https://github.com/Elanchezhiyan-P",
+      "https://linkedin.com/in/Elanchezhiyan-P",
       "https://medium.com/@elanchezhiyan",
     ],
     knowsAbout: [
       ".NET Core",
+      "ASP.NET Core",
       "Azure",
+      "Azure OpenAI",
+      "Semantic Kernel",
+      "RAG",
+      "Distributed Systems",
+      "Microservices",
       "React",
       "TypeScript",
       "SQL Server",
@@ -51,10 +57,11 @@ export const JsonLd = () => {
       "DevOps",
       "Cloud Architecture",
       "CRM Integration",
+      "Healthcare Interoperability (FHIR)",
     ],
     alumniOf: {
       "@type": "EducationalOrganization",
-      name: "Bachelor of Engineering",
+      name: "Anna University, Chennai",
     },
   };
 
@@ -63,7 +70,7 @@ export const JsonLd = () => {
     "@type": "WebSite",
     name: "Elanchezhiyan P - Portfolio",
     url: BASE_URL,
-    description: `Portfolio of Elanchezhiyan P, a Seasoned Software Developer with ${yearsOfExperience}+ years of experience specializing in .NET, Azure, and cloud architecture.`,
+    description: `Portfolio of Elanchezhiyan P, a Team Lead and Full Stack .NET Developer with ${yearsOfExperience}+ years of experience specializing in .NET, Azure cloud, distributed systems and AI engineering.`,
     author: {
       "@type": "Person",
       name: "Elanchezhiyan P",

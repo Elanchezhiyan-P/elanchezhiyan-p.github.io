@@ -53,9 +53,21 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: "Azure SQL", icon: "☁️" },
       { name: "Azure Storage Table", icon: "📋" },
       { name: ".NET MVC with Azure", icon: "☁️" },
+      { name: "Azure App Service", icon: "☁️" },
+      { name: "Azure Functions", icon: "☁️" },
+      { name: "Azure Container Apps", icon: "☁️" },
+      { name: "Azure Service Bus", icon: "☁️" },
+      { name: "Azure Event Grid", icon: "☁️" },
+      { name: "Azure API Management", icon: "☁️" },
     ],
     supporting: [
       { name: "CosmosDB", icon: "🌌" },
+      { name: "Azure Blob Storage", icon: "☁️" },
+      { name: "Application Insights", icon: "☁️" },
+      { name: "Azure Key Vault", icon: "☁️" },
+      { name: "Azure Front Door", icon: "☁️" },
+      { name: "Barracuda Firewall", icon: "☁️" },
+      { name: "AWS (EC2, S3, RDS, Cognito)", icon: "☁️" },
       { name: "Firebase", icon: "🔥" },
       { name: "Zego Cloud", icon: "☁️" },
     ],
@@ -67,6 +79,9 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       "Building and maintaining backend services and applications across the .NET ecosystem, from Web APIs to desktop and mobile.",
     core: [
       { name: "C#", icon: "🔷" },
+      { name: ".NET 8 and .NET 10", icon: "🔷" },
+      { name: "ASP.NET MVC", icon: "🌐" },
+      { name: "Entity Framework Core", icon: "🗄️" },
       { name: ".NET Core Web Applications", icon: "🌐" },
       { name: "ASP.NET Core Web API", icon: "🔌" },
       { name: ".NET Core API Development", icon: "🔌" },
@@ -81,6 +96,12 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: "Windows Services", icon: "⚙️" },
       { name: "Node.js (TypeScript) Services", icon: "🟢" },
       { name: "Node.js", icon: "🟢" },
+      { name: "Python", icon: "🐍" },
+      { name: "FastAPI", icon: "⚡" },
+      { name: "React", icon: "⚛️" },
+      { name: "Angular", icon: "🅰️" },
+      { name: "TypeScript", icon: "🔷" },
+      { name: "JavaScript", icon: "🟨" },
       { name: "Environment-Based Configuration", icon: "⚙️" },
       { name: ".NET with AI/ML Integration", icon: "🧠" },
       { name: "Adobe ColdFusion", icon: "❄️" },
@@ -88,7 +109,6 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: ".NET Core with PLC Integration", icon: "⚙️" },
       { name: ".NET Core with RFID Readers", icon: "📡" },
       { name: ".NET Core with iOS", icon: "🍎" },
-      { name: ".NET MVC with Stripe", icon: "💳" },
       { name: ".NET with ReactJS", icon: "⚛️" },
       { name: "Angular with .NET", icon: "🅰️" },
       { name: "React with .NET", icon: "⚛️" },
@@ -145,6 +165,8 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: "AS400", icon: "💻" },
       { name: "SQLite", icon: "💾" },
       { name: "MongoDB (Self-Hosted, Hardened)", icon: "🍃" },
+      { name: "Cosmos DB Gremlin", icon: "🌌" },
+      { name: "Graph Databases", icon: "🕸️" },
       { name: "Firebird", icon: "🔥" },
       { name: "Oracle", icon: "🏛️" },
       { name: "PowerBI", icon: "📊" },
@@ -164,6 +186,10 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       "Shipping safely and keeping production systems healthy — pipelines, monitoring, and verification.",
     core: [
       { name: "CI/CD Pipelines", icon: "🚀" },
+      { name: "Azure DevOps", icon: "🚀" },
+      { name: "GitHub Actions", icon: "🔁" },
+      { name: "Blue-Green Deployments", icon: "🔵" },
+      { name: "Prometheus and Grafana", icon: "📈" },
       { name: "Dockerized Backend Services", icon: "🐳" },
       { name: "Distributed Tracing", icon: "🔍" },
       { name: "Performance Profiling", icon: "⚡" },
@@ -171,6 +197,10 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
     ],
     supporting: [
       { name: "MongoDB Query Optimization (WiredTiger)", icon: "🍃" },
+      { name: "Sentry", icon: "🐞" },
+      { name: "SonarCloud", icon: "🔍" },
+      { name: "SAST/DAST", icon: "🛡️" },
+      { name: "Slack Alerting", icon: "🔔" },
       { name: "Secrets & Config Management", icon: "🔒" },
       { name: "Production Rollouts & Hotfixes", icon: "📦" },
       { name: "Incident Response & Postmortems", icon: "🚨" },
@@ -194,8 +224,69 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: "Scalable API Design", icon: "📐" },
       { name: "Event-Driven Architecture", icon: "⚡" },
       { name: "Microservices vs Modular Monolith", icon: "🧩" },
+      { name: "Clean Architecture", icon: "🏗️" },
+      { name: "Domain-Driven Design (DDD)", icon: "🧭" },
+      { name: "Multi-Tenant SaaS", icon: "🏢" },
     ],
     supporting: [{ name: "High-Availability & Fault Tolerance", icon: "🛡️" }],
+  },
+  {
+    id: "ai-llm",
+    title: "AI & LLM Engineering",
+    description:
+      "Production AI features on Azure: retrieval, tool access for models, and evaluating what the model says.",
+    core: [
+      { name: "RAG Pipelines", icon: "🧠" },
+      { name: "Azure OpenAI", icon: "🤖" },
+      { name: "Microsoft Semantic Kernel", icon: "🧩" },
+      { name: "MCP Server Development", icon: "🔌" },
+      { name: "Vector Search and Embeddings", icon: "🧭" },
+    ],
+    supporting: [
+      { name: "Azure Content Understanding (Microsoft Foundry)", icon: "📄" },
+      { name: "Azure AI Search", icon: "🔎" },
+      { name: "Knowledge Graphs", icon: "🕸️" },
+      { name: "Prompt Engineering", icon: "✍️" },
+      { name: "LLM Evaluation", icon: "✅" },
+      { name: "Rule-Based Validation", icon: "📏" },
+    ],
+  },
+  {
+    id: "identity-security",
+    title: "Identity & Security",
+    description:
+      "Authentication, authorization and hardening for multi-tenant SaaS platforms.",
+    core: [
+      { name: "OAuth 2.0", icon: "🔐" },
+      { name: "OpenID Connect (OIDC)", icon: "🔐" },
+      { name: "SAML 2.0", icon: "🔐" },
+      { name: "RBAC", icon: "🔐" },
+      { name: "MFA", icon: "🔐" },
+    ],
+    supporting: [
+      { name: "Azure Key Vault", icon: "🔒" },
+      { name: "Entra ID", icon: "🪪" },
+    ],
+  },
+  {
+    id: "healthcare",
+    title: "Healthcare Interoperability",
+    description:
+      "Standards-based clinical data exchange and decision support.",
+    core: [
+      { name: "FHIR", icon: "🏥" },
+      { name: "HL7", icon: "🏥" },
+      { name: "C-CDA", icon: "🏥" },
+      { name: "SMART on FHIR", icon: "🏥" },
+      { name: "CDSS", icon: "🩺" },
+    ],
+    supporting: [
+      { name: "TEFCA / Carequality", icon: "🏥" },
+      { name: "SNOMED CT", icon: "📚" },
+      { name: "ICD-10", icon: "📚" },
+      { name: "UMLS", icon: "📚" },
+      { name: "HIPAA", icon: "🛡️" },
+    ],
   },
 ];
 
@@ -238,9 +329,14 @@ export interface BuildCapability {
  */
 export const WHAT_I_BUILD: BuildCapability[] = [
   {
+    title: "Production AI Features",
+    description:
+      "RAG, Semantic Kernel and custom MCP servers on Azure OpenAI, with confidence-based human review and per-feature cost tracking.",
+  },
+  {
     title: "Cloud-Native Applications",
     description:
-      "Scalable, secure backend systems on .NET Core and Azure — the focus of my Senior Software Developer role.",
+      "Scalable, secure backend systems on .NET Core and Azure — the focus of my work as Team Lead.",
   },
   {
     title: "Enterprise APIs & Web Applications",

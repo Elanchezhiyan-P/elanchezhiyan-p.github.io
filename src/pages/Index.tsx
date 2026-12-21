@@ -8,7 +8,6 @@ import {
   type Variants,
 } from "motion/react";
 import {
-  ArrowRight,
   ChevronLeft,
   ChevronRight,
   Github,
@@ -20,15 +19,15 @@ import {
   Star,
   TrendingUp,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { HomeHero } from "@/components/HomeHero";
+import { SPRING, fadeUp, pressable, stagger } from "@/components/homeMotion";
 import { RecognitionSection } from "@/components/RecognitionSection";
 import { BuildCTA } from "@/components/BuildCTA";
 import { TestimonialsPreview } from "@/components/TestimonialsPreview";
 import { Certifications } from "@/components/Certifications";
 import { calculateYearsOfExperience } from "@/utils/dateUtils";
-import { useCountUp } from "@/hooks/useCountUp";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { trackBookCall, trackProjectView, trackCertificationClick } from "@/utils/analytics";
+import { trackProjectView, trackCertificationClick } from "@/utils/analytics";
 import projectsData from "@/data/projects.json";
 
 import SeahorseImage from "@/assets/project/Seahorse.webp";
@@ -50,6 +49,8 @@ import NetimobiledeviceImage from "@/assets/project/Netimobiledevice.webp";
 import HeicJpegToolkitImage from "@/assets/project/HeicJpegToolkit.webp";
 import ArcticCodeImage from "@/assets/project/arctic-code.webp";
 import TeleMedixImage from "@/assets/project/telemedix.webp";
+import MathKangarooImage from "@/assets/project/Mathkangaroo.webp";
+import MathKangarooTeamImage from "@/assets/project/Mathkangaroo-Team.webp";
 import InvoicePilotImage from "@/assets/project/invoice-pdf-image.webp";
 import GoHighLevelImage from "@/assets/project/GoHighLevelImage.webp";
 import ClinicalDischargePdfImage from "@/assets/project/ClinicalDischargePdf.webp";
@@ -66,8 +67,6 @@ import SmartFinanceSystemImage from "@/assets/project/SmartFinanceSystem.webp";
  * as the fallback rather than no feedback at all.
  * ------------------------------------------------------------------------ */
 
-const SPRING = { type: "spring", stiffness: 300, damping: 30 } as const;
-
 /** Featured-projects "peek" carousel: each slide takes this % of the track's
  *  own width (percentages here resolve against the track, not the slide —
  *  the track is block-level and always matches the viewport, regardless of
@@ -76,38 +75,7 @@ const SPRING = { type: "spring", stiffness: 300, damping: 30 } as const;
 const PEEK_SLIDE_WIDTH = 82;
 const PEEK_CENTERING = (100 - PEEK_SLIDE_WIDTH) / 2;
 
-const EASE_OUT = {
-  duration: 0.4,
-  ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
-};
-
 const VIEWPORT = { once: true, margin: "-100px" };
-
-/** Travel springs, opacity rides the 0.4s cubic-bezier. */
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { ...SPRING, opacity: EASE_OUT },
-  },
-};
-
-/** Hero-only: a longer rise from further below, so the opening beat reads
- *  as content arriving from off-screen rather than a small fade-in. */
-const heroRise: Variants = {
-  hidden: { opacity: 0, y: 56 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 180, damping: 22, opacity: EASE_OUT },
-  },
-};
-
-const stagger = (staggerChildren: number): Variants => ({
-  hidden: {},
-  show: { transition: { staggerChildren, delayChildren: 0.05 } },
-});
 
 /** Props for a section that reveals itself once, as it scrolls into frame. */
 const reveal = (staggerChildren = 0.1) => ({
@@ -116,17 +84,6 @@ const reveal = (staggerChildren = 0.1) => ({
   whileInView: "show",
   viewport: VIEWPORT,
 });
-
-/**
- * Micro-interaction shared by every clickable surface. Any element carrying
- * this must not also carry a Tailwind `hover:scale-*` / `hover:-translate-*`
- * or `.card-lift` class — motion writes `transform` inline and the two fight.
- */
-const pressable = {
-  whileHover: { scale: 1.02 },
-  whileTap: { scale: 0.98 },
-  transition: SPRING,
-};
 
 const Index = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -159,6 +116,8 @@ const Index = () => {
     ArcticCodeVaultContributor: ArcticCodeImage,
     telemedix: TeleMedixImage,
     "invoice-pilot": InvoicePilotImage,
+    "math-kangaroo": MathKangarooImage,
+    "math-kangaroo-team": MathKangarooTeamImage,
     ghl: GoHighLevelImage,
     "clinical-discharge-pdf-engine": ClinicalDischargePdfImage,
     "smart-finance-system": SmartFinanceSystemImage,
@@ -190,10 +149,10 @@ const Index = () => {
     <MotionConfig reducedMotion="user">
       <div className="space-y">
         <Helmet>
-          <title>Elanchezhiyan P - Seasoned Software Developer | .NET &amp; Azure Expert</title>
+          <title>Elanchezhiyan P - Team Lead | Full Stack .NET Developer | Azure &amp; AI Engineering</title>
           <meta
             name="description"
-            content={`Hire Elanchezhiyan P — Senior .NET & Azure Developer, ${yearsOfExperience}+ yrs exp. Open for freelance projects. Cloud, DevOps, React.`}
+            content={`Elanchezhiyan P — Team Lead and Full Stack .NET Developer, ${yearsOfExperience}+ yrs exp. Azure cloud, distributed systems and AI engineering. Open for freelance projects.`}
           />
           <meta
             name="keywords"
@@ -203,126 +162,10 @@ const Index = () => {
           <link rel="canonical" href="https://codebyelan.in/" />
         </Helmet>
 
-        {/* Hero Section — above the fold, so it plays on mount rather than on scroll */}
-        <motion.section
-          className="relative container mx-auto px-4 py-4 md:py-6 overflow-hidden"
-          variants={stagger(0.1)}
-          initial="hidden"
-          animate="show"
-        >
-          {/* Ambient backdrop — dot-grid + soft radial glow, sits behind the
-              hero content only (not the whole page, unlike ParticleBackground). */}
-          <div
-            className="absolute inset-0 -z-10 opacity-60 dark:opacity-40"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, rgba(59,130,246,0.35) 1px, transparent 1.4px)",
-              backgroundSize: "28px 28px",
-              maskImage:
-                "radial-gradient(ellipse 60% 60% at 30% 30%, black 40%, transparent 80%)",
-              WebkitMaskImage:
-                "radial-gradient(ellipse 60% 60% at 30% 30%, black 40%, transparent 80%)",
-            }}
-            aria-hidden="true"
-          />
-          <div
-            className="absolute -z-10 -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-blue-500/10 theme-green:bg-green-500/10 blur-3xl"
-            aria-hidden="true"
-          />
-
-          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-10 items-start">
-            <div className="space-y-4">
-              <div className="space-y-3">
-                <motion.div variants={heroRise} className="flex items-center gap-2">
-                  <span className="relative flex h-2 w-2 shrink-0">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-                  </span>
-                  <span className="font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-green-700 dark:text-green-400 theme-green:text-green-700">
-                    Status: Open for freelance projects
-                  </span>
-                </motion.div>
-
-                <motion.h1
-                  variants={heroRise}
-                  className="font-mono font-bold text-4xl md:text-5xl lg:text-6xl leading-[1.02] tracking-tight text-balance text-gray-900 dark:text-gray-100"
-                >
-                  Elanchezhiyan P
-                  <span className="sr-only"> — Senior .NET &amp; Azure Developer</span>
-                </motion.h1>
-
-                <motion.p
-                  variants={heroRise}
-                  className="font-plex text-lg md:text-xl font-semibold text-blue-700 dark:text-blue-400 theme-green:text-green-700 theme-green:dark:text-green-400"
-                >
-                  Senior .NET &amp; Azure Developer
-                </motion.p>
-
-                <motion.p
-                  variants={heroRise}
-                  className="font-plex text-base leading-relaxed text-gray-600 dark:text-gray-400 max-w-[46ch]"
-                >
-                  B.E (Bachelor of Engineering) graduate with{" "}
-                  <span className="font-semibold text-gray-900 dark:text-gray-100">
-                    {yearsOfExperience}+ years
-                  </span>{" "}
-                  architecting scalable, secure cloud applications — built for the
-                  load, the audit, and the 2&nbsp;a.m. page.
-                </motion.p>
-              </div>
-
-              <motion.div variants={stagger(0.05)} className="flex flex-wrap gap-2">
-                <motion.div variants={fadeUp} {...pressable}>
-                  <Link to="/projects">
-                    <Button
-                      size="lg"
-                      className="group relative bg-blue-700 theme-green:bg-green-700 text-white px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm hover:bg-blue-800 theme-green:hover:bg-green-800 transition-colors duration-200"
-                    >
-                      <span className="flex items-center gap-2">
-                        View my work
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                      </span>
-                    </Button>
-                  </Link>
-                </motion.div>
-                <motion.div variants={fadeUp} {...pressable}>
-                  <a
-                    href="https://topmate.io/elanchezhiyan_poosamani"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={trackBookCall}
-                  >
-                    <Button
-                      size="lg"
-                      variant="outline"
-                      className="group px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm border-2 border-gray-400 dark:border-gray-600 bg-white dark:bg-gray-900 shadow-sm text-gray-800 dark:text-gray-200 hover:border-blue-700 dark:hover:border-blue-400 theme-green:hover:border-green-700 hover:text-blue-700 dark:hover:text-blue-400 theme-green:hover:text-green-700 transition-colors duration-200"
-                    >
-                      Book a call
-                    </Button>
-                  </a>
-                </motion.div>
-                <motion.div variants={fadeUp} {...pressable}>
-                  <Link to="/contact">
-                    <Button
-                      size="lg"
-                      variant="ghost"
-                      className="px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm text-gray-600 dark:text-gray-400 hover:text-blue-700 dark:hover:text-blue-400 theme-green:hover:text-green-700 hover:bg-gray-100 dark:hover:bg-gray-800/60 transition-colors duration-200"
-                    >
-                      Get in touch
-                    </Button>
-                  </Link>
-                </motion.div>
-              </motion.div>
-
-              {/* Animated Quick Stats */}
-              <AnimatedStats yearsOfExperience={yearsOfExperience} />
-            </div>
-
-            <motion.div variants={heroRise}>
-              <TerminalHero prefersReducedMotion={prefersReducedMotion} />
-            </motion.div>
-          </div>
-        </motion.section>
+        <HomeHero
+          yearsOfExperience={yearsOfExperience}
+          prefersReducedMotion={!!prefersReducedMotion}
+        />
 
         {/* Technologies Showcase */}
         <motion.section
@@ -411,7 +254,7 @@ const Index = () => {
               {
                 icon: <TrendingUp className="w-5 h-5" />,
                 title: "Performance Optimized",
-                desc: "40% improvement average",
+                desc: "API response times improved ~30% at 50K+ daily requests",
               },
               {
                 icon: <Shield className="w-5 h-5" />,
@@ -866,72 +709,6 @@ const WhatIDoSection: React.FC = () => {
 };
 
 // Animated Stats Component with counting animation
-const AnimatedStats: React.FC<{ yearsOfExperience: number }> = ({
-  yearsOfExperience,
-}) => {
-  const yearsCounter = useCountUp({
-    end: Math.floor(yearsOfExperience),
-    duration: 2000,
-    suffix: "+",
-  });
-  const projectsCounter = useCountUp({
-    end: 30,
-    duration: 2200,
-    suffix: "+",
-  });
-  const performanceCounter = useCountUp({
-    end: 40,
-    duration: 1800,
-    suffix: "%",
-  });
-
-  const stats = [
-    {
-      ...yearsCounter,
-      label: "Years",
-    },
-    {
-      ...projectsCounter,
-      label: "Shipped",
-    },
-    {
-      ...performanceCounter,
-      label: "Faster",
-    },
-  ];
-
-  return (
-    // Inherits the hero's "hidden"/"show" variant through MotionContext, then
-    // runs its own tighter 0.05s stagger across the three tiles.
-    <motion.div
-      variants={stagger(0.05)}
-      className="flex flex-wrap gap-x-6 gap-y-2 pt-3 border-t border-gray-200 dark:border-gray-800"
-    >
-      {stats.map((stat, index) => (
-        <motion.div
-          key={index}
-          variants={fadeUp}
-          className="group flex flex-col items-center gap-1"
-          ref={stat.ref}
-        >
-          <div className="relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16">
-            <span
-              className="absolute inset-0 rounded-full border-2 border-dashed border-blue-400/40 dark:border-blue-500/40 theme-green:border-green-400/40 group-hover:animate-spin"
-              style={{ animationDuration: "3s" }}
-              aria-hidden="true"
-            />
-            <div className="font-mono font-semibold text-xl md:text-2xl tabular-nums text-gray-900 dark:text-gray-100">
-              {stat.displayValue}
-            </div>
-          </div>
-          <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-gray-500 dark:text-gray-400">
-            {stat.label}
-          </div>
-        </motion.div>
-      ))}
-    </motion.div>
-  );
-};
 
 /**
  * Terminal-styled hero visual: a boot-sequence readout of who I am, my
@@ -939,95 +716,5 @@ const AnimatedStats: React.FC<{ yearsOfExperience: number }> = ({
  * Skips the typewriter reveal under reduced-motion — full text renders
  * immediately with a static cursor.
  */
-const TerminalHero: React.FC<{
-  prefersReducedMotion: boolean;
-}> = ({ prefersReducedMotion }) => {
-  const scriptLines = [
-    "$ whoami",
-    "elanchezhiyan-p — senior .net & azure developer",
-    "",
-    "$ cat status",
-    "● open for freelance projects",
-    "",
-    "$ _",
-  ];
-  const fullScript = scriptLines.join("\n");
-
-  const [charCount, setCharCount] = useState(
-    prefersReducedMotion ? fullScript.length : 0,
-  );
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setCharCount(fullScript.length);
-      return;
-    }
-    setCharCount(0);
-    const interval = window.setInterval(() => {
-      setCharCount((prev) => {
-        if (prev >= fullScript.length) {
-          window.clearInterval(interval);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, 16);
-    return () => window.clearInterval(interval);
-  }, [fullScript, prefersReducedMotion]);
-
-  const revealedLines = fullScript.slice(0, charCount).split("\n");
-
-  return (
-    <div className="rounded-sm border border-gray-200 dark:border-gray-800 bg-gray-900 dark:bg-black overflow-hidden shadow-xl">
-      {/* title bar */}
-      <div className="flex items-center gap-2 md:gap-3 px-3 py-1.5 md:px-4 md:py-2.5 bg-gray-800 dark:bg-gray-950 border-b border-gray-700/60">
-        <div className="flex gap-1 md:gap-1.5">
-          <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-red-500/70" />
-          <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-yellow-500/70" />
-          <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-green-500/70" />
-        </div>
-        <img
-          src="/Elan-48.webp"
-          alt="Elanchezhiyan P"
-          width={18}
-          height={18}
-          className="w-4 h-4 md:w-[18px] md:h-[18px] rounded-full object-cover"
-        />
-        <span className="font-mono text-[11px] md:text-xs text-gray-400">elan@cloud — zsh</span>
-      </div>
-
-      {/* body */}
-      <div className="px-3.5 py-3 md:px-5 md:py-5 font-mono text-[11px] leading-snug md:text-sm md:leading-relaxed min-h-0 md:min-h-[130px]">
-        {revealedLines.map((line, index) => {
-          const isLast = index === revealedLines.length - 1;
-          const isPrompt = line.startsWith("$ ");
-          const isStatus = line.startsWith("●");
-          return (
-            <div key={index} className="whitespace-pre-wrap break-words">
-              {isPrompt ? (
-                <>
-                  <span className="text-blue-400 theme-green:text-green-400">$ </span>
-                  <span className="text-gray-100">{line.slice(2)}</span>
-                </>
-              ) : isStatus ? (
-                <span className="text-green-400">{line}</span>
-              ) : (
-                <span className="text-gray-400">{line || " "}</span>
-              )}
-              {isLast && (
-                <span
-                  aria-hidden="true"
-                  className={`inline-block w-2 h-4 bg-gray-300 ml-0.5 align-text-bottom ${
-                    prefersReducedMotion ? "" : "animate-pulse"
-                  }`}
-                />
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
 
 export default Index;

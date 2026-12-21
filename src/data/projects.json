@@ -4,7 +4,15 @@
     "title": "Seahorse Analytics",
     "description": "A high-performance analytics platform designed for Seahorse metabolic analyzers. Delivers real-time data visualization and interactive dashboards for biological assay insights.",
     "image": "SeahorseImage",
-    "technologies": [".NET Core", "AmChart", "Canvas", "SignalR", "PostgreSQL"],
+    "technologies": [
+      ".NET Core",
+      "AmChart",
+      "Canvas",
+      "SignalR",
+      "PostgreSQL",
+      "ASP.NET Core MVC",
+      "Selenium"
+    ],
     "links": {
       "live": "https://seahorseanalytics.agilent.com"
     },
@@ -15,7 +23,7 @@
       "Scalable architecture",
       "Integration with Seahorse analyzers"
     ],
-    "technicalImplementation": "Developed with .NET Core for backend APIs and SignalR for live data feeds. PostgreSQL serves as the primary data store. Data visualizations are rendered using AmChart within a Canvas-powered UI for responsive performance.",
+    "technicalImplementation": "Developed with .NET Core for backend APIs and SignalR for live data feeds. PostgreSQL serves as the primary data store. Data visualizations are rendered using AmChart within a Canvas-powered UI for responsive performance. The data analysis and visualization UI is built in ASP.NET Core MVC, with C# and Selenium test automation.",
     "projectType": "Web Application"
   },
   {
@@ -43,9 +51,7 @@
     "description": "A Windows-based GUI application enabling users to construct and test SQL queries visually with drag-and-drop capabilities, syntax validation, and result preview.",
     "image": "QueryBuilderImage",
     "technologies": ["C#", "WinForms", "SQL Server"],
-    "links": {
-      "live": "#"
-    },
+    "links": {},
     "type": "client",
     "featured": false,
     "keyFeatures": [
@@ -80,7 +86,14 @@
     "title": "RemoteCOM",
     "description": "Real-time monitoring solution for parolees and individuals under house arrest, offering geolocation tracking and secure communication across North America.",
     "image": "ScoutImage",
-    "technologies": ["React", ".NET", "Azure", "SignalR"],
+    "technologies": [
+      "React",
+      ".NET",
+      "Azure",
+      "SignalR",
+      "Windows Services",
+      "SQLite"
+    ],
     "links": {
       "live": "https://rcomscout.com/login"
     },
@@ -91,7 +104,7 @@
       "Geolocation tracking",
       "Secure communication and alert system"
     ],
-    "technicalImplementation": "React is used for the frontend, while backend APIs are built in .NET Core. Real-time updates and alerts are managed using SignalR. Azure provides cloud hosting, identity, and access management.",
+    "technicalImplementation": "React is used for the frontend, while backend APIs are built in .NET Core. Real-time updates and alerts are managed using SignalR. Azure provides cloud hosting, identity, and access management. Windows services written in C# use offline-first SQLite storage that syncs with the server.",
     "projectType": "Windows Desktop Application"
   },
   {
@@ -143,7 +156,11 @@
     "title": "Expert Connect Legal",
     "description": "A legal service marketplace facilitating expert discovery, consultations, and file exchange with integrated chat and payment.",
     "image": "ExpertConnectImage",
-    "technologies": ["Blob Storage", "Dotnet Core", "Azure SQL"],
+    "technologies": [
+      "Blob Storage",
+      "Dotnet Core",
+      "Azure SQL"
+    ],
     "links": {
       "live": "https://www.expertconnectlegal.com/web"
     },
@@ -154,7 +171,7 @@
       "Expert-client chat feature",
       "Payment and invoice integration"
     ],
-    "technicalImplementation": "Backend services developed in .NET Core, with Angular frontend integration. Azure Blob Storage manages document exchange, and Azure SQL ensures data persistence and scalability.",
+    "technicalImplementation": "Backend services developed in .NET Core, with Angular frontend integration. Azure Blob Storage manages document exchange, and Azure SQL ensures data persistence and scalability. Includes payment notification and scheduling workflows.",
     "projectType": "Web Application"
   },
   {
@@ -347,9 +364,14 @@
   {
     "id": "HeicJpegToolkit",
     "title": "HeicJpegToolkit",
-    "description": "A .NET-based utility library for converting HEIC images to JPEG and other common formats, designed for integration into existing workflows.",
+    "description": "A .NET-based utility library for converting HEIC images to JPEG and other common formats, designed for integration into existing workflows. Published on NuGet with 1.4K+ downloads.",
     "image": "HeicJpegToolkitImage",
-    "technologies": ["Dotnet framework", "C#", "dll", "console"],
+    "technologies": [
+      "Dotnet framework",
+      "C#",
+      "dll",
+      "console"
+    ],
     "links": {
       "github": "https://github.com/Elanchezhiyan-P/HeicJpegToolkit",
       "nuget": "https://www.nuget.org/packages/HeicJpegToolkit",
@@ -368,20 +390,33 @@
   {
     "id": "telemedix",
     "title": "TeleMEDix",
-    "description": "TeleMEDix is a comprehensive telemedicine platform developed using .NET Core for backend services and React for the frontend. The system enables remote consultations and efficient patient management, adhering to CCDA and HL7 FHIR standards for secure healthcare data exchange.",
+    "description": "AI-enabled healthcare platform and Clinical Decision Support System (CDSS) with a longitudinal medical record and decision support across 19 clinical domains.",
     "image": "telemedixImage",
     "technologies": [
       ".NET Core",
       "React.js",
       "Azure",
-      "WebHooks",
-      "CosmosDB",
+      "Cosmos DB Gremlin",
       "MongoDB",
+      "Semantic Kernel",
+      "Azure Content Understanding",
+      "MCP Servers",
+      "FHIR",
+      "C-CDA",
       "Kno2",
-      "Stripe Payment gateway",
+      "Epic",
+      "Fasten Health",
+      "Apple HealthKit",
+      "Google Health Connect",
+      "Strava",
+      "Fitbit",
+      "Garmin",
       "Stedi",
       "Healthie",
-      "Medplum"
+      "Medplum",
+      "Prometheus",
+      "Grafana",
+      "Percona PMM"
     ],
     "links": {
       "live": "https://tmx-web-bterbta3czakfpcq.z03.azurefd.net/auth"
@@ -389,18 +424,22 @@
     "type": "client",
     "featured": true,
     "keyFeatures": [
-      "CCDA standard for patient data exchange",
-      "HL7 FHIR standard compliance",
-      "Remote consultations and patient management",
-      "Secure data storage and retrieval",
-      "React-based frontend",
-      "Persona integration for user management",
-      "DICOM Viewer for medical imaging",
-      "Insurance eligibility & claims integration (270/271 eligibility, CMS-1500/837P claims, 835 ERA)",
+      "Longitudinal medical record (LMR) assembled from Kno2, Epic and Fasten Health",
+      "Wearable and health-app integrations: Apple HealthKit, Google Health Connect, Strava, Fitbit and Garmin",
+      "TEFCA and Individual Access Services (IAS) support",
+      "AI-assisted pre-visit checks",
+      "CDSS spanning 19 clinical domains, built on Semantic Kernel",
+      "Azure Content Understanding feeding a Cosmos DB Gremlin knowledge graph",
+      "LLM recommendation evaluation and validation",
+      "Custom read-only MCP servers for AI-assisted data access",
+      "FHIR and C-CDA processing, with UMLS terminology pipelines",
+      "HIPAA-aligned handling of PHI and PII",
       "Multi-tenant, five-role access architecture",
-      "Azure cost optimization across compute, storage, and database tiers"
+      "Prometheus, Grafana and Percona PMM monitoring with Slack alerts",
+      "Azure cost optimization across compute, storage, and database tiers",
+      "Distributed India-US team, project-managed end to end"
     ],
-    "technicalImplementation": "TeleMEDix combines .NET Core for backend API services and React for the dynamic frontend interface, creating a responsive and user-friendly experience. The backend integrates CosmosDB for scalable, secure patient data storage, while Azure Blob Storage is used to manage consultation files, medical records, and images. The application follows CCDA standards for patient data exchange and integrates with Kno2 for secure data interoperability. For medical imaging, a DICOM Viewer is implemented, allowing healthcare professionals to view and interact with medical images seamlessly. Persona is used for secure user management and authentication, ensuring robust user access control across a multi-tenant, five-role architecture. This entire solution is hosted on Azure App Service, providing scalability and reliability. For insurance eligibility and claims, I evaluated Stedi, Healthie, and Medplum as build-vs-buy options — verifying Stedi's real-time 270/271 eligibility and insurance-card OCR pipeline, and integrating Healthie's GraphQL API for payer selection, policy updates, and CMS-1500/837P claim generation with prior-authorization numbers carried in Box 23 (referral_info.prior_auth_number). On the infrastructure side, I diagnosed a Cosmos DB throttling issue as a hot-partition (429) problem rather than a genuine RU capacity ceiling, avoiding an unnecessary capacity upgrade, and reduced monthly Azure spend through serverless SQL, storage tiering, App Service right-sizing, and VM scheduling. A self-hosted MongoDB instance supporting the platform is monitored with PMM (Percona Monitoring and Management), with WiredTiger cache tuning, query profiling, OOM protection, and Slack alerting for long-running queries.",
+    "technicalImplementation": "TeleMEDix combines .NET backend services and a React frontend, hosted on Azure. Records from Kno2, Epic and Fasten Health, plus data from Apple HealthKit, Google Health Connect, Strava, Fitbit and Garmin, are consolidated into a longitudinal medical record, with FHIR and C-CDA processing and UMLS terminology pipelines. TEFCA and Individual Access Services are supported, and PHI and PII are handled in a HIPAA-aligned way. The clinical decision support system covers 19 clinical domains and is built on Semantic Kernel. Azure Content Understanding extracts structured data into a Cosmos DB Gremlin knowledge graph, LLM recommendations are evaluated and validated before they are shown, and custom read-only MCP servers give AI tooling controlled access to data. For insurance eligibility and claims, I evaluated Stedi, Healthie and Medplum as build-vs-buy options, verifying Stedi's real-time 270/271 eligibility and insurance-card OCR pipeline and integrating Healthie's GraphQL API for payer selection, policy updates, and CMS-1500/837P claim generation. On the infrastructure side, I diagnosed a Cosmos DB throttling issue as a hot-partition (429) problem rather than a genuine RU capacity ceiling, avoiding an unnecessary capacity upgrade, and reduced monthly Azure spend through serverless SQL, storage tiering, App Service right-sizing, and VM scheduling. Prometheus, Grafana and Percona Monitoring and Management (PMM) monitor the platform, with WiredTiger cache tuning, query profiling and Slack alerting for long-running queries on the self-hosted MongoDB instance.",
     "projectType": "Web API Application"
   },
   {
@@ -419,17 +458,15 @@
       "medium": "https://elanchezhiyan-p.medium.com/from-zero-to-invoicepilot-my-first-nestjs-app-with-pdf-generation-email-delivery-984df1b34409"
     },
     "type": "personal",
-    "featured": false,
+    "featured": true,
     "keyFeatures": [
-      "CCDA standard for patient data exchange",
-      "HL7 FHIR standard compliance",
-      "Remote consultations and patient management",
-      "Secure data storage and retrieval",
-      "React-based frontend",
-      "Persona integration for user management",
-      "DICOM Viewer for medical imaging"
+      "Invoice generation with PDF output and email delivery",
+      "Expense tracking",
+      "Financial reporting",
+      "Multi-tenant architecture",
+      "Swagger / OpenAPI documentation"
     ],
-    "technicalImplementation": "TeleMEDix combines .NET Core for backend API services and React for the dynamic frontend interface, creating a responsive and user-friendly experience. The backend integrates CosmosDB for scalable, secure patient data storage, while Azure Blob Storage is used to manage consultation files, medical records, and images. The application follows CCDA standards for patient data exchange and integrates with Kno2 for secure data interoperability. For medical imaging, a DICOM Viewer is implemented, allowing healthcare professionals to view and interact with medical images seamlessly. Persona is used for secure user management and authentication, ensuring robust user access control across the platform. This entire solution is hosted on Azure App Service, providing scalability and reliability.",
+    "technicalImplementation": "Built with NestJS as a multi-tenant API. Invoices are generated as PDFs and delivered by email, with expense tracking and reporting endpoints, and the API is documented with Swagger.",
     "projectType": "Web API Application"
   },
   {
@@ -551,5 +588,221 @@
     ],
     "technicalImplementation": "Built as a desktop application using Electron for the shell and React with TypeScript for the UI. SQLite (better-sqlite3) serves as the local database, enabling offline operation. Electron IPC handles secure communication between the frontend and backend processes. The application uses React Router for navigation and React Query for data management. PDF generation is implemented for receipts, loan schedules, and daily collection reports. The app is packaged as a Windows .exe using electron-builder, making it easy to distribute and install. All data is stored locally, eliminating the need for server hosting while providing full access to the filesystem for document management.",
     "projectType": "Windows Desktop Application"
+  },
+  {
+    "id": "scantron",
+    "title": "Scantron",
+    "description": "Assessment, survey and data capture platform serving 10K+ assessments a month, with event-driven processing, AI form extraction and a Power BI reporting layer.",
+    "image": "",
+    "technologies": [
+      ".NET 8",
+      ".NET 10",
+      "Azure Service Bus",
+      "Azure Functions",
+      "Azure Container Apps",
+      "Azure Content Understanding",
+      "Power BI",
+      "MCP"
+    ],
+    "links": {
+      "live": "https://www.scantron.com/"
+    },
+    "type": "client",
+    "featured": false,
+    "keyFeatures": [
+      "10K+ monthly assessments",
+      "Blue-green deployments",
+      "Form extraction with Azure Content Understanding",
+      "Read-only MCP server for AI-assisted data access",
+      "Power BI star-schema reporting",
+      "CADEM election paper-ballot image portal"
+    ],
+    "technicalImplementation": "Built on .NET 8 and .NET 10 with Azure Service Bus, Functions and Container Apps for event-driven processing, released with blue-green deployments. Azure Content Understanding extracts data from forms, a read-only MCP server exposes data to AI tooling, and a Power BI star schema drives reporting that cut report preparation from about 2 hours to under 15 minutes. The CADEM election paper-ballot image portal runs on .NET 10, Azure SQL, AzCopy, Blob Storage and Event Grid.",
+    "projectType": "Web Application"
+  },
+  {
+    "id": "math-kangaroo",
+    "title": "Math Kangaroo (Individual)",
+    "description": "Assessment platform for students who take the Math Kangaroo competition individually, with AI answer-sheet scoring from scanned sheets.",
+    "image": "",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "Vision Model",
+      "Document Processing"
+    ],
+    "links": {},
+    "type": "client",
+    "featured": true,
+    "keyFeatures": [
+      "Scanned PDFs converted to images",
+      "Vision-model answer extraction to structured JSON",
+      "Validity flags on extracted answers",
+      "Scan-quality checks",
+      "Support for multiple answer-sheet templates"
+    ],
+    "technicalImplementation": "A Python FastAPI service converts scanned PDFs to images, sends them to a vision model, and returns strict, validated JSON. Each result carries validity flags, scan-quality checks catch unreadable pages, and multiple sheet templates are supported.",
+    "projectType": "Web Application"
+  },
+  {
+    "id": "math-kangaroo-team",
+    "title": "Math Kangaroo (Team)",
+    "description": "Team version of the Math Kangaroo assessment platform, for students who take the competition as a team, with the same AI answer-sheet scoring.",
+    "image": "",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "Vision Model",
+      "Document Processing"
+    ],
+    "links": {},
+    "type": "client",
+    "featured": true,
+    "keyFeatures": [
+      "Scanned PDFs converted to images",
+      "Vision-model answer extraction to structured JSON",
+      "Validity flags on extracted answers",
+      "Scan-quality checks",
+      "Support for multiple answer-sheet templates"
+    ],
+    "technicalImplementation": "A Python FastAPI service converts scanned PDFs to images, sends them to a vision model, and returns strict, validated JSON. Each result carries validity flags, scan-quality checks catch unreadable pages, and multiple sheet templates are supported.",
+    "projectType": "Web Application"
+  },
+  {
+    "id": "ai-document-chatbot",
+    "title": "AI Document Chatbot",
+    "description": "Production retrieval-augmented generation (RAG) chatbot on Azure OpenAI, with confidence-based human review and per-feature cost tracking.",
+    "image": "",
+    "technologies": [
+      "Azure OpenAI",
+      "RAG",
+      "Embeddings",
+      "Vector Search",
+      "Redis"
+    ],
+    "links": {
+      "github": "https://github.com/Elanchezhiyan-P/chatbot_pdf"
+    },
+    "type": "client",
+    "featured": false,
+    "keyFeatures": [
+      "Document chunking and embeddings",
+      "Vector search retrieval",
+      "Streaming responses",
+      "Redis caching",
+      "Per-feature LLM cost tracking",
+      "Confidence-based human review"
+    ],
+    "technicalImplementation": "Documents are chunked and embedded, retrieved through vector search, and answered by Azure OpenAI with streamed responses. Redis caches repeated work, each feature's LLM cost is tracked, and low-confidence answers are routed to human review.",
+    "projectType": "Web Application"
+  },
+  {
+    "id": "class-climate-parity",
+    "title": "Class Climate Parity",
+    "description": "Course evaluation SaaS with single sign-on and a Canvas LMS connector.",
+    "image": "",
+    "technologies": [
+      ".NET",
+      "SAML 2.0",
+      "OIDC",
+      "Entra ID",
+      "Canvas LMS"
+    ],
+    "links": {},
+    "type": "client",
+    "featured": false,
+    "keyFeatures": [
+      "SSO with SAML 2.0, OIDC and Entra ID",
+      "Canvas LMS connector"
+    ],
+    "technicalImplementation": "Authentication is built on SAML 2.0, OpenID Connect and Microsoft Entra ID, and a connector syncs course data with Canvas LMS.",
+    "projectType": "Web Application"
+  },
+  {
+    "id": "penvasc",
+    "title": "Penvasc",
+    "description": "File storage migration from DigitalOcean Spaces to AWS S3.",
+    "image": "",
+    "technologies": [
+      "AWS S3",
+      "DigitalOcean Spaces",
+      "Cloud Migration"
+    ],
+    "links": {},
+    "type": "client",
+    "featured": false,
+    "keyFeatures": [
+      "Storage migration from DigitalOcean Spaces to AWS S3"
+    ],
+    "technicalImplementation": "Moved the platform's stored files from DigitalOcean Spaces to AWS S3.",
+    "projectType": "Web API Application"
+  },
+  {
+    "id": "tessa-windows-assistant",
+    "title": "Tessa Windows Assistant",
+    "description": "A Windows desktop assistant built with C# and WPF that works with Gemini or a local Ollama model.",
+    "image": "",
+    "technologies": [
+      "C#",
+      ".NET 8",
+      "WPF",
+      "Gemini",
+      "Ollama"
+    ],
+    "links": {
+      "github": "https://github.com/Elanchezhiyan-P/tessa-windows-assistant",
+      "medium": "https://elanchezhiyan-p.medium.com/i-built-an-ai-assistant-that-actually-controls-windows-and-it-can-run-entirely-on-your-pc-d0a9e272363c"
+    },
+    "type": "personal",
+    "featured": false,
+    "keyFeatures": [
+      "Windows desktop assistant",
+      "Choice of Gemini or local Ollama models"
+    ],
+    "technicalImplementation": "Built with C# on .NET 8 and WPF, with a pluggable model backend that can call Gemini or a locally hosted Ollama model.",
+    "projectType": "Windows Desktop Application"
+  },
+  {
+    "id": "titanium-web-proxy",
+    "title": "Titanium Web Proxy",
+    "description": "Open-source contributions to Titanium Web Proxy, a .NET HTTP/HTTPS proxy server library.",
+    "image": "",
+    "technologies": [
+      "C#",
+      ".NET",
+      "Open-Source",
+      "Proxy"
+    ],
+    "links": {
+      "github": "https://github.com/justcoding121/titanium-web-proxy/"
+    },
+    "type": "opensource",
+    "featured": false,
+    "keyFeatures": [
+      "Open-source contributions"
+    ],
+    "technicalImplementation": "Contributed to the open-source Titanium Web Proxy project.",
+    "projectType": "Open Source Contribution"
+  },
+  {
+    "id": "html2canvas",
+    "title": "HTML2Canvas",
+    "description": "Open-source contributions to HTML2Canvas, a JavaScript library that renders web pages to canvas screenshots.",
+    "image": "",
+    "technologies": [
+      "JavaScript",
+      "Open-Source",
+      "Canvas"
+    ],
+    "links": {
+      "github": "https://github.com/niklasvh/html2canvas"
+    },
+    "type": "opensource",
+    "featured": false,
+    "keyFeatures": [
+      "Open-source contributions"
+    ],
+    "technicalImplementation": "Contributed to the open-source HTML2Canvas project.",
+    "projectType": "Open Source Contribution"
   }
 ]

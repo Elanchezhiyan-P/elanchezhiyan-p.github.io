@@ -4,8 +4,11 @@
 // Also writes dist/404.html (noindex), which hosts serve with a real 404
 // status for unknown URLs. Edit titles in scripts/seo-routes.json and keep
 // them in sync with each page's <Helmet>.
+// The home page also gets its first screen rendered to static HTML inside #root
+// (src/prerender/hero.tsx), so the hero text paints before any JavaScript runs.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { createServer } from "vite";
 
 const dist = "dist";
 const { base, routes } = JSON.parse(
@@ -14,6 +17,17 @@ const { base, routes } = JSON.parse(
 const template = readFileSync(join(dist, "index.html"), "utf8");
 const esc = (s) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+// Load the shell through Vite so the project's aliases, TSX and imports resolve.
+const vite = await createServer({
+  mode: "production",
+  appType: "custom",
+  logLevel: "error",
+  server: { middlewareMode: true },
+});
+const { renderHomeShell } = await vite.ssrLoadModule("/src/prerender/hero.tsx");
+const homeShell = renderHomeShell();
+await vite.close();
 
 const render = (path, { title, description }, { noindex = false } = {}) => {
   const url = base + (path === "/" ? "" : path);
@@ -32,7 +46,12 @@ const render = (path, { title, description }, { noindex = false } = {}) => {
   const head = noindex
     ? ""
     : `\n    <meta name="description" content="${esc(description)}" />\n    <link rel="canonical" href="${url}" />\n    <meta property="og:title" content="${esc(title)}" />\n    <meta property="og:description" content="${esc(description)}" />`;
-  return html.replace("</head>", `${head}\n  </head>`);
+  html = html.replace("</head>", `${head}\n  </head>`);
+  if (path === "/") {
+    if (!html.includes("<div id=\"root\"></div>")) throw new Error("#root not found in template");
+    html = html.replace("<div id=\"root\"></div>", `<div id="root">${homeShell}</div>`);
+  }
+  return html;
 };
 
 for (const [path, meta] of Object.entries(routes)) {

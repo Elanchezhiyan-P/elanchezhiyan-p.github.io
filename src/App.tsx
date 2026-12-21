@@ -5,16 +5,18 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { Layout } from "./components/Layout";
+import Index from "./pages/Index";
 import { JsonLd } from "./components/JsonLd";
 import { Preloader } from "./components/Preloader";
 import React, { Suspense, useEffect } from "react";
 import { preloadBlogData } from "./utils/blogService";
+import { onIdle } from "./utils/idle";
 import { trackPageView } from "./utils/analytics";
 import { calculateYearsOfExperience } from "./utils/dateUtils";
 import { Helmet } from "react-helmet-async";
 
-// Lazy-load pages for code splitting
-const Index = React.lazy(() => import("./pages/Index"));
+// The home page is bundled with the app (most visits land here, and a lazy
+// chunk would add a round trip before first render); other pages are lazy.
 const About = React.lazy(() => import("./pages/About"));
 const Projects = React.lazy(() => import("./pages/Projects"));
 const Blog = React.lazy(() => import("./pages/Blog"));
@@ -27,7 +29,7 @@ const queryClient = new QueryClient();
 
 // Page loading fallback
 const PageLoader = () => (
-  <div className="flex items-center justify-center min-h-[50vh]">
+  <div className="flex items-center justify-center min-h-screen">
     <div className="flex flex-col items-center gap-3">
       <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600"></div>
       <p className="text-sm text-gray-500 dark:text-gray-400">Loading...</p>
@@ -59,8 +61,11 @@ const App = () => {
   const yearsOfExperience = calculateYearsOfExperience();
 
   useEffect(() => {
-    // Preload blog data in the background — .catch() prevents unhandled rejection warnings
-    preloadBlogData().catch(() => {});
+    // Preload blog data once the browser is idle so the request never competes
+    // with first render — .catch() prevents unhandled rejection warnings
+    return onIdle(() => {
+      preloadBlogData().catch(() => {});
+    }, 4000);
   }, []);
 
   return (
@@ -73,7 +78,7 @@ const App = () => {
           <BrowserRouter>
             <ScrollToTop />
             <Helmet>
-              <meta name="description" content={`Senior .NET & Azure Developer with ${yearsOfExperience}+ years building scalable cloud applications. Expert in DevOps, automation, and modern web technologies.`} />
+              <meta name="description" content={`Team Lead and Full Stack .NET Developer with ${yearsOfExperience}+ years building scalable cloud applications. Azure, distributed systems and AI engineering.`} />
             </Helmet>
             <JsonLd />
             <Layout>

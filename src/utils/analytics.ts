@@ -12,7 +12,8 @@ declare global {
   }
 }
 
-window.dataLayer = window.dataLayer || [];
+// Guarded: this module is also imported at build time (home hero pre-render), where there is no window.
+if (typeof window !== "undefined") window.dataLayer = window.dataLayer || [];
 
 export const trackPageView = (path: string) => {
   // No-op: Zaraz fires pageviews automatically on each full page load.

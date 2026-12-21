@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="/theme-init.js"></script>
     <!-- CSP is sent as a real HTTP header: see public/_headers -->
 
-    <title>Elanchezhiyan P - Seasoned Software Developer | .NET &amp; Azure Expert</title>
+    <title>Elanchezhiyan P - Team Lead | Full Stack .NET Developer | Azure &amp; AI Engineering</title>
 
     <!-- SEO Meta Tags -->
     <!-- Note: description, keywords, and canonical are set per-page via react-helmet-async -->
@@ -36,11 +37,11 @@
     <!-- Link to Manifest for Progressive Web App -->
     <link rel="manifest" href="/manifest.json">
 
-    <!-- Google Fonts (non-render-blocking) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script src="/font-loader.js" defer></script>
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
+    <!-- Fonts are self-hosted (see @font-face in src/index.css); preload only the ones the pre-rendered first screen uses (more would compete with CSS and JS for bandwidth) -->
+    <link rel="preload" href="/fonts/ibm-plex-mono-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Placeholder for images or SVGs -->
     <link rel="icon" href="placeholder.svg" type="image/svg+xml" />

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   Menu,
@@ -20,12 +20,33 @@ import {
   Briefcase,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FloatingSocialSidebar } from "./FloatingSocialSidebar";
-import { FloatingChatbot } from "./FloatingChatbot";
-import { FloatingWhatsApp } from "./FloatingWhatsApp";
 import { NewsletterSignup } from "./NewsletterSignup";
-import { ParticleBackground } from "./ParticleBackground";
-import { ThemeSettings } from "./ThemeSettings";
+import { onIdle, onFirstInteractionOrDelay } from "@/utils/idle";
+
+// Decorative and floating widgets are not needed for first paint: load them as
+// separate chunks once the browser is idle, so they never compete with the
+// hero for main-thread time.
+const FloatingSocialSidebar = lazy(() =>
+  import("./FloatingSocialSidebar").then((m) => ({ default: m.FloatingSocialSidebar })),
+);
+const FloatingChatbot = lazy(() =>
+  import("./FloatingChatbot").then((m) => ({ default: m.FloatingChatbot })),
+);
+const FloatingWhatsApp = lazy(() =>
+  import("./FloatingWhatsApp").then((m) => ({ default: m.FloatingWhatsApp })),
+);
+const ParticleBackground = lazy(() =>
+  import("./ParticleBackground").then((m) => ({ default: m.ParticleBackground })),
+);
+const ThemeSettings = lazy(() =>
+  import("./ThemeSettings").then((m) => ({ default: m.ThemeSettings })),
+);
+
+const useIdle = (timeout = 2500) => {
+  const [idle, setIdle] = useState(false);
+  useEffect(() => onIdle(() => setIdle(true), timeout), [timeout]);
+  return idle;
+};
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -36,18 +57,21 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [showSettings, setShowSettings] = useState(false);
   const [isMobile, setIsMobile] = useState(() => typeof window !== "undefined" && window.innerWidth < 768);
   const location = useLocation();
+  const idle = useIdle();
+  const [showParticles, setShowParticles] = useState(false);
+  useEffect(() => onFirstInteractionOrDelay(() => setShowParticles(true)), []);
 
   const socialLinks = [
     {
       icon: Github,
-      href: "https://github.com/elanchezhiyan-p",
+      href: "https://github.com/Elanchezhiyan-P",
       label: "GitHub",
       color:
         "bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800",
     },
     {
       icon: Linkedin,
-      href: "https://linkedin.com/in/elanchezhiyan-p",
+      href: "https://linkedin.com/in/Elanchezhiyan-P",
       label: "LinkedIn",
       color:
         "bg-white dark:bg-gray-900 text-blue-700 dark:text-blue-400 border border-blue-300 dark:border-blue-700 hover:bg-blue-100 dark:hover:bg-blue-800",
@@ -116,7 +140,11 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-blue-50/70 dark:from-slate-900 dark:to-slate-950 theme-green:from-green-50 theme-green:to-emerald-50/70 theme-green:dark:from-green-950 theme-green:dark:to-slate-950 transition-colors duration-500">
-      <ParticleBackground />
+      {showParticles && (
+        <Suspense fallback={null}>
+          <ParticleBackground />
+        </Suspense>
+      )}
 
       {/* Desktop Header */}
       {!isMobile && (
@@ -284,7 +312,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   Elanchezhiyan P
                 </h3>
                 <p className="text-xs text-gray-400 mb-2">
-                  Seasoned Software Developer crafting scalable cloud solutions.
+                  Team Lead and Full Stack .NET Developer building scalable Azure and AI solutions.
                 </p>
               </div>
               
@@ -323,7 +351,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   Elanchezhiyan P
                 </h3>
                 <p className="text-xs md:text-sm leading-relaxed max-w-xs">
-                  Seasoned Software Developer crafting scalable, maintainable cloud
+                  Team Lead and Full Stack .NET Developer building scalable, maintainable Azure and AI
                   solutions.
                 </p>
               </div>
@@ -364,12 +392,20 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       </footer>
 
       {/* Floating Components */}
-      {!isMobile && <FloatingSocialSidebar />}
-      <FloatingChatbot isMobile={isMobile} />
-      <FloatingWhatsApp isMobile={isMobile} />
+      {idle && (
+        <Suspense fallback={null}>
+          {!isMobile && <FloatingSocialSidebar />}
+          <FloatingChatbot isMobile={isMobile} />
+          <FloatingWhatsApp isMobile={isMobile} />
+        </Suspense>
+      )}
 
       {/* Theme Settings Panel */}
-      {showSettings && <ThemeSettings onClose={() => setShowSettings(false)} />}
+      {showSettings && (
+        <Suspense fallback={null}>
+          <ThemeSettings onClose={() => setShowSettings(false)} />
+        </Suspense>
+      )}
     </div>
   );
 };

@@ -104,7 +104,7 @@ export const RecognitionSection = () => {
                       🥈
                     </span>
                     <span className="text-xs font-bold text-amber-800 dark:text-amber-300 tracking-wide uppercase">
-                      Runner-Up
+                      2nd Place (Runner-Up)
                     </span>
                   </div>
                   <Badge variant="secondary" className="text-xs">
@@ -117,7 +117,7 @@ export const RecognitionSection = () => {
                 </h3>
 
                 <p className="text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-                  Runner-up recognition in the IronPDF Writing Contest for a
+                  2nd place (runner-up) in the IronPDF Writing Contest for a
                   technical article and video tutorial benchmarking three
                   .NET PDF generation libraries — IronPDF, QuestPDF, and
                   iText — using a healthcare document generation scenario.

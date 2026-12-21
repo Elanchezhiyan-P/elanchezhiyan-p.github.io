@@ -22,7 +22,7 @@ export const Loader: React.FC = () => {
           Elanchezhiyan P
         </h1>
         <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-2 font-medium italic">
-          Seasoned Software Developer
+          Team Lead | Full Stack .NET Developer
         </p>
       </div>
       <style>{`

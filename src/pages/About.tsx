@@ -64,49 +64,49 @@ const About = () => {
     {
       year: "2019 Aug",
       title: "Technical Associate",
-      company: "ThemePro Technologies (Uncia)",
+      company: "Encore Theme Technologies Pvt Ltd (now Uncia)",
       location: "Chennai, India",
       type: "job" as const,
       intro:
-        "Joined a growing tech team, contributing to enterprise support systems and client-facing integrations.",
+        "Joined a growing tech team, contributing to enterprise support systems, reporting and client-facing integrations.",
       description:
-        "Delivered end-to-end technical support, collaborated cross-functionally to enhance product performance, and enabled client success through troubleshooting, training, and documentation.",
+        "Delivered end-to-end technical support, built ETL pipelines that raised reporting efficiency by 25% and removed 15+ hours of weekly manual effort, collaborated cross-functionally to enhance product performance, and enabled client success through troubleshooting, training, and documentation. Left in April 2021.",
       companyWebsite: "https://uncia.ai",
     },
     {
       year: "2021 Apr",
-      title: "Software Developer",
-      company: "App Innovation Technologies",
+      title: ".NET Developer",
+      company: "App Innovation Technologies Pvt Ltd",
       location: "Coimbatore, Tamil Nadu, India",
       type: "job" as const,
       intro:
-        "Focused on .NET Core and Azure to develop scalable web applications and REST APIs for business clients.",
+        "Focused on .NET and Azure to develop scalable web applications and REST APIs for business clients.",
       description:
-        "Advanced to Senior Developer role, architecting scalable cloud solutions and mentoring junior developers.",
+        "Developed web applications and REST APIs in C#, ASP.NET Core and ASP.NET MVC with SQL Server and Entity Framework Core, built SSIS data pipelines, and optimized stored procedures for reporting workloads.",
       companyWebsite: "https://aitechindia.com",
     },
     {
-      year: "2022 Jun",
-      title: "Technical Lead",
-      company: "App Innovation Technologies",
-      location: "Coimbatore, Tamil Nadu, India",
-      type: "promotion" as const,
-      intro:
-        "Took on leadership responsibilities including code reviews, technical mentoring, and architecture decisions.",
-      description:
-        "Currently leading technical architecture decisions and driving innovation in cloud-native applications.",
-      companyWebsite: "https://aitechindia.com",
-    },
-    {
-      year: "2024 Jun",
+      year: "2023 Feb",
       title: "Senior Software Developer",
-      company: "App Innovation Technologies",
+      company: "App Innovation Technologies Pvt Ltd",
       location: "Coimbatore, Tamil Nadu, India",
       type: "promotion" as const,
       intro:
         "Elevated to a senior role, specializing in cloud architecture, performance optimization, and DevOps practices.",
       description:
-        "Currently leading technical architecture decisions and driving innovation in cloud-native applications.",
+        "Built REST APIs serving 50K+ daily requests and cut response times by about 30%, architected multi-tenant SaaS with OAuth 2.0, OIDC and MFA, built event-driven processing on Azure Service Bus, Event Grid and Functions, led feature delivery for a small team, and mentored junior developers.",
+      companyWebsite: "https://aitechindia.com",
+    },
+    {
+      year: "2025 Jul",
+      title: "Team Lead",
+      company: "App Innovation Technologies Pvt Ltd",
+      location: "Coimbatore, Tamil Nadu, India",
+      type: "promotion" as const,
+      intro:
+        "Leads a 20+ engineer cross-functional team delivering six concurrent products for international clients, and mentored 8 developers.",
+      description:
+        "Sets architecture direction and engineering standards across REST APIs on .NET 8/10, multi-tenant SaaS and identity, event-driven processing on Service Bus, Event Grid and Functions, and production AI (RAG, Semantic Kernel, MCP servers). Runs CI/CD with quality gates and blue-green releases, and supports pre-sales solutioning (proposals, estimates, SOWs, RFPs).",
       companyWebsite: "https://aitechindia.com",
     },
   ];
@@ -126,24 +126,23 @@ const About = () => {
     <>
       <Helmet>
         <title>
-          About Elanchezhiyan P - Senior .NET & Azure Developer | 5+ Years
-          Experience
+          About Elanchezhiyan P - Team Lead | Full Stack .NET Developer | 7+ Years Experience
         </title>
         <meta
           name="description"
-          content="Learn about Elanchezhiyan P, a B.E (Bachelor of Engineering) graduate and seasoned software developer with 5+ years of experience in .NET Core, Azure Cloud, CRM integrations, and modern web technologies. Expert in building scalable, secure applications."
+          content="Learn about Elanchezhiyan P, a Team Lead and Full Stack .NET Developer with 7+ years of experience in C#, ASP.NET Core, React, Angular, Microsoft Azure, distributed systems and AI engineering. B.E. in Electrical &amp; Electronics Engineering, Anna University."
         />
         <meta
           name="keywords"
-          content="Elanchezhiyan P, .NET Developer, Azure Expert, CRM Integration, Full Stack Developer, Software Developer, Tamil Nadu, India"
+          content="Elanchezhiyan P, .NET Developer, Azure Expert, CRM Integration, Team Lead, Full Stack Developer, AI Engineering, Semantic Kernel, RAG, Tamil Nadu, India"
         />
         <meta
           property="og:title"
-          content="About Elanchezhiyan P - Senior .NET & Azure Developer"
+          content="About Elanchezhiyan P - Team Lead | Full Stack .NET Developer"
         />
         <meta
           property="og:description"
-          content="B.E (Bachelor of Engineering) graduate and seasoned software developer with expertise in .NET, Azure, CRM integrations, and modern web development."
+          content="Team Lead and Full Stack .NET Developer with expertise in Azure, distributed systems, AI engineering and healthcare interoperability."
         />
         <meta property="og:type" content="profile" />
         <link rel="canonical" href="https://codebyelan.in/about" />
@@ -170,24 +169,19 @@ const About = () => {
                 variants={fadeUp}
                 className="text-base md:text-xl text-gray-900 dark:text-gray-100 leading-relaxed"
               >
-                I'm a seasoned software developer with{" "}
+                I'm a Team Lead and Full Stack .NET Developer with{" "}
                 <span className="font-bold text-blue-600 dark:text-blue-400 theme-green:text-green-600">
                   {yearsOfExperience}+ years
                 </span>{" "}
-                of experience building scalable, secure cloud applications. I
-                hold a{" "}
+                of experience designing and running enterprise applications and SaaS platforms on{" "}
                 <span className="font-bold text-blue-600 dark:text-blue-400 theme-green:text-green-600">
-                  B.E (Bachelor of Engineering)
+                  C#, ASP.NET Core, React, Angular and Microsoft Azure
+                </span>
+                , with a focus on distributed systems, event-driven architecture and AI engineering (Azure OpenAI, Semantic Kernel, MCP servers, RAG). I lead 20+ engineers across six concurrent products for clients in the US, Canada, the Netherlands, Australia and the Middle East. I hold a{" "}
+                <span className="font-bold text-blue-600 dark:text-blue-400 theme-green:text-green-600">
+                  B.E. in Electrical &amp; Electronics Engineering
                 </span>{" "}
-                degree, with expertise spanning{" "}
-                <span className="font-bold text-blue-600 dark:text-blue-400 theme-green:text-green-600">
-                  .NET technologies
-                </span>
-                ,{" "}
-                <span className="font-bold text-blue-600 dark:text-blue-400 theme-green:text-green-600">
-                  Azure cloud services
-                </span>
-                , CRM integrations, and modern web development frameworks.
+                from Anna University, Chennai (2015 to 2019).
               </motion.p>
 
               {/* Primary CTA bar — split-button widget, one visual unit */}
@@ -282,7 +276,7 @@ const About = () => {
                   />
                 </div>
                 <div className="absolute left-3 bottom-3 z-10 rounded-full border border-white/60 dark:border-white/10 bg-white/70 dark:bg-slate-800/70 backdrop-blur px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  Senior .NET &amp; Azure Developer
+                  Team Lead | Full Stack .NET Developer
                 </div>
               </motion.div>
             </div>
