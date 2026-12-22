@@ -1,6 +1,7 @@
 // Applies the saved theme before first paint so the pre-rendered home hero
 // does not flash light for visitors who chose dark or the green accent.
-// External file (not inline) so the CSP needs no 'unsafe-inline'.
+// The build puts this inside each page and adds its hash to the CSP
+// (scripts/prerender.mjs).
 // Keep in sync with the theme effects in src/components/Layout.tsx.
 (function () {
   try {
