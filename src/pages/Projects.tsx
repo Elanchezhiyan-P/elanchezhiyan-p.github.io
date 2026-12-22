@@ -84,7 +84,7 @@ const Projects = () => {
 
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
-  const [projects] = useState(projectsData);
+  const [projects] = useState(() => projectsData.filter((p) => !p.hidden));
 
   const quickLookIds = [
     "seahorse-analytics",
@@ -155,7 +155,7 @@ const Projects = () => {
 
       {/* Quick Look + Filters */}
       <div className="mb-8 md:mb-12 glass rounded-2xl md:rounded-3xl p-4 md:p-8 border border-white/20 backdrop-blur-xl">
-        <h2 className="text-center text-lg md:text-xl font-bold mb-4 md:mb-6 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
+        <h2 className="text-center text-lg md:text-xl font-bold mb-4 md:mb-6 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:dark:from-green-400 theme-green:to-emerald-600 theme-green:dark:to-emerald-400 bg-clip-text text-transparent">
           Quick Look
         </h2>
         <PhoneCarousel images={quickLookImages} variant="tablet" />
@@ -169,7 +169,7 @@ const Projects = () => {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search projects…"
               aria-label="Search projects"
-              className="w-full pl-9 pr-9 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-500 theme-green:focus:ring-green-400 transition-shadow"
+              className="w-full pl-9 pr-9 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-500 theme-green:dark:focus:ring-green-500 theme-green:focus:ring-green-400 transition-shadow"
             />
             {search && (
               <button
@@ -183,7 +183,7 @@ const Projects = () => {
             )}
           </div>
 
-                    <div className="space-y-2 sm:hidden"><span className="block text-sm font-semibold text-gray-700 dark:text-gray-200">Filter projects</span><Select value={filter} onValueChange={setFilter}><SelectTrigger aria-label="Filter projects" className="h-auto min-h-12 gap-2 rounded-xl [&>span]:line-clamp-2 border-blue-200 bg-white px-3 font-medium shadow-sm transition-colors hover:border-blue-400 focus:ring-blue-500 dark:border-blue-900 dark:bg-gray-900 [&>span]:flex-1 [&>span]:text-left"><Filter className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" /><SelectValue /></SelectTrigger><SelectContent position="popper" sideOffset={6} className="max-h-[50vh] w-[var(--radix-select-trigger-width)] rounded-xl border-blue-100 bg-white p-1 shadow-xl dark:border-blue-900 dark:bg-gray-900"><SelectItem value="all" className="my-0.5 rounded-lg py-3 font-medium focus:bg-blue-50 focus:text-blue-700 data-[state=checked]:bg-blue-50 data-[state=checked]:text-blue-700 dark:focus:bg-blue-950 dark:focus:text-blue-200 dark:data-[state=checked]:bg-blue-950 dark:data-[state=checked]:text-blue-200">All Projects</SelectItem>{allprojectType.slice(0, 100).sort((a, b) => a.localeCompare(b)).map((tech) => <SelectItem key={tech} value={tech} className="my-0.5 rounded-lg py-3 font-medium focus:bg-blue-50 focus:text-blue-700 data-[state=checked]:bg-blue-50 data-[state=checked]:text-blue-700 dark:focus:bg-blue-950 dark:focus:text-blue-200 dark:data-[state=checked]:bg-blue-950 dark:data-[state=checked]:text-blue-200">{tech}</SelectItem>)}</SelectContent></Select></div>
+                    <div className="space-y-2 sm:hidden"><span className="block text-sm font-semibold text-gray-700 dark:text-gray-200">Filter projects</span><Select value={filter} onValueChange={setFilter}><SelectTrigger aria-label="Filter projects" className="h-auto min-h-12 gap-2 rounded-xl [&>span]:line-clamp-2 border-blue-200 theme-green:border-green-200 bg-white px-3 font-medium shadow-sm transition-colors hover:border-blue-400 theme-green:hover:border-green-400 focus:ring-blue-500 theme-green:focus:ring-green-500 dark:border-blue-900 theme-green:dark:border-green-900 dark:bg-gray-900 [&>span]:flex-1 [&>span]:text-left"><Filter className="h-4 w-4 shrink-0 text-blue-600 theme-green:text-green-700 dark:text-blue-400 theme-green:dark:text-green-400" /><SelectValue /></SelectTrigger><SelectContent position="popper" sideOffset={6} className="max-h-[50vh] w-[var(--radix-select-trigger-width)] rounded-xl border-blue-100 theme-green:border-green-100 bg-white p-1 shadow-xl dark:border-blue-900 theme-green:dark:border-green-900 dark:bg-gray-900"><SelectItem value="all" className="my-0.5 rounded-lg py-3 font-medium focus:bg-blue-50 theme-green:focus:bg-green-50 focus:text-blue-700 theme-green:focus:text-green-700 data-[state=checked]:bg-blue-50 theme-green:data-[state=checked]:bg-green-50 data-[state=checked]:text-blue-700 theme-green:data-[state=checked]:text-green-700 dark:focus:bg-blue-950 theme-green:dark:focus:bg-green-950 dark:focus:text-blue-200 theme-green:dark:focus:text-green-200 dark:data-[state=checked]:bg-blue-950 theme-green:dark:data-[state=checked]:bg-green-950 dark:data-[state=checked]:text-blue-200 theme-green:dark:data-[state=checked]:text-green-200">All Projects</SelectItem>{allprojectType.slice(0, 100).sort((a, b) => a.localeCompare(b)).map((tech) => <SelectItem key={tech} value={tech} className="my-0.5 rounded-lg py-3 font-medium focus:bg-blue-50 theme-green:focus:bg-green-50 focus:text-blue-700 theme-green:focus:text-green-700 data-[state=checked]:bg-blue-50 theme-green:data-[state=checked]:bg-green-50 data-[state=checked]:text-blue-700 theme-green:data-[state=checked]:text-green-700 dark:focus:bg-blue-950 theme-green:dark:focus:bg-green-950 dark:focus:text-blue-200 theme-green:dark:focus:text-green-200 dark:data-[state=checked]:bg-blue-950 theme-green:dark:data-[state=checked]:bg-green-950 dark:data-[state=checked]:text-blue-200 theme-green:dark:data-[state=checked]:text-green-200">{tech}</SelectItem>)}</SelectContent></Select></div>
                               <div className="hidden sm:flex flex-wrap gap-2 justify-center">
             <div className="group relative">
               <div className="absolute inset-0 border-2 border-transparent group-hover:border-t-blue-500 group-hover:border-l-blue-500 theme-green:group-hover:border-t-green-500 theme-green:group-hover:border-l-green-500 transition-all duration-300 rounded-md" />
@@ -193,7 +193,7 @@ const Projects = () => {
                 size="sm"
                 className={`relative z-10 transition-all duration-300 ${
                   filter === "all"
-                    ? ""
+                    ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700 theme-green:bg-green-700 theme-green:hover:bg-green-800"
                     : "hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 hover:border-blue-300 dark:hover:border-blue-600 theme-green:hover:bg-green-50 theme-green:hover:text-green-700 theme-green:dark:hover:bg-green-950 theme-green:dark:hover:text-green-300 theme-green:hover:border-green-300 theme-green:dark:hover:border-green-600"
                 }`}
               >
@@ -213,7 +213,7 @@ const Projects = () => {
                     size="sm"
                     className={`relative z-10 transition-all duration-300 ${
                       filter === tech
-                        ? ""
+                        ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700 theme-green:bg-green-700 theme-green:hover:bg-green-800"
                         : "hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 hover:border-blue-300 dark:hover:border-blue-600 theme-green:hover:bg-green-50 theme-green:hover:text-green-700 theme-green:dark:hover:bg-green-950 theme-green:dark:hover:text-green-300 theme-green:hover:border-green-300 theme-green:dark:hover:border-green-600"
                     }`}
                   >
@@ -269,14 +269,14 @@ const Projects = () => {
             </div>
 
             <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-3">
-                <Badge variant="secondary" className="text-xs">
-                  {project.projectType[0]}
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <Badge variant="secondary" className="text-xs whitespace-nowrap">
+                  {project.projectType}
                 </Badge>
                 {project.featured && (
                   <Badge
                     variant="default"
-                    className="text-xs bg-blue-500 hover:bg-blue-600 theme-green:bg-green-500 theme-green:hover:bg-green-600"
+                    className="text-xs text-white bg-blue-600 hover:bg-blue-700 theme-green:bg-green-700 theme-green:hover:bg-green-800"
                   >
                     Featured
                   </Badge>

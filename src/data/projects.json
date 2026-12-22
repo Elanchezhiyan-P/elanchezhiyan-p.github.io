@@ -212,6 +212,7 @@
     },
     "type": "personal",
     "featured": false,
+    "hidden": true,
     "keyFeatures": [
       "Random Thirukural display",
       "English and Tamil translation",
@@ -231,6 +232,7 @@
     },
     "type": "personal",
     "featured": false,
+    "hidden": true,
     "keyFeatures": [
       "GitHub user profile lookup",
       "Displays repositories, followers, and more",
@@ -250,6 +252,7 @@
     },
     "type": "personal",
     "featured": false,
+    "hidden": true,
     "keyFeatures": [
       "List and explore countries worldwide",
       "Displays flags, populations, and more",
@@ -269,6 +272,7 @@
     },
     "type": "personal",
     "featured": false,
+    "hidden": true,
     "keyFeatures": [
       "Scrape Tamil songs from various sources",
       "Download songs via CLI",
@@ -289,6 +293,7 @@
     },
     "type": "personal",
     "featured": false,
+    "hidden": true,
     "keyFeatures": [
       "Console email subscription manager",
       "Email dispatch for new posts",
@@ -445,8 +450,8 @@
   {
     "id": "invoice-pilot",
     "title": "InvoicePilot",
-    "description": "InvoicePilot is a versatile invoicing and expense management application designed to streamline financial operations for small businesses. It offers features such as invoice generation, expense tracking, and financial reporting, all within a user-friendly interface.",
-    "image": "telemedixImage",
+    "description": "A multi-tenant invoicing API built with NestJS. Each organization manages its own users and invoices, and every new invoice is generated as a PDF and sent by email.",
+    "image": "InvoicePilotImage",
     "technologies": [
       "Nest.JS",
       "Invoice PDF generation",
@@ -458,21 +463,21 @@
       "medium": "https://elanchezhiyan-p.medium.com/from-zero-to-invoicepilot-my-first-nestjs-app-with-pdf-generation-email-delivery-984df1b34409"
     },
     "type": "personal",
-    "featured": true,
+    "featured": false,
     "keyFeatures": [
       "Invoice generation with PDF output and email delivery",
-      "Expense tracking",
-      "Financial reporting",
+      "JWT authentication",
+      "Role-based access control",
       "Multi-tenant architecture",
       "Swagger / OpenAPI documentation"
     ],
-    "technicalImplementation": "Built with NestJS as a multi-tenant API. Invoices are generated as PDFs and delivered by email, with expense tracking and reporting endpoints, and the API is documented with Swagger.",
+    "technicalImplementation": "Built with NestJS as a multi-tenant API. Invoices are generated as PDFs and delivered by email, endpoints are protected with JWT authentication and role guards, and the API is documented with Swagger.",
     "projectType": "Web API Application"
   },
   {
     "id": "ghl",
-    "title": "GoHighLevel",
-    "description": "GoHighLevel is a comprehensive CRM and marketing automation platform designed for agencies and small businesses. It provides tools for lead generation, customer relationship management, and marketing campaigns, all within a single interface.",
+    "title": "GoHighLevel Integration",
+    "description": "A form submission and lead management integration that connects GoHighLevel and FreshSales, with a .NET Core Web API and a Next.js front end hosted on Azure.",
     "image": "GoHighLevelImage",
     "technologies": [
       ".NET Core",
@@ -481,9 +486,7 @@
       "Blob Storage",
       "SQL Server"
     ],
-    "links": {
-      "live": "https://formsync-test.azurewebsites.net/syncstatus"
-    },
+    "links": {},
     "type": "client",
     "featured": false,
     "keyFeatures": [
@@ -493,7 +496,7 @@
       "Azure App services with SQL server",
       "Blob Storage for file management"
     ],
-    "technicalImplementation": "Createad a Web API using .NET Core to handle backend operations, including user authentication, data management, and integration with external services. The frontend is built with Next.js, providing a responsive and interactive for the form submission",
+    "technicalImplementation": "Created a Web API using .NET Core to handle backend operations, including user authentication, data management, and integration with external services. The frontend is built with Next.js, providing a responsive, interactive interface for form submission.",
     "projectType": "Web API Application"
   },
   {
