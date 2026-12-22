@@ -102,7 +102,7 @@ export const FloatingChatbot: React.FC<FloatingChatbotProps> = ({
           {/* Actions */}
           <div className="px-5 py-4 bg-gradient-to-r from-blue-50 to-blue-100 dark:from-gray-950 dark:to-gray-900 border-t border-blue-100 dark:border-gray-800 flex flex-col gap-2">
             <Link
-              to="/contact"
+              to="/contact/"
               onClick={() => setIsOpen(false)}
               className="inline-flex items-center justify-center px-4 py-2 bg-blue-600 hover:bg-blue-700 theme-green:bg-green-600 theme-green:hover:bg-green-700 text-white rounded-lg transition-colors shadow"
             >

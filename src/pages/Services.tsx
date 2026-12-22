@@ -110,6 +110,15 @@ const Services: React.FC = () => {
           name="description"
           content="Fixed-scope services from Elanchezhiyan P: Azure security and private networking, Azure deployment, .NET performance, code and architecture review, API integration, React and React Native."
         />
+        <meta
+          property="og:title"
+          content="Services - Elanchezhiyan P | Azure Security, .NET, Node.js, PHP &amp; React"
+        />
+        <meta
+          property="og:description"
+          content="Fixed-scope Azure, .NET, API integration, React and React Native services with clear timelines and deliverables."
+        />
+        <meta property="og:type" content="website" />
         <link rel="canonical" href="https://codebyelan.in/services/" />
       </Helmet>
 

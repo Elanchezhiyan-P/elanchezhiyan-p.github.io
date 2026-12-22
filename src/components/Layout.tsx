@@ -22,6 +22,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { NewsletterSignup } from "./NewsletterSignup";
 import { onIdle, onFirstInteractionOrDelay } from "@/utils/idle";
+import { normalizePath } from "@/utils/routePath";
 
 // Decorative and floating widgets are not needed for first paint: load them as
 // separate chunks once the browser is idle, so they never compete with the
@@ -129,15 +130,15 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   const navigation = [
     { name: "Home", href: "/", icon: Home },
-    { name: "About", href: "/about", icon: User },
-    { name: "Projects", href: "/projects", icon: FolderOpen },
-    { name: "Services", href: "/services", icon: Briefcase },
-    { name: "Blog", href: "/blog", icon: BookOpen },
-    { name: "Testimonials", href: "/testimonials", icon: MessageSquare },
-    { name: "Contact", href: "/contact", icon: Phone },
+    { name: "About", href: "/about/", icon: User },
+    { name: "Projects", href: "/projects/", icon: FolderOpen },
+    { name: "Services", href: "/services/", icon: Briefcase },
+    { name: "Blog", href: "/blog/", icon: BookOpen },
+    { name: "Testimonials", href: "/testimonials/", icon: MessageSquare },
+    { name: "Contact", href: "/contact/", icon: Phone },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => normalizePath(location.pathname) === normalizePath(path);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-blue-50/70 dark:from-slate-900 dark:to-slate-950 theme-green:from-green-50 theme-green:to-emerald-50/70 theme-green:dark:from-green-950 theme-green:dark:to-slate-950 transition-colors duration-500">
@@ -337,7 +338,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               <div className="flex flex-col items-center gap-2 w-full px-4">
                 <NewsletterSignup variant="footer" />
                 <Link
-                  to="/contact"
+                  to="/contact/"
                   className="px-3 py-1.5 bg-blue-700 hover:bg-blue-800 theme-green:bg-green-700 theme-green:hover:bg-green-800 text-white rounded-lg transition-colors text-xs font-semibold"
                 >
                   Contact Me
@@ -376,7 +377,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <h4 className="font-semibold mb-2 md:mb-3 text-xs md:text-sm">Get In Touch</h4>
                 <p className="text-xs md:text-sm mb-1.5">Ready to build something amazing together?</p>
                 <Link
-                  to="/contact"
+                  to="/contact/"
                   className="inline-block mt-1.5 md:mt-2 px-3 md:px-4 py-1 md:py-1.5 bg-blue-700 hover:bg-blue-800 theme-green:bg-green-700 theme-green:hover:bg-green-800 text-white rounded-lg transition-colors text-xs md:text-sm font-semibold"
                 >
                   Contact Me

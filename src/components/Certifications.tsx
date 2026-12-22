@@ -79,7 +79,7 @@ export const Certifications: React.FC<CertificationsProps> = ({ limit }) => {
         {isCapped ? (
           <motion.div variants={fadeUp}>
             <Link
-              to="/about"
+              to="/about/"
               className="group inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 theme-green:text-green-600 hover:gap-1.5 transition-all"
             >
               View all {certifications.length} certifications

@@ -379,13 +379,13 @@ const Testimonials = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-2.5 justify-center">
               <a
-                href="/contact"
+                href="/contact/"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-700 theme-green:bg-green-700 hover:bg-blue-800 theme-green:hover:bg-green-800 text-white font-semibold rounded-lg transition-colors duration-200 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
               >
                 Get In Touch
               </a>
               <a
-                href="/projects"
+                href="/projects/"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 border-2 border-slate-300 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 text-slate-700 dark:text-slate-200 font-semibold rounded-lg transition-colors duration-200 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
               >
                 View My Work

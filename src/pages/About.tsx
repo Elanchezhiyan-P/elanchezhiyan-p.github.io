@@ -35,7 +35,7 @@ const stagger = (staggerChildren: number): Variants => ({
 
 const About = () => {
   const prefersReducedMotion = useReducedMotion();
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const [isMobile, setIsMobile] = useState(() => typeof window !== "undefined" && window.innerWidth < 768);
   const yearsOfExperience = calculateYearsOfExperience();
 
   useEffect(() => {

@@ -82,55 +82,67 @@ const Blog: React.FC = () => {
       )
     : blogPosts.filter((post) => !post.isLatest);
 
+  // Shared by the loading and loaded views, so the heading never waits for Medium.
+  const pageHead = (
+    <Helmet>
+      <title>Blog - Elanchezhiyan P | Articles & Insights</title>
+      <meta
+        name="description"
+        content="Read articles and insights from Elanchezhiyan P on .NET development, Azure cloud architecture, software engineering best practices, and modern web technologies."
+      />
+      <meta
+        name="keywords"
+        content="Elanchezhiyan P Blog, .NET Articles, Azure Tutorials, Software Development Blog, Cloud Architecture, Programming Insights"
+      />
+      <meta
+        property="og:title"
+        content="Blog - Elanchezhiyan P | Articles & Insights"
+      />
+      <meta
+        property="og:description"
+        content="Insights, tutorials, and thoughts on .NET development, cloud architecture, and software engineering best practices."
+      />
+      <meta property="og:type" content="website" />
+      <link rel="canonical" href="https://codebyelan.in/blog/" />
+    </Helmet>
+  );
+
+  const pageHeader = (
+    <section className="text-center mb-10 md:mb-16">
+      <h1 className="text-3xl md:text-4xl font-bold mb-3 md:mb-4">
+        Blog & Articles
+      </h1>
+      <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto">
+        Insights, tutorials, and thoughts on .NET development, cloud
+        architecture, and software engineering best practices.
+      </p>
+    </section>
+  );
+
   // Show loading state only if no cache and still loading
   if (isLoading && blogPosts.length === 0) {
     return (
-      <div className="pt-14 md:pt-20 pb-10">
-        <div className="max-w-6xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="text-center py-20">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-            <p className="mt-4 text-gray-600 dark:text-gray-400">Loading blog posts...</p>
+      <>
+        {pageHead}
+        <div className="pt-14 md:pt-20 pb-10">
+          <div className="max-w-6xl mx-auto px-2 sm:px-6 lg:px-8">
+            {pageHeader}
+            <div className="text-center py-20">
+              <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+              <p className="mt-4 text-gray-600 dark:text-gray-400">Loading blog posts...</p>
+            </div>
           </div>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
     <>
-      <Helmet>
-        <title>Blog - Elanchezhiyan P | Articles & Insights</title>
-        <meta
-          name="description"
-          content="Read articles and insights from Elanchezhiyan P on .NET development, Azure cloud architecture, software engineering best practices, and modern web technologies."
-        />
-        <meta
-          name="keywords"
-          content="Elanchezhiyan P Blog, .NET Articles, Azure Tutorials, Software Development Blog, Cloud Architecture, Programming Insights"
-        />
-        <meta
-          property="og:title"
-          content="Blog - Elanchezhiyan P | Articles & Insights"
-        />
-        <meta
-          property="og:description"
-          content="Insights, tutorials, and thoughts on .NET development, cloud architecture, and software engineering best practices."
-        />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://codebyelan.in/blog/" />
-      </Helmet>
+      {pageHead}
       <div className="pt-14 md:pt-20 pb-10">
         <div className="max-w-6xl mx-auto px-2 sm:px-6 lg:px-8">
-        {/* Header */}
-        <section className="text-center mb-10 md:mb-16">
-          <h1 className="text-3xl md:text-4xl font-bold mb-3 md:mb-4">
-            Blog & Articles
-          </h1>
-          <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Insights, tutorials, and thoughts on .NET development, cloud
-            architecture, and software engineering best practices.
-          </p>
-        </section>
+        {pageHeader}
 
         {/* Stats */}
         <section className="mb-8 md:mb-12">
@@ -390,13 +402,13 @@ const Blog: React.FC = () => {
                 className="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-semibold px-6 py-3 md:px-8 md:py-3 rounded-xl shadow-lg transition duration-200 text-base md:text-lg"
                 asChild
               >
-                <a href="/contact">Get In Touch</a>
+                <a href="/contact/">Get In Touch</a>
               </Button>
               <Button
                 className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold px-6 py-3 md:px-8 md:py-3 rounded-xl shadow-lg transition duration-200 text-base md:text-lg"
                 asChild
               >
-                <a href="/projects">View My Work</a>
+                <a href="/projects/">View My Work</a>
               </Button>
             </div>
           </div>

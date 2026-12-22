@@ -16,7 +16,7 @@ export const OfferCTA: React.FC<{ title: string; tags: string[] }> = ({
         {offer.duration}.
       </p>
       <Link
-        to={`/services#${offer.id}`}
+        to={`/services/#${offer.id}`}
         className="inline-flex items-center gap-1 font-semibold text-blue-700 dark:text-blue-300 hover:underline"
       >
         See the offer <ArrowRight className="h-3 w-3" />

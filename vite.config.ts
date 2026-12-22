@@ -15,6 +15,8 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
+    // Read (and then removed) by scripts/prerender.mjs to resolve image URLs.
+    manifest: true,
     rollupOptions: {
       output: {
         manualChunks: {

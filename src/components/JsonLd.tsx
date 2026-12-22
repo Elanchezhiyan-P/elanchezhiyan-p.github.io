@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { calculateYearsOfExperience } from "@/utils/dateUtils";
+import { normalizePath } from "@/utils/routePath";
 
 const BASE_URL = "https://codebyelan.in";
 
@@ -16,7 +17,7 @@ const breadcrumbMap: Record<string, string> = {
 
 export const JsonLd = () => {
   const location = useLocation();
-  const currentPath = location.pathname;
+  const currentPath = normalizePath(location.pathname);
   const currentPageName = breadcrumbMap[currentPath] || "Page";
   const yearsOfExperience = calculateYearsOfExperience();
 
@@ -93,7 +94,7 @@ export const JsonLd = () => {
               "@type": "ListItem",
               position: 2,
               name: currentPageName,
-              item: `${BASE_URL}${currentPath}`,
+              item: `${BASE_URL}${currentPath}/`,
             },
           ]
         : []),

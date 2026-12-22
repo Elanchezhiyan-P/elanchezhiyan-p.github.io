@@ -62,7 +62,7 @@ export const BuildCTA: React.FC = () => (
       delivery, I'm ready to help bring your next idea to production.
     </p>
     <div className="flex flex-col sm:flex-row gap-3 justify-center">
-      <Link to="/contact">
+      <Link to="/contact/">
         <Button className="group bg-gradient-to-r from-blue-600 to-indigo-600 theme-green:from-green-600 theme-green:to-emerald-600 text-white hover:from-blue-500 hover:to-indigo-500 theme-green:hover:from-green-500 theme-green:hover:to-emerald-500 px-6 py-2.5 text-sm font-semibold rounded-xl shadow-xl transition-all duration-300 hover:scale-105">
           <span className="flex items-center gap-2">
             Let's Connect

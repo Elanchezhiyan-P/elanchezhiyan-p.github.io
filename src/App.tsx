@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { Layout } from "./components/Layout";
 import Index from "./pages/Index";
+import { About, Blog, Contact, NotFound, Projects, Services, Testimonials } from "./pages/lazyPages";
 import { JsonLd } from "./components/JsonLd";
 import { Preloader } from "./components/Preloader";
 import React, { Suspense, useEffect } from "react";
@@ -16,14 +17,8 @@ import { calculateYearsOfExperience } from "./utils/dateUtils";
 import { Helmet } from "react-helmet-async";
 
 // The home page is bundled with the app (most visits land here, and a lazy
-// chunk would add a round trip before first render); other pages are lazy.
-const About = React.lazy(() => import("./pages/About"));
-const Projects = React.lazy(() => import("./pages/Projects"));
-const Blog = React.lazy(() => import("./pages/Blog"));
-const Testimonials = React.lazy(() => import("./pages/Testimonials"));
-const Services = React.lazy(() => import("./pages/Services"));
-const Contact = React.lazy(() => import("./pages/Contact"));
-const NotFound = React.lazy(() => import("./pages/NotFound"));
+// chunk would add a round trip before first render); other pages are lazy
+// (see pages/lazyPages).
 
 const queryClient = new QueryClient();
 

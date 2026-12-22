@@ -158,6 +158,14 @@ const Index = () => {
             name="keywords"
             content="Hire .NET Developer, Senior Azure Developer, Freelance C# Developer, Full Stack Developer India, .NET Developer for Hire, Azure Cloud Consultant, Remote Developer, DevOps Engineer, React Developer"
           />
+          <meta
+            property="og:title"
+            content="Elanchezhiyan P - Team Lead | Full Stack .NET Developer | Azure &amp; AI Engineering"
+          />
+          <meta
+            property="og:description"
+            content="Team Lead and Full Stack .NET Developer. Azure cloud, distributed systems and AI engineering. Open for freelance projects."
+          />
           <meta property="og:type" content="website" />
           <link rel="canonical" href="https://codebyelan.in/" />
         </Helmet>

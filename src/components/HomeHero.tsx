@@ -109,7 +109,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
               </a>
             </motion.div>
             <motion.div variants={fadeUp} {...pressable}>
-              <Link to="/projects">
+              <Link to="/projects/">
                 <Button
                   size="lg"
                   variant="outline" className="w-full group border-gray-500 text-gray-800 hover:bg-gray-100 dark:border-gray-400 dark:text-gray-100 dark:hover:bg-gray-800 transition-colors duration-200 px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm"
@@ -122,7 +122,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
               </Link>
             </motion.div>
             <motion.div variants={fadeUp} {...pressable}>
-              <Link to="/contact">
+              <Link to="/contact/">
                 <Button
                   size="lg"
                   variant="outline"
