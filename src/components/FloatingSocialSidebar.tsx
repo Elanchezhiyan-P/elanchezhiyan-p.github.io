@@ -53,7 +53,7 @@ export const FloatingSocialSidebar: React.FC = () => {
           aria-expanded={isOpen}
           aria-controls="social-links-menu"
           onClick={() => setIsOpen((open) => !open)}
-          className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+          className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 theme-green:bg-green-700 text-white shadow-lg transition-colors hover:bg-blue-700 theme-green:hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 theme-green:focus-visible:outline-green-500"
           >
           <span aria-hidden="true" className={`text-3xl font-light leading-none transition-transform duration-300 motion-reduce:transition-none ${isOpen ? "rotate-45" : ""}`}>+</span>
           </button>
@@ -62,7 +62,7 @@ export const FloatingSocialSidebar: React.FC = () => {
             <a
               key={label} href={href} target="_blank" rel="noopener noreferrer"
               aria-label={label} title={label} tabIndex={isOpen ? 0 : -1}
-              className={`absolute bottom-1 left-1 flex h-12 w-12 items-center justify-center rounded-full border border-blue-200 bg-white text-slate-700 shadow-lg transition-all duration-300 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white hover:text-white ${hoverColor} ${isOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
+              className={`absolute bottom-1 left-1 flex h-12 w-12 items-center justify-center rounded-full border border-blue-200 theme-green:border-green-200 bg-white text-slate-700 shadow-lg transition-all duration-300 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 theme-green:focus-visible:outline-green-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white hover:text-white ${hoverColor} ${isOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
               style={{ transform: isOpen ? `translate(${offsets[index][0]}px, ${offsets[index][1]}px)` : "translate(0, 0)" }}
               onClick={() => { if (label === "WhatsApp") trackWhatsAppClick(); setIsOpen(false); }}
               >

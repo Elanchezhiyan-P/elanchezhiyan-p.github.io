@@ -157,7 +157,7 @@ const Services: React.FC = () => {
             >
               Engineering that ships,{" "}
               <motion.span
-                className="bg-gradient-to-r from-blue-600 via-fuchsia-600 to-indigo-600 bg-[length:200%_100%] bg-clip-text text-transparent theme-green:from-green-600 theme-green:via-emerald-500 theme-green:to-teal-600"
+                className="bg-gradient-to-r from-blue-600 via-fuchsia-600 to-indigo-600 bg-[length:200%_100%] bg-clip-text text-transparent theme-green:from-green-600 theme-green:dark:from-green-400 theme-green:via-emerald-500 theme-green:dark:via-emerald-400 theme-green:to-teal-600 theme-green:dark:to-teal-400"
                 animate={reduce ? undefined : { backgroundPositionX: ["0%", "100%", "0%"] }}
                 transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
               >

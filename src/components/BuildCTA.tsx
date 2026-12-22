@@ -43,11 +43,11 @@ export const BuildCTA: React.FC = () => (
       aria-hidden="true"
     />
     <div
-      className="absolute -z-10 -top-10 -left-10 w-72 h-72 rounded-full bg-blue-500/20 blur-3xl"
+      className="absolute -z-10 -top-10 -left-10 w-72 h-72 rounded-full bg-blue-500/20 theme-green:bg-green-500/20 blur-3xl"
       aria-hidden="true"
     />
     <div
-      className="absolute -z-10 -bottom-16 -right-10 w-80 h-80 rounded-full bg-purple-500/20 blur-3xl"
+      className="absolute -z-10 -bottom-16 -right-10 w-80 h-80 rounded-full bg-purple-500/20 theme-green:bg-teal-500/20 blur-3xl"
       aria-hidden="true"
     />
 

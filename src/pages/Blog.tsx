@@ -128,7 +128,7 @@ const Blog: React.FC = () => {
           <div className="max-w-6xl mx-auto px-2 sm:px-6 lg:px-8">
             {pageHeader}
             <div className="text-center py-20">
-              <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+              <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 theme-green:border-green-600"></div>
               <p className="mt-4 text-gray-600 dark:text-gray-400">Loading blog posts...</p>
             </div>
           </div>
@@ -280,7 +280,7 @@ const Blog: React.FC = () => {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search articles by title or tag…"
               aria-label="Search articles"
-              className="w-full pl-9 pr-9 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-500 transition-shadow"
+              className="w-full pl-9 pr-9 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 theme-green:focus:ring-green-400 dark:focus:ring-blue-500 theme-green:dark:focus:ring-green-500 transition-shadow"
             />
             {search && (
               <button
@@ -317,7 +317,7 @@ const Blog: React.FC = () => {
                     <div
                       className={`absolute inset-0 border-2 border-transparent transition-all duration-300 ${
                         hoveredPost === post.id
-                          ? "border-t-blue-500 border-l-blue-500 shadow-md shadow-blue-500/20"
+                          ? "border-t-blue-500 theme-green:border-t-green-500 border-l-blue-500 theme-green:border-l-green-500 shadow-md shadow-blue-500/20 theme-green:shadow-green-500/20"
                           : ""
                       }`}
                     />
@@ -331,7 +331,7 @@ const Blog: React.FC = () => {
                         {post.views} views
                       </span>
                     </div>
-                    <h3 className="font-bold mb-2 md:mb-3 group-hover:text-blue-600 transition-colors line-clamp-2 text-base md:text-lg">
+                    <h3 className="font-bold mb-2 md:mb-3 group-hover:text-blue-600 theme-green:group-hover:text-green-700 transition-colors line-clamp-2 text-base md:text-lg">
                       {post.title}
                     </h3>
                     <p className="text-xs md:text-sm text-muted-foreground mb-3 md:mb-4 line-clamp-3">
@@ -357,7 +357,7 @@ const Blog: React.FC = () => {
                       )}
                     </div>
                     <Button
-                      className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 md:px-5 md:py-2 rounded-md font-semibold shadow-sm transition duration-200 inline-flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 text-sm md:text-base"
+                      className="bg-blue-600 theme-green:bg-green-700 hover:bg-blue-700 theme-green:hover:bg-green-800 text-white px-4 py-2 md:px-5 md:py-2 rounded-md font-semibold shadow-sm transition duration-200 inline-flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 theme-green:focus:ring-green-500 text-sm md:text-base"
                       asChild
                     >
                       <a
@@ -389,7 +389,7 @@ const Blog: React.FC = () => {
             <div className="flex flex-wrap gap-3 md:gap-4 justify-center mb-4">
               <Button
                 variant="outline"
-                className="border-blue-600 text-blue-600 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-700 transition-colors duration-200 text-sm md:text-base px-4 md:px-6 py-2 md:py-2.5"
+                className="border-blue-600 theme-green:border-green-600 text-blue-600 theme-green:text-green-700 hover:bg-blue-50 theme-green:hover:bg-green-50 hover:text-blue-700 theme-green:hover:text-green-700 hover:border-blue-700 theme-green:hover:border-green-700 transition-colors duration-200 text-sm md:text-base px-4 md:px-6 py-2 md:py-2.5"
                 asChild
               >
                 <a href={mediumLink} target="_blank" rel="noopener noreferrer">

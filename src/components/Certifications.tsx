@@ -72,7 +72,7 @@ export const Certifications: React.FC<CertificationsProps> = ({ limit }) => {
       >
         <motion.h2
           variants={fadeUp}
-          className="text-2xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent"
+          className="text-2xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:dark:from-green-400 theme-green:via-emerald-600 theme-green:dark:via-emerald-400 theme-green:to-teal-600 theme-green:dark:to-teal-400 bg-clip-text text-transparent"
         >
           Certifications &amp; Achievements
         </motion.h2>
@@ -80,7 +80,7 @@ export const Certifications: React.FC<CertificationsProps> = ({ limit }) => {
           <motion.div variants={fadeUp}>
             <Link
               to="/about/"
-              className="group inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 theme-green:text-green-600 hover:gap-1.5 transition-all"
+              className="group inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600 hover:gap-1.5 transition-all"
             >
               View all {certifications.length} certifications
               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -128,13 +128,13 @@ export const Certifications: React.FC<CertificationsProps> = ({ limit }) => {
               )}
             </div>
             <BadgeCheck
-              className="absolute -bottom-1 -right-1 w-4 h-4 text-blue-500 dark:text-blue-400 bg-white dark:bg-slate-900 rounded-full"
+              className="absolute -bottom-1 -right-1 w-4 h-4 text-blue-500 theme-green:text-green-500 dark:text-blue-400 theme-green:dark:text-green-400 bg-white dark:bg-slate-900 rounded-full"
               aria-label="Verified credential"
             />
           </div>
 
           <div className="min-w-0 flex-1 space-y-1.5">
-            <h3 className="text-sm font-semibold leading-snug text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 theme-green:group-hover:text-green-600 transition-colors">
+            <h3 className="text-sm font-semibold leading-snug text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 theme-green:dark:group-hover:text-green-400 theme-green:group-hover:text-green-600 transition-colors">
               {cert.name}
             </h3>
             <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -142,7 +142,7 @@ export const Certifications: React.FC<CertificationsProps> = ({ limit }) => {
             </p>
 
             <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-              <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-900/30 theme-green:bg-green-50 theme-green:dark:bg-green-900/30 text-blue-700 dark:text-blue-300 theme-green:text-green-700">
+              <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-900/30 theme-green:bg-green-50 theme-green:dark:bg-green-900/30 text-blue-700 dark:text-blue-300 theme-green:dark:text-green-300 theme-green:text-green-700">
                 {cert.category}
               </span>
               {cert.credentialId && (
@@ -152,7 +152,7 @@ export const Certifications: React.FC<CertificationsProps> = ({ limit }) => {
               )}
             </div>
 
-            <span className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-blue-600 dark:text-blue-400 theme-green:text-green-600 group-hover:gap-1.5 group-hover:drop-shadow-[0_0_6px_rgba(37,99,235,0.55)] transition-all">
+            <span className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600 group-hover:gap-1.5 group-hover:drop-shadow-[0_0_6px_rgba(37,99,235,0.55)] transition-all">
               Verify
               <ExternalLink className="w-3.5 h-3.5" />
             </span>

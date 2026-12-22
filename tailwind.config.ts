@@ -1,6 +1,7 @@
 
 import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
+import plugin from "tailwindcss/plugin";
 
 export default {
 	darkMode: ["class"],
@@ -152,5 +153,13 @@ export default {
 			}
 		}
 	},
-	plugins: [tailwindcssAnimate],
+	plugins: [
+		tailwindcssAnimate,
+		// Enables `theme-green:` utilities. The class is set on <html> by
+		// ThemeSettings. `dark:` still wins over a plain `theme-green:` utility, so
+		// dark-mode greens need an explicit `theme-green:dark:` class.
+		plugin(({ addVariant }) => {
+			addVariant("theme-green", "&:is(.theme-green *)");
+		}),
+	],
 } satisfies Config;

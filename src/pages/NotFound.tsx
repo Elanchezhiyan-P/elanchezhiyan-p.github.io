@@ -55,7 +55,7 @@ const NotFound = () => {
           {/* 404 Visual */}
           <div className="mb-8">
             <div className="relative inline-block">
-              <h1 className="text-8xl md:text-9xl font-extrabold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent animate-gradient">
+              <h1 className="text-8xl md:text-9xl font-extrabold bg-gradient-to-r from-blue-600 theme-green:from-green-600 theme-green:dark:from-green-400 via-purple-600 theme-green:via-teal-600 theme-green:dark:via-teal-400 to-indigo-600 theme-green:to-emerald-600 theme-green:dark:to-emerald-400 bg-clip-text text-transparent animate-gradient">
                 404
               </h1>
               <div className="absolute -top-2 -right-4 text-4xl animate-bounce">
@@ -70,7 +70,7 @@ const NotFound = () => {
           </h2>
           <p className="text-gray-600 dark:text-gray-300 mb-2 text-base">
             The page{" "}
-            <code className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-sm font-mono text-blue-600 dark:text-blue-400">
+            <code className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-sm font-mono text-blue-600 theme-green:text-green-700 dark:text-blue-400 theme-green:dark:text-green-400">
               {location.pathname}
             </code>{" "}
             doesn't exist.
@@ -83,7 +83,7 @@ const NotFound = () => {
           <Link to="/">
             <Button
               size="lg"
-              className="mb-10 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+              className="mb-10 bg-gradient-to-r from-blue-600 theme-green:from-green-600 to-indigo-600 theme-green:to-emerald-600 hover:from-blue-700 theme-green:hover:from-green-700 hover:to-indigo-700 theme-green:hover:to-emerald-700 text-white px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
             >
               <Home className="w-4 h-4 mr-2" />
               Go to Homepage
@@ -100,20 +100,20 @@ const NotFound = () => {
                 <Link
                   key={page.name}
                   to={page.href}
-                  className="group flex items-center gap-3 p-4 rounded-xl glass border border-gray-200/50 dark:border-gray-700/50 hover:border-blue-300 dark:hover:border-blue-600 hover:shadow-md transition-all duration-300"
+                  className="group flex items-center gap-3 p-4 rounded-xl glass border border-gray-200/50 dark:border-gray-700/50 hover:border-blue-300 theme-green:hover:border-green-300 dark:hover:border-blue-600 theme-green:dark:hover:border-green-600 hover:shadow-md transition-all duration-300"
                 >
-                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500/10 to-indigo-500/10 dark:from-blue-500/20 dark:to-indigo-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <page.icon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500/10 theme-green:from-green-500/10 to-indigo-500/10 theme-green:to-emerald-500/10 dark:from-blue-500/20 theme-green:dark:from-green-500/20 dark:to-indigo-500/20 theme-green:dark:to-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <page.icon className="w-5 h-5 text-blue-600 theme-green:text-green-700 dark:text-blue-400 theme-green:dark:text-green-400" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="font-semibold text-sm text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <div className="font-semibold text-sm text-gray-900 dark:text-white group-hover:text-blue-600 theme-green:group-hover:text-green-700 dark:group-hover:text-blue-400 theme-green:dark:group-hover:text-green-400 transition-colors">
                       {page.name}
                     </div>
                     <div className="text-xs text-gray-500 dark:text-gray-400">
                       {page.description}
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-blue-500 group-hover:translate-x-1 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-blue-500 theme-green:group-hover:text-green-500 group-hover:translate-x-1 transition-all" />
                 </Link>
               ))}
             </div>

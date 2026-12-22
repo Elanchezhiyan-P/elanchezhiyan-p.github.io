@@ -135,7 +135,7 @@ const DomainCard: React.FC<{ domain: ExpertiseDomain; index: number }> = ({
               <button
                 type="button"
                 onClick={() => setExpanded(true)}
-                className="rounded-md px-2 py-0.5 text-[11px] font-semibold text-blue-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400 theme-green:text-green-600"
+                className="rounded-md px-2 py-0.5 text-[11px] font-semibold text-blue-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600"
                 aria-expanded={expanded}
                 aria-controls={panelId}
               >
@@ -146,7 +146,7 @@ const DomainCard: React.FC<{ domain: ExpertiseDomain; index: number }> = ({
               <button
                 type="button"
                 onClick={() => setExpanded(false)}
-                className="rounded-md px-2 py-0.5 text-[11px] font-semibold text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-300"
+                className="rounded-md px-2 py-0.5 text-[11px] font-semibold text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 theme-green:focus-visible:ring-green-500 dark:hover:text-slate-300"
               >
                 Show less
               </button>
@@ -176,7 +176,7 @@ const AdditionalSkillsReveal: React.FC = () => {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={panelId}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 theme-green:text-green-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-md px-2 py-1"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-md px-2 py-1"
       >
         {open ? "Hide" : "View"} complete technology inventory
         <ChevronDown
@@ -296,10 +296,10 @@ const TabbedExpertise: React.FC = () => {
               tabIndex={selected ? 0 : -1}
               onClick={() => select(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`flex flex-shrink-0 items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 lg:w-full ${
+              className={`flex flex-shrink-0 items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 theme-green:focus-visible:ring-green-500 lg:w-full ${
                 selected
                   ? "border-transparent bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md theme-green:from-green-600 theme-green:to-emerald-600"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50/60 dark:border-gray-800 dark:bg-gray-900 dark:text-slate-300 dark:hover:border-blue-700 dark:hover:bg-gray-800 theme-green:hover:border-green-300 theme-green:hover:bg-green-50/60"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50/60 dark:border-gray-800 dark:bg-gray-900 dark:text-slate-300 dark:hover:border-blue-700 theme-green:dark:hover:border-green-700 dark:hover:bg-gray-800 theme-green:hover:border-green-300 theme-green:hover:bg-green-50/60"
               }`}
             >
               <TabIcon className="h-4 w-4 flex-shrink-0" />
@@ -324,7 +324,7 @@ const TabbedExpertise: React.FC = () => {
         id={`${baseId}-panel`}
         aria-labelledby={`${baseId}-tab-${active}`}
         tabIndex={0}
-        className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-gray-800 dark:bg-gray-900 md:p-8"
+        className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 theme-green:focus-visible:ring-green-500 dark:border-gray-800 dark:bg-gray-900 md:p-8"
       >
         <motion.div
           key={domain.id}
@@ -409,7 +409,7 @@ export const TechnicalExpertise: React.FC<TechnicalExpertiseProps> = ({
     >
       <motion.span
         variants={fadeUp}
-        className="inline-block px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/20 theme-green:bg-green-50 theme-green:dark:bg-green-900/20 border border-blue-200 dark:border-blue-800 theme-green:border-green-200 theme-green:dark:border-green-800 text-xs font-semibold tracking-[0.08em] uppercase text-blue-700 dark:text-blue-300 theme-green:text-green-700 mb-4"
+        className="inline-block px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/20 theme-green:bg-green-50 theme-green:dark:bg-green-900/20 border border-blue-200 dark:border-blue-800 theme-green:border-green-200 theme-green:dark:border-green-800 text-xs font-semibold tracking-[0.08em] uppercase text-blue-700 dark:text-blue-300 theme-green:dark:text-green-300 theme-green:text-green-700 mb-4"
       >
         Technical Expertise
       </motion.span>

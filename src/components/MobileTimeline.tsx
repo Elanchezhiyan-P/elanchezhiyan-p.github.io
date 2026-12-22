@@ -48,7 +48,7 @@ export const MobileTimeline: React.FC<MobileTimelineProps> = ({ experiences }) =
                   )}
                 </div>
                 
-                <h3 className="text-lg md:text-2xl font-bold mb-4 md:mb-6 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:to-emerald-600 bg-clip-text text-transparent">
+                <h3 className="text-lg md:text-2xl font-bold mb-4 md:mb-6 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:dark:from-green-400 theme-green:to-emerald-600 theme-green:dark:to-emerald-400 bg-clip-text text-transparent">
                   {item.title}
                 </h3>
                 

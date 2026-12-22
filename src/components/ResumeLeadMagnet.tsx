@@ -84,9 +84,9 @@ export const ResumeLeadMagnet: React.FC = () => {
   }
 
   return (
-    <div className="glass rounded-xl p-6 border border-blue-200/50 dark:border-blue-800/50">
+    <div className="glass rounded-xl p-6 border border-blue-200/50 theme-green:border-green-200/50 dark:border-blue-800/50 theme-green:dark:border-green-800/50">
       <div className="flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 theme-green:from-green-500 to-indigo-600 theme-green:to-emerald-600 flex items-center justify-center">
           <FileText className="w-5 h-5 text-white" />
         </div>
         <div>
@@ -105,13 +105,13 @@ export const ResumeLeadMagnet: React.FC = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full pl-10 pr-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-800 text-sm transition-colors"
+            className="w-full pl-10 pr-3 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 theme-green:focus:ring-green-500 focus:border-transparent bg-white dark:bg-gray-800 text-sm transition-colors"
           />
         </div>
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-4 rounded-lg text-sm font-semibold whitespace-nowrap"
+          className="bg-gradient-to-r from-blue-600 theme-green:from-green-600 to-indigo-600 theme-green:to-emerald-600 hover:from-blue-700 theme-green:hover:from-green-700 hover:to-indigo-700 theme-green:hover:to-emerald-700 text-white px-4 rounded-lg text-sm font-semibold whitespace-nowrap"
         >
           {isSubmitting ? (
             <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white" />

@@ -150,12 +150,12 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
       {/* Desktop Header */}
       {!isCompactNav && (
-        <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-black/80 border-b border-gray-200/50 dark:border-gray-700/50 shadow-lg shadow-blue-500/5 dark:shadow-blue-500/10 transition-all duration-300">
+        <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-black/80 border-b border-gray-200/50 dark:border-gray-700/50 shadow-lg shadow-blue-500/5 theme-green:shadow-green-500/5 dark:shadow-blue-500/10 theme-green:dark:shadow-green-500/10 transition-all duration-300">
           <div className="container mx-auto px-6 py-4 flex items-center justify-between">
             {/* Logo */}
             <Link
               to="/"
-              className="text-2xl font-extrabold bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 theme-green:from-green-700 theme-green:via-emerald-700 theme-green:to-teal-700 bg-clip-text text-transparent tracking-wide hover:scale-105 transition-transform duration-300 animate-gradient"
+              className="text-2xl font-extrabold bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 theme-green:from-green-700 theme-green:dark:from-green-400 theme-green:via-emerald-700 theme-green:dark:via-emerald-400 theme-green:to-teal-700 theme-green:dark:to-teal-400 bg-clip-text text-transparent tracking-wide hover:scale-105 transition-transform duration-300 animate-gradient"
             >
               Elanchezhiyan P
             </Link>
@@ -214,12 +214,12 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
       {/* Mobile Header */}
       {isCompactNav && (
-        <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-black/85 border-b border-gray-200/50 dark:border-gray-700/50 shadow-lg shadow-blue-500/5 dark:shadow-blue-500/10">
+        <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-black/85 border-b border-gray-200/50 dark:border-gray-700/50 shadow-lg shadow-blue-500/5 theme-green:shadow-green-500/5 dark:shadow-blue-500/10 theme-green:dark:shadow-green-500/10">
           <div className="container mx-auto px-3 sm:px-6 py-4 flex items-center justify-between">
             <div className="flex items-center w-full min-w-0">
               <Link
                 to="/"
-                className="text-base font-bold bg-gradient-to-r from-blue-700 to-indigo-700 theme-green:from-green-700 theme-green:to-emerald-700 bg-clip-text text-transparent tracking-wide dark:text-white whitespace-nowrap flex-shrink-0"
+                className="text-base font-bold bg-gradient-to-r from-blue-700 to-indigo-700 theme-green:from-green-700 theme-green:dark:from-green-400 theme-green:to-emerald-700 theme-green:dark:to-emerald-400 bg-clip-text text-transparent tracking-wide dark:text-white whitespace-nowrap flex-shrink-0"
                 style={{
                   WebkitTextStroke: "0.5px #222",
                   textShadow: "0 1px 8px rgba(0,0,0,0.25)",
@@ -310,7 +310,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             <>
               {/* Mobile: Compact single column layout */}
               <div className="text-center">
-                <h3 className="text-lg font-extrabold mb-1 bg-gradient-to-r from-blue-500 to-indigo-500 theme-green:from-green-500 theme-green:to-emerald-500 bg-clip-text text-transparent">
+                <h3 className="text-lg font-extrabold mb-1 bg-gradient-to-r from-blue-500 to-indigo-500 theme-green:from-green-500 theme-green:dark:from-green-400 theme-green:to-emerald-500 theme-green:dark:to-emerald-400 bg-clip-text text-transparent">
                   Elanchezhiyan P
                 </h3>
                 <p className="text-xs text-gray-400 mb-2">
@@ -349,7 +349,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             <>
               {/* Desktop: Original 4-column layout */}
               <div>
-                <h3 className="whitespace-nowrap text-base lg:text-xl font-extrabold mb-1.5 md:mb-2 bg-gradient-to-r from-blue-500 to-indigo-500 theme-green:from-green-500 theme-green:to-emerald-500 bg-clip-text text-transparent">
+                <h3 className="whitespace-nowrap text-base lg:text-xl font-extrabold mb-1.5 md:mb-2 bg-gradient-to-r from-blue-500 to-indigo-500 theme-green:from-green-500 theme-green:dark:from-green-400 theme-green:to-emerald-500 theme-green:dark:to-emerald-400 bg-clip-text text-transparent">
                   Elanchezhiyan P
                 </h3>
                 <p className="text-xs md:text-sm leading-relaxed max-w-xs">

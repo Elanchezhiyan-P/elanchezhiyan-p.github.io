@@ -33,7 +33,7 @@ export const FloatingChatbot: React.FC<FloatingChatbotProps> = ({
       {/* Chatbot Popup */}
       {isOpen && (
         <div
-          className={`fixed z-50 w-[17rem] min-[1200px]:w-80 max-w-[calc(100vw-2rem)] rounded-2xl shadow-2xl animate-fade-in bg-white/80 dark:bg-gray-900/80 backdrop-blur border border-blue-100 dark:border-gray-800 flex flex-col overflow-hidden ${
+          className={`fixed z-50 w-[17rem] min-[1200px]:w-80 max-w-[calc(100vw-2rem)] rounded-2xl shadow-2xl animate-fade-in bg-white/80 dark:bg-gray-900/80 backdrop-blur border border-blue-100 theme-green:border-green-100 dark:border-gray-800 flex flex-col overflow-hidden ${
             isMobile ? "bottom-[10rem] right-6" : "bottom-24 right-6"
           }`}
           style={{ minHeight: isMobile ? 0 : "340px", maxHeight: isMobile ? "min(380px, calc(100dvh - 11rem))" : undefined }}
@@ -48,7 +48,7 @@ export const FloatingChatbot: React.FC<FloatingChatbotProps> = ({
             />
             <div className="flex flex-col">
               <span className="font-bold text-lg">Elan Chatbot</span>
-              <span className="text-xs text-blue-100/80 dark:text-blue-200/80">
+              <span className="text-xs text-blue-100/80 theme-green:text-green-100/80 dark:text-blue-200/80 theme-green:dark:text-green-200/80">
                 Always here to help, even when offline!
               </span>
             </div>
@@ -61,18 +61,18 @@ export const FloatingChatbot: React.FC<FloatingChatbotProps> = ({
               <X className="w-5 h-5" />
             </button>
           </div>
-          <div className="border-b border-blue-300/30 dark:border-blue-900/30 mx-5" />
+          <div className="border-b border-blue-300/30 theme-green:border-green-300/30 dark:border-blue-900/30 theme-green:dark:border-green-900/30 mx-5" />
 
           {/* Chat Area */}
-          <div className="flex-1 min-h-0 overflow-y-auto px-5 py-4 bg-gradient-to-br from-blue-100/60 via-white/80 to-blue-50 dark:from-gray-800 dark:via-gray-900 dark:to-gray-900">
+          <div className="flex-1 min-h-0 overflow-y-auto px-5 py-4 bg-gradient-to-br from-blue-100/60 theme-green:from-green-100/60 via-white/80 to-blue-50 theme-green:to-green-50 dark:from-gray-800 dark:via-gray-900 dark:to-gray-900">
             <div className="mb-6 flex flex-col gap-3">
               <div className="flex justify-end">
-                <div className="max-w-[85%] min-[1200px]:max-w-[70%] px-4 py-3 rounded-2xl shadow text-sm bg-gradient-to-br from-blue-500 to-blue-400 text-white rounded-br-none">
+                <div className="max-w-[85%] min-[1200px]:max-w-[70%] px-4 py-3 rounded-2xl shadow text-sm bg-gradient-to-br from-blue-500 theme-green:from-green-500 to-blue-400 theme-green:to-green-400 text-white rounded-br-none">
                   Hi! Is anyone there?
                 </div>
               </div>
               <div className="flex justify-start">
-                <div className="max-w-[85%] min-[1200px]:max-w-[70%] px-4 py-3 rounded-2xl shadow text-sm bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-blue-100 dark:border-gray-700 rounded-bl-none">
+                <div className="max-w-[85%] min-[1200px]:max-w-[70%] px-4 py-3 rounded-2xl shadow text-sm bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-blue-100 theme-green:border-green-100 dark:border-gray-700 rounded-bl-none">
                   I'm Currently Offline. Thanks for reaching out! I'm not
                   available for live chat right now, but I'd love to hear from
                   you.
@@ -85,22 +85,22 @@ export const FloatingChatbot: React.FC<FloatingChatbotProps> = ({
               aria-hidden="true"
             >
               <span
-                className="block w-2 h-2 bg-blue-400 rounded-full animate-bounce"
+                className="block w-2 h-2 bg-blue-400 theme-green:bg-green-400 rounded-full animate-bounce"
                 style={{ animationDelay: "0s" }}
               ></span>
               <span
-                className="block w-2 h-2 bg-blue-400 rounded-full animate-bounce"
+                className="block w-2 h-2 bg-blue-400 theme-green:bg-green-400 rounded-full animate-bounce"
                 style={{ animationDelay: "0.2s" }}
               ></span>
               <span
-                className="block w-2 h-2 bg-blue-400 rounded-full animate-bounce"
+                className="block w-2 h-2 bg-blue-400 theme-green:bg-green-400 rounded-full animate-bounce"
                 style={{ animationDelay: "0.4s" }}
               ></span>
             </div>
           </div>
 
           {/* Actions */}
-          <div className="px-5 py-4 bg-gradient-to-r from-blue-50 to-blue-100 dark:from-gray-950 dark:to-gray-900 border-t border-blue-100 dark:border-gray-800 flex flex-col gap-2">
+          <div className="px-5 py-4 bg-gradient-to-r from-blue-50 theme-green:from-green-50 to-blue-100 theme-green:to-green-100 dark:from-gray-950 dark:to-gray-900 border-t border-blue-100 theme-green:border-green-100 dark:border-gray-800 flex flex-col gap-2">
             <Link
               to="/contact/"
               onClick={() => setIsOpen(false)}
