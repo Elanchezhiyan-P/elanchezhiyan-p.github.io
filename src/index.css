@@ -560,3 +560,37 @@ html {
   background-color: rgb(20 83 45 / 0.2) !important;
 }
 */
+
+/* Contact page postcard */
+@layer components {
+  .airmail-edge {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--airmail) 0 18px,
+      #ffffff 18px 32px,
+      var(--airmail-alt) 32px 50px,
+      #ffffff 50px 64px
+    );
+    --airmail: #1d4ed8;
+    --airmail-alt: #be123c;
+  }
+
+  .theme-green .airmail-edge {
+    --airmail: #15803d;
+    --airmail-alt: #d97706;
+  }
+
+  .ruled-paper {
+    line-height: 2.25rem;
+    background-image: linear-gradient(transparent calc(100% - 1px), rgb(148 163 184 / 0.5) 0);
+    background-size: 100% 2.25rem;
+    background-attachment: local;
+  }
+
+  .stamp-edge {
+    --r: 4px;
+    mask:
+      linear-gradient(#000 0 0) center / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat,
+      radial-gradient(farthest-side, #000 97%, transparent) 0 0 / calc(2 * var(--r)) calc(2 * var(--r)) round;
+  }
+}

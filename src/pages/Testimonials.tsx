@@ -1,36 +1,11 @@
-import React, { useEffect, useState } from "react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
-import {
-  Quote,
-  Linkedin,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  Rocket,
-  Layers,
-  Target,
-} from "lucide-react";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, Check, GitMerge, GitPullRequest, Linkedin } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  type CarouselApi,
-} from "@/components/ui/carousel";
+import { fadeUp, stagger } from "@/components/homeMotion";
 import testimonialsData from "../data/testimonials.json";
 import { calculateYearsOfExperience } from "@/utils/dateUtils";
-
-const VIEWPORT = { once: true, margin: "-80px" };
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
-};
-
-const stagger = (staggerChildren: number): Variants => ({
-  hidden: {},
-  show: { transition: { staggerChildren, delayChildren: 0.05 } },
-});
 
 interface Testimonial {
   id: number;
@@ -44,105 +19,150 @@ interface Testimonial {
   tags?: string[];
 }
 
-const testimonials = testimonialsData as Testimonial[];
-
 /**
- * Featured testimonial — Giri Rajendran's, not the first in the list.
- * Chosen because it's the only quote that explicitly speaks to architecture
- * and scalability ("architect scalable solutions", "handles millions of
- * events daily"), which is what this portfolio is trying to establish.
- * The other quotes are genuine but speak to delivery/coding skill rather
- * than architecture, so they read better as supporting evidence in the
- * carousel below than as the lead.
+ * Giri Rajendran's review leads the thread because it is the only one that
+ * speaks directly to architecture and scale.
  */
-const FEATURED_ID = 3;
-const featuredTestimonial =
-  testimonials.find((t) => t.id === FEATURED_ID) ?? testimonials[0];
-const carouselTestimonials = testimonials.filter(
-  (t) => t.id !== featuredTestimonial.id
+const LEAD_ID = 3;
+const testimonials = [...(testimonialsData as Testimonial[])].sort(
+  (a, b) => Number(b.id === LEAD_ID) - Number(a.id === LEAD_ID)
 );
 
-const TagPill: React.FC<{ tag: string }> = ({ tag }) => (
-  <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-900/20 theme-green:bg-green-50 theme-green:dark:bg-green-900/20 text-blue-700 dark:text-blue-300 theme-green:text-green-700">
-    {tag}
-  </span>
-);
+/** The phrase to mark in each quote. Must match the quote word for word. */
+const HIGHLIGHTS: Record<number, string> = {
+  1: "user-friendly, informative, and perfectly reflects the nature of our services",
+  2: "exceptional skills in .NET development",
+  3: "handles millions of events daily",
+  4: "consistently exceeded our expectations and delivered on time",
+  5: "A great person to work with and learn from",
+  6: "consistently drives the delivery of scalable, high-quality solutions",
+};
 
-const ReviewerIdentity: React.FC<{
-  testimonial: Testimonial;
-  avatarSize?: string;
-}> = ({ testimonial, avatarSize = "w-12 h-12" }) => (
-  <div className="flex min-w-0 max-w-full items-center gap-3">
-    <img
-      src={testimonial.avatar}
-      alt=""
+const LABELS = Array.from(
+  testimonials
+    .flatMap((t) => t.tags ?? [])
+    .reduce((counts, tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1), new Map<string, number>())
+).sort((a, b) => b[1] - a[1]);
+
+const FOCUS_RING =
+  "focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 theme-green:focus-visible:ring-green-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950";
+
+const Avatar: React.FC<{ testimonial: Testimonial; className: string }> = ({
+  testimonial,
+  className,
+}) => {
+  // Only photos supplied by the reviewer are shown; anyone else gets initials.
+  if (testimonial.avatar.startsWith("/")) {
+    return (
+      <img
+        src={testimonial.avatar}
+        alt=""
+        loading="lazy"
+        className={`${className} shrink-0 rounded-full object-cover`}
+      />
+    );
+  }
+  return (
+    <span
       aria-hidden="true"
-      loading="lazy"
-      className={`${avatarSize} rounded-full object-cover border border-slate-200 dark:border-slate-700 flex-shrink-0`}
-    />
-    <div className="min-w-0">
-      <div className="flex items-center gap-1.5">
-        <span className="font-bold text-slate-900 dark:text-white text-sm break-words min-w-0">
-          {testimonial.name}
-        </span>
-        {testimonial.linkedin && (
-          <a
-            href={testimonial.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View ${testimonial.name} on LinkedIn`}
-            className="text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex-shrink-0"
+      className={`${className} flex shrink-0 items-center justify-center rounded-full bg-blue-700 theme-green:bg-green-700 font-semibold text-white`}
+    >
+      {testimonial.name.charAt(0)}
+    </span>
+  );
+};
+
+const MarkedQuote: React.FC<{ testimonial: Testimonial }> = ({ testimonial }) => {
+  const phrase = HIGHLIGHTS[testimonial.id];
+  const start = phrase ? testimonial.quote.indexOf(phrase) : -1;
+  if (start < 0) return <>{testimonial.quote}</>;
+  return (
+    <>
+      {testimonial.quote.slice(0, start)}
+      <mark className="box-decoration-clone rounded-sm bg-blue-100 px-1 py-0.5 text-blue-950 dark:bg-blue-500/25 dark:text-blue-50 theme-green:bg-green-100 theme-green:text-green-950 theme-green:dark:bg-green-500/25 theme-green:dark:text-green-50">
+        {phrase}
+      </mark>
+      {testimonial.quote.slice(start + phrase.length)}
+    </>
+  );
+};
+
+const Review: React.FC<{ testimonial: Testimonial; isLead: boolean }> = ({
+  testimonial,
+  isLead,
+}) => {
+  const role = testimonial.role.includes(testimonial.company)
+    ? testimonial.role
+    : `${testimonial.role}, ${testimonial.company}`;
+
+  return (
+    <article
+      id={`review-${testimonial.id}`}
+      aria-label={`Review from ${testimonial.name}`}
+      className="relative flex scroll-mt-28 gap-4 md:gap-5"
+    >
+      <Avatar
+        testimonial={testimonial}
+        className="relative z-10 hidden h-12 w-12 text-lg ring-4 ring-slate-50 dark:ring-slate-950 sm:flex"
+      />
+      <div className="relative min-w-0 flex-1 rounded-xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900">
+        <span
+          aria-hidden="true"
+          className="absolute -left-[7px] top-[18px] hidden h-3 w-3 rotate-45 border-b border-l border-slate-300 bg-slate-100 dark:border-slate-700 dark:bg-slate-800 sm:block"
+        />
+        <header className="flex items-center gap-3 rounded-t-xl border-b border-slate-300 bg-slate-100 px-4 py-2.5 dark:border-slate-700 dark:bg-slate-800 md:px-5">
+          <Avatar testimonial={testimonial} className="h-9 w-9 text-sm sm:hidden" />
+          <p className="min-w-0 flex-1 text-sm text-slate-600 dark:text-slate-300">
+            <span className="mr-2 font-semibold text-slate-900 dark:text-white">
+              {testimonial.name}
+            </span>
+            <span className="block sm:inline">{role}</span>
+          </p>
+          {testimonial.linkedin && (
+            <a
+              href={testimonial.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${testimonial.name} on LinkedIn`}
+              className={`-my-2 -mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:text-blue-700 dark:text-slate-400 dark:hover:text-blue-300 theme-green:hover:text-green-700 theme-green:dark:hover:text-green-300 ${FOCUS_RING}`}
+            >
+              <Linkedin className="h-4 w-4" />
+            </a>
+          )}
+        </header>
+        <div className="px-4 py-5 md:px-6 md:py-6">
+          <blockquote
+            className={
+              isLead
+                ? "font-plex text-xl font-medium leading-relaxed text-slate-900 dark:text-white md:text-[1.7rem] md:leading-[1.5]"
+                : "text-base leading-7 text-slate-700 dark:text-slate-200"
+            }
           >
-            <Linkedin className="w-3.5 h-3.5" />
-          </a>
-        )}
+            <MarkedQuote testimonial={testimonial} />
+          </blockquote>
+          {testimonial.tags && (
+            <p className="mt-4 font-mono text-xs text-slate-500 dark:text-slate-400">
+              {testimonial.tags.join(" / ")}
+            </p>
+          )}
+        </div>
       </div>
-      <div className="text-xs text-slate-500 dark:text-slate-400 break-words">
-        {testimonial.role} &middot; {testimonial.company}
-      </div>
-    </div>
-  </div>
-);
+    </article>
+  );
+};
 
 const Testimonials = () => {
-  const yearsExperience = calculateYearsOfExperience();
   const prefersReducedMotion = useReducedMotion();
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
-  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
-  const [isPaused, setIsPaused] = useState(false);
+  const [label, setLabel] = useState<string | null>(null);
+  const visible = label
+    ? testimonials.filter((t) => t.tags?.includes(label))
+    : testimonials;
 
-  useEffect(() => {
-    if (!api) return;
-
-    setCurrent(api.selectedScrollSnap());
-    setScrollSnaps(api.scrollSnapList());
-
-    const onSelect = () => setCurrent(api.selectedScrollSnap());
-    api.on("select", onSelect);
-    api.on("reInit", onSelect);
-
-    return () => {
-      api.off("select", onSelect);
-      api.off("reInit", onSelect);
-    };
-  }, [api]);
-
-  // Gentle autoplay — pauses on hover/focus and never runs for visitors who
-  // asked for reduced motion (WCAG 2.2.2: no unstoppable moving content).
-  useEffect(() => {
-    if (!api || isPaused || prefersReducedMotion) return;
-
-    const interval = setInterval(() => {
-      if (api.canScrollNext()) {
-        api.scrollNext();
-      } else {
-        api.scrollTo(0);
-      }
-    }, 6000);
-
-    return () => clearInterval(interval);
-  }, [api, isPaused, prefersReducedMotion]);
+  const mergeChecks = [
+    `${testimonials.length} reviews from clients, managers and teammates`,
+    `${calculateYearsOfExperience()}+ years of experience`,
+    "30+ projects shipped",
+  ];
 
   return (
     <>
@@ -168,231 +188,162 @@ const Testimonials = () => {
         <link rel="canonical" href="https://codebyelan.in/testimonials/" />
       </Helmet>
 
-      <div className="container mx-auto px-4 py-8 md:py-12">
-        {/* Header */}
-        <motion.div
-          initial="hidden"
+      <div className="container mx-auto max-w-6xl px-4 py-8 md:py-14">
+        <motion.header
+          initial={prefersReducedMotion ? false : "hidden"}
           animate="show"
           variants={stagger(0.08)}
-          className="text-center mb-8 md:mb-12 max-w-2xl mx-auto"
+          className="mb-8 border-b border-slate-300 pb-8 dark:border-slate-700 md:mb-10 md:pb-10"
         >
-          <motion.span
-            variants={fadeUp}
-            className="inline-block px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/20 theme-green:bg-green-50 theme-green:dark:bg-green-900/20 border border-blue-200 dark:border-blue-800 theme-green:border-green-200 theme-green:dark:border-green-800 text-xs font-semibold tracking-[0.08em] uppercase text-blue-700 dark:text-blue-300 theme-green:text-green-700 mb-4"
-          >
-            Client & Leadership Feedback
-          </motion.span>
           <motion.h1
             variants={fadeUp}
-            className="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-3"
+            className="max-w-4xl font-plex text-4xl font-bold leading-[1.1] tracking-tight text-slate-900 dark:text-white md:text-6xl"
           >
-            What People I've Worked With Say
+            Reviewed by the people I've worked with
           </motion.h1>
-          <motion.p
+          <motion.div
             variants={fadeUp}
-            className="text-sm md:text-base text-slate-500 dark:text-slate-400 leading-relaxed"
+            className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-3 text-sm text-slate-600 dark:text-slate-300"
           >
-            Trusted by people I've worked with across engineering, delivery, and
-            technical leadership.
-          </motion.p>
-        </motion.div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-blue-700 px-3.5 py-1.5 font-semibold text-white theme-green:bg-green-700">
+              <GitPullRequest className="h-4 w-4" aria-hidden="true" />
+              Open for projects
+            </span>
+            <span className="flex flex-wrap items-center gap-2 font-mono text-xs md:text-sm">
+              <span className="rounded-md bg-blue-100 px-2 py-1 text-blue-800 dark:bg-blue-500/20 dark:text-blue-200 theme-green:bg-green-100 theme-green:text-green-800 theme-green:dark:bg-green-500/20 theme-green:dark:text-green-200">
+                elan/experience
+              </span>
+              <ArrowRight className="h-4 w-4" aria-label="into" />
+              <span className="rounded-md bg-blue-100 px-2 py-1 text-blue-800 dark:bg-blue-500/20 dark:text-blue-200 theme-green:bg-green-100 theme-green:text-green-800 theme-green:dark:bg-green-500/20 theme-green:dark:text-green-200">
+                your-team/main
+              </span>
+            </span>
+          </motion.div>
+        </motion.header>
 
-        {/* Featured Feedback */}
-        <motion.section
-          aria-labelledby="featured-feedback-heading"
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-          variants={fadeUp}
-          className="mb-12 md:mb-16 max-w-3xl mx-auto"
-        >
-          <h2
-            id="featured-feedback-heading"
-            className="text-center text-xs font-semibold tracking-[0.08em] uppercase text-slate-400 dark:text-slate-500 mb-4"
-          >
-            Featured Feedback
-          </h2>
-          <div className="relative overflow-hidden rounded-3xl border border-blue-100 dark:border-slate-700 bg-gradient-to-br from-white via-blue-50/70 to-indigo-50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950 theme-green:via-green-50/70 theme-green:to-emerald-50 theme-green:dark:via-slate-900 theme-green:dark:to-green-950 p-6 md:p-10 shadow-lg shadow-blue-900/5">
-            <Quote
-              className="w-10 h-10 p-2.5 rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-900/50 dark:text-blue-300 theme-green:bg-green-100 theme-green:text-green-700 theme-green:dark:bg-green-900/50 theme-green:dark:text-green-300 mb-5"
-              aria-hidden="true"
-            />
-            <blockquote className="text-base md:text-lg font-medium text-slate-800 dark:text-slate-100 leading-relaxed mb-6">
-              "{featuredTestimonial.quote}"
-            </blockquote>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <ReviewerIdentity testimonial={featuredTestimonial} avatarSize="w-14 h-14" />
-              {featuredTestimonial.tags && featuredTestimonial.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {featuredTestimonial.tags.map((tag) => (
-                    <TagPill key={tag} tag={tag} />
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </motion.section>
-
-        {/* More Feedback — carousel */}
-        <motion.section
-          aria-label="More client and leadership feedback"
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-          variants={fadeUp}
-          className="max-w-6xl mx-auto mb-12 md:mb-16"
-        >
-          <h2 className="text-center text-xs font-semibold tracking-[0.08em] uppercase text-slate-400 dark:text-slate-500 mb-6">
-            More Feedback
-          </h2>
-
-          <div
-            className="relative pb-14 md:pb-0 md:px-12"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onFocusCapture={() => setIsPaused(true)}
-            onBlurCapture={() => setIsPaused(false)}
-          >
-            <Carousel
-              setApi={setApi}
-              opts={{ align: "start", loop: true }}
-              className="w-full"
-            >
-              <CarouselContent className="-ml-4 md:-ml-6">
-                {/* Capped at 2-per-row (not 3) even on wide screens — with
-                    only a handful of real testimonials, showing all of them
-                    at once leaves nothing to scroll to, which makes the
-                    prev/next controls silently do nothing. */}
-                {carouselTestimonials.map((testimonial) => (
-                  <CarouselItem
-                    key={testimonial.id}
-                    className="pl-4 md:pl-6 basis-full sm:basis-1/2"
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
+          <aside className="lg:order-2">
+            <div className="lg:sticky lg:top-28">
+              <h2
+                id="label-heading"
+                className="mb-3 text-sm font-semibold text-slate-900 dark:text-white"
+              >
+                Filter by topic
+              </h2>
+              <div role="group" aria-labelledby="label-heading" className="flex flex-wrap gap-2">
+                {LABELS.map(([tag, count]) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    aria-pressed={label === tag}
+                    onClick={() => setLabel(label === tag ? null : tag)}
+                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors ${FOCUS_RING} ${
+                      label === tag
+                        ? "border-blue-700 bg-blue-700 text-white theme-green:border-green-700 theme-green:bg-green-700"
+                        : "border-slate-300 bg-white text-slate-700 hover:border-blue-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-400 theme-green:hover:border-green-500 theme-green:dark:hover:border-green-400"
+                    }`}
                   >
-                    <div className="h-full rounded-3xl border border-blue-100 dark:border-slate-800 bg-white dark:bg-gray-900 p-6 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col">
-                      <Quote
-                        className="w-9 h-9 p-2 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300 theme-green:bg-green-50 theme-green:text-green-700 theme-green:dark:bg-green-900/40 theme-green:dark:text-green-300 mb-4"
-                        aria-hidden="true"
-                      />
-                      <blockquote className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-5 flex-1">
-                        "{testimonial.quote}"
-                      </blockquote>
-                      <ReviewerIdentity testimonial={testimonial} />
-                      {testimonial.tags && testimonial.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-                          {testimonial.tags.map((tag) => (
-                            <TagPill key={tag} tag={tag} />
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </CarouselItem>
+                    {tag}
+                    <span className="font-mono font-normal">{count}</span>
+                  </button>
                 ))}
-              </CarouselContent>
-            </Carousel>
+              </div>
+              <p
+                aria-live="polite"
+                className="mt-3 flex min-h-6 items-center gap-2 text-xs text-slate-600 dark:text-slate-300"
+              >
+                Showing {visible.length} of {testimonials.length}
+                {label && (
+                  <button
+                    type="button"
+                    onClick={() => setLabel(null)}
+                    className={`rounded px-1 py-1 font-semibold text-blue-700 underline underline-offset-2 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300 ${FOCUS_RING}`}
+                  >
+                    Show all
+                  </button>
+                )}
+              </p>
 
-            <button
-              type="button"
-              onClick={() => api?.scrollPrev()}
-              aria-label="Previous feedback"
-              className="absolute left-0 bottom-0 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-            >
-              <ChevronLeft className="w-4 h-4 text-slate-600 dark:text-slate-300" />
-            </button>
-            <button
-              type="button"
-              onClick={() => api?.scrollNext()}
-              aria-label="Next feedback"
-              className="absolute right-0 bottom-0 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-white dark:bg-gray-900 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-            >
-              <ChevronRight className="w-4 h-4 text-slate-600 dark:text-slate-300" />
-            </button>
-          </div>
+              <div className="mt-6 hidden border-t border-slate-300 pt-6 dark:border-slate-700 lg:block">
+                <h2 className="mb-2 text-sm font-semibold text-slate-900 dark:text-white">
+                  Reviewers
+                </h2>
+                <ul>
+                  {visible.map((t) => (
+                    <li key={t.id}>
+                      <a
+                        href={`#review-${t.id}`}
+                        className={`flex items-center gap-2.5 rounded-md py-1.5 text-sm text-slate-700 transition-colors hover:text-blue-700 dark:text-slate-200 dark:hover:text-blue-300 theme-green:hover:text-green-700 theme-green:dark:hover:text-green-300 ${FOCUS_RING}`}
+                      >
+                        <Avatar testimonial={t} className="h-6 w-6 text-[11px]" />
+                        {t.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </aside>
 
-          {scrollSnaps.length > 1 && (
-            <div className="relative w-fit mx-auto flex justify-center gap-4 -mt-7 mb-3 md:mt-6 md:mb-0">
-              {scrollSnaps.map((_, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  onClick={() => api?.scrollTo(index)}
-                  aria-label={`Go to feedback ${index + 1}`}
-                  aria-current={index === current}
-                  className={`relative before:absolute before:-inset-x-2 before:-inset-y-4 before:content-[''] h-1.5 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
-                    index === current
-                      ? "bg-blue-600 theme-green:bg-green-600 w-6"
-                      : "w-1.5 bg-slate-300 dark:bg-slate-600 hover:bg-blue-400 dark:hover:bg-blue-500"
-                  }`}
-                />
+          <section aria-label="Reviews" className="relative min-w-0">
+            <span
+              aria-hidden="true"
+              className="absolute bottom-10 left-[23px] top-6 hidden w-0.5 bg-slate-300 dark:bg-slate-700 sm:block"
+            />
+            <div className="space-y-6 md:space-y-8">
+              {visible.map((t) => (
+                <Review key={t.id} testimonial={t} isLead={t.id === LEAD_ID} />
               ))}
-            </div>
-          )}
-        </motion.section>
 
-        {/* Evidence strip — only claims backed by real data elsewhere on the
-            site (years of experience is computed; "30+" projects matches the
-            count used on Home/About). No client counts or satisfaction
-            percentages, since nothing in the portfolio measures those. */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-          variants={stagger(0.08)}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto mb-12 md:mb-16"
-        >
-          {[
-            { icon: Clock, value: `${yearsExperience}+`, label: "Years Experience" },
-            { icon: Rocket, value: "30+", label: "Projects Shipped" },
-            { icon: Layers, value: "Architecture", label: "Scalable backend & cloud systems" },
-            { icon: Target, value: "Delivery", label: "Complex enterprise solutions" },
-          ].map((stat, index) => (
-            <motion.div
-              key={index}
-              variants={fadeUp}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-gray-900 p-4 text-center"
-            >
-              <stat.icon className="w-5 h-5 text-blue-600 dark:text-blue-400 theme-green:text-green-600 mx-auto mb-2" />
-              <div className="text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-tight">
-                {stat.value}
+              <div className="relative flex gap-4 md:gap-5">
+                <span
+                  aria-hidden="true"
+                  className="relative z-10 hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-700 text-white ring-4 ring-slate-50 theme-green:bg-green-700 dark:ring-slate-950 sm:flex"
+                >
+                  <GitMerge className="h-6 w-6" />
+                </span>
+                <div className="min-w-0 flex-1 overflow-hidden rounded-xl border-2 border-blue-700 bg-white theme-green:border-green-700 dark:bg-slate-900">
+                  <ul className="space-y-3 px-4 py-5 md:px-6">
+                    {mergeChecks.map((check) => (
+                      <li
+                        key={check}
+                        className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-200 md:text-base"
+                      >
+                        <Check
+                          className="mt-0.5 h-5 w-5 shrink-0 text-blue-700 dark:text-blue-400 theme-green:text-green-700 theme-green:dark:text-green-400"
+                          aria-hidden="true"
+                        />
+                        {check}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="border-t border-slate-300 bg-slate-100 px-4 py-5 dark:border-slate-700 dark:bg-slate-800 md:px-6">
+                    <h2 className="font-plex text-xl font-bold text-slate-900 dark:text-white md:text-2xl">
+                      Ready to merge with your team
+                    </h2>
+                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                      Tell me about your project and what it needs to reach production.
+                    </p>
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
+                      <Link
+                        to="/contact/"
+                        className={`inline-flex min-h-11 items-center rounded-lg bg-blue-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 theme-green:bg-green-700 theme-green:hover:bg-green-800 ${FOCUS_RING}`}
+                      >
+                        Start a project
+                      </Link>
+                      <Link
+                        to="/projects/"
+                        className={`inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-800 underline-offset-4 hover:underline dark:text-slate-100 ${FOCUS_RING}`}
+                      >
+                        See my projects
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="text-[11px] md:text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                {stat.label}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Call to Action */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-          variants={fadeUp}
-          className="text-center"
-        >
-          <div className="max-w-xl mx-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-gray-900 p-6 md:p-8">
-            <h2 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-2">
-              Ready to work together?
-            </h2>
-            <p className="text-slate-500 dark:text-slate-400 mb-5 text-sm">
-              Let's discuss your project and what it would take to bring it to
-              production.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-2.5 justify-center">
-              <a
-                href="/contact/"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-700 theme-green:bg-green-700 hover:bg-blue-800 theme-green:hover:bg-green-800 text-white font-semibold rounded-lg transition-colors duration-200 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
-              >
-                Get In Touch
-              </a>
-              <a
-                href="/projects/"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 border-2 border-slate-300 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 text-slate-700 dark:text-slate-200 font-semibold rounded-lg transition-colors duration-200 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
-              >
-                View My Work
-              </a>
             </div>
-          </div>
-        </motion.div>
+          </section>
+        </div>
       </div>
     </>
   );

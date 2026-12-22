@@ -13,6 +13,7 @@ import {
 import { calculateYearsOfExperience } from "@/utils/dateUtils";
 import { MobileTimeline } from "@/components/MobileTimeline";
 import { BuildCTA } from "@/components/BuildCTA";
+import { AvatarBand } from "@/components/AvatarBand";
 import { Certifications } from "@/components/Certifications";
 import { TechnicalExpertise } from "@/components/TechnicalExpertise";
 import { Helmet } from "react-helmet-async";
@@ -162,7 +163,7 @@ const About = () => {
             <div className="lg:col-span-7 space-y-6">
               <motion.h1
                 variants={fadeUp}
-                className="text-3xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent"
+                className="text-3xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:dark:from-green-400 theme-green:via-emerald-600 theme-green:dark:via-emerald-400 theme-green:to-teal-600 theme-green:dark:to-teal-400 bg-clip-text text-transparent"
               >
                 About Me
               </motion.h1>
@@ -171,15 +172,15 @@ const About = () => {
                 className="text-base md:text-xl text-gray-900 dark:text-gray-100 leading-relaxed"
               >
                 I'm a Team Lead and Full Stack .NET Developer with{" "}
-                <span className="font-bold text-blue-600 dark:text-blue-400 theme-green:text-green-600">
+                <span className="font-bold text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600">
                   {yearsOfExperience}+ years
                 </span>{" "}
                 of experience designing and running enterprise applications and SaaS platforms on{" "}
-                <span className="font-bold text-blue-600 dark:text-blue-400 theme-green:text-green-600">
+                <span className="font-bold text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600">
                   C#, ASP.NET Core, React, Angular and Microsoft Azure
                 </span>
                 , with a focus on distributed systems, event-driven architecture and AI engineering (Azure OpenAI, Semantic Kernel, MCP servers, RAG). I lead 20+ engineers across six concurrent products for clients in the US, Canada, the Netherlands, Australia and the Middle East. I hold a{" "}
-                <span className="font-bold text-blue-600 dark:text-blue-400 theme-green:text-green-600">
+                <span className="font-bold text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600">
                   B.E. in Electrical &amp; Electronics Engineering
                 </span>{" "}
                 from Anna University, Chennai (2015 to 2019).
@@ -238,9 +239,9 @@ const About = () => {
                   <motion.div
                     key={label}
                     variants={fadeUp}
-                    className="rounded-2xl bg-white/80 backdrop-blur-md border border-slate-100 p-4 md:p-5 shadow-lg shadow-indigo-100/50 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-indigo-200"
+                    className="rounded-2xl bg-white/80 backdrop-blur-md border border-slate-100 p-4 md:p-5 shadow-lg shadow-indigo-100/50 theme-green:shadow-emerald-100/50 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-indigo-200 theme-green:hover:border-emerald-200"
                   >
-                    <div className="flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-lg bg-indigo-600 text-white shadow-md shadow-indigo-200 mb-3">
+                    <div className="flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-lg bg-indigo-600 theme-green:bg-emerald-700 text-white shadow-md shadow-indigo-200 theme-green:shadow-emerald-200 mb-3">
                       <Icon className="w-4 h-4 md:w-5 md:h-5" />
                     </div>
                     <div className="text-2xl md:text-3xl font-bold text-slate-900 leading-tight">
@@ -258,7 +259,7 @@ const About = () => {
             <div className="lg:col-span-5">
               <motion.div
                 variants={fadeUp}
-                className="relative isolate flex h-[360px] md:h-[460px] items-end pt-10 justify-center overflow-hidden rounded-2xl border border-indigo-100 dark:border-slate-800 bg-gradient-to-b from-indigo-50 via-white to-indigo-100 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 theme-green:from-emerald-50 theme-green:to-emerald-100 shadow-lg shadow-indigo-100/50"
+                className="relative isolate flex h-[360px] md:h-[460px] items-end pt-10 justify-center overflow-hidden rounded-2xl border border-indigo-100 dark:border-slate-800 bg-gradient-to-b from-indigo-50 via-white to-indigo-100 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 theme-green:dark:to-emerald-950 theme-green:from-emerald-50 theme-green:to-emerald-100 shadow-lg shadow-indigo-100/50"
               >
                 <img src={ElanPortrait} alt="Portrait of Elanchezhiyan in a dark suit" className="absolute inset-0 h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_62%,rgba(0,0,0,0.5)_82%,transparent_100%)]" decoding="async" />
                                 <div className="absolute left-3 bottom-3 z-10 rounded-full border border-white/60 dark:border-white/10 bg-white/70 dark:bg-slate-800/70 backdrop-blur px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -271,7 +272,7 @@ const About = () => {
 
         {/* Experience Timeline */}
         <section className="mb-6 md:mb-12">
-          <motion.h2 initial={prefersReducedMotion ? false : "hidden"} whileInView="show" viewport={VIEWPORT} variants={fadeUp} className="text-2xl md:text-4xl lg:text-5xl font-bold text-center mb-6 md:mb-12 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent">
+          <motion.h2 initial={prefersReducedMotion ? false : "hidden"} whileInView="show" viewport={VIEWPORT} variants={fadeUp} className="text-2xl md:text-4xl lg:text-5xl font-bold text-center mb-6 md:mb-12 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:dark:from-green-400 theme-green:via-emerald-600 theme-green:dark:via-emerald-400 theme-green:to-teal-600 theme-green:dark:to-teal-400 bg-clip-text text-transparent">
             Professional Journey
           </motion.h2>
 
@@ -281,6 +282,8 @@ const About = () => {
             <TrailJourney experiences={experiences} />
           )}
         </section>
+
+        <AvatarBand />
 
         {/* Technical Expertise Section */}
         <TechnicalExpertise />
@@ -376,7 +379,7 @@ const TrailNode: React.FC<{
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
             <span
-              className="font-mono font-semibold text-sm text-blue-600 dark:text-blue-400 theme-green:text-green-600"
+              className="font-mono font-semibold text-sm text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600"
                           >
               {exp.year}
             </span>
@@ -392,7 +395,7 @@ const TrailNode: React.FC<{
             )}
           </div>
           <h3
-            className={`font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 dark:from-blue-300 dark:via-purple-300 dark:to-indigo-300 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent leading-tight ${
+            className={`font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 dark:from-blue-300 theme-green:dark:from-green-300 dark:via-purple-300 theme-green:dark:via-teal-300 dark:to-indigo-300 theme-green:dark:to-emerald-300 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent leading-tight ${
               isCurrent ? "text-xl md:text-2xl" : "text-base md:text-lg"
             }`}
           >
@@ -406,7 +409,7 @@ const TrailNode: React.FC<{
           href={exp.companyWebsite}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center gap-2 font-semibold text-blue-700 dark:text-blue-300 theme-green:text-green-700 hover:underline ${
+          className={`inline-flex items-center gap-2 font-semibold text-blue-700 dark:text-blue-300 theme-green:dark:text-green-300 theme-green:text-green-700 hover:underline ${
             isCurrent ? "mb-4 text-sm" : "mb-2 text-sm"
           }`}
         >
@@ -431,15 +434,15 @@ const TrailNode: React.FC<{
         <MapPin
           className={
             isCurrent
-              ? "w-4 h-4 text-blue-600 dark:text-blue-400 theme-green:text-green-600"
-              : "w-3.5 h-3.5 text-blue-600 dark:text-blue-400 theme-green:text-green-600"
+              ? "w-4 h-4 text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600"
+              : "w-3.5 h-3.5 text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600"
           }
         />
         {exp.location}
       </div>
 
       {isCurrent && exp.intro && (
-        <p className="text-sm italic font-medium text-blue-600 dark:text-blue-400 theme-green:text-green-600 border-l-4 border-blue-300 dark:border-blue-600 theme-green:border-green-300 pl-4 py-1.5 mb-3 bg-blue-50/50 dark:bg-blue-900/20 theme-green:bg-green-50/50 rounded-r-lg">
+        <p className="text-sm italic font-medium text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600 border-l-4 border-blue-300 dark:border-blue-600 theme-green:dark:border-green-600 theme-green:border-green-300 pl-4 py-1.5 mb-3 bg-blue-50/50 dark:bg-blue-900/20 theme-green:dark:bg-green-900/20 theme-green:bg-green-50/50 rounded-r-lg">
           {exp.intro}
         </p>
       )}
@@ -478,7 +481,7 @@ const TrailJourney: React.FC<{ experiences: Experience[] }> = ({
           The image is dimmed way down in dark mode rather than swapped,
           since it's a single bright daytime scene, not a day/night pair. */}
       <div
-        className="absolute inset-0 -z-30 bg-gradient-to-b from-sky-100 via-emerald-50/60 to-teal-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-950 theme-green:from-green-50 theme-green:via-emerald-50 theme-green:to-teal-100"
+        className="absolute inset-0 -z-30 bg-gradient-to-b from-sky-100 via-emerald-50/60 to-teal-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-950 theme-green:dark:to-emerald-950 theme-green:from-green-50 theme-green:via-emerald-50 theme-green:to-teal-100"
         aria-hidden="true"
       />
       <img

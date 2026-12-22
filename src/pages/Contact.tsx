@@ -1,17 +1,17 @@
-import React, { useState, useCallback, useRef, lazy, Suspense } from "react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import React, { useState, useCallback, useEffect, useRef, lazy, Suspense } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import {
-  Mail,
-  MapPin,
-  Phone,
+  ArrowUpRight,
+  Briefcase,
+  Handshake,
+  Laptop,
   Linkedin,
+  Lightbulb,
+  Mail,
+  MessageCircle,
+  Phone,
+  Plus,
   Send,
-  ArrowRight,
-  Cloud,
-  Server,
-  Plug,
-  Layers,
-  Activity,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +20,13 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Helmet } from "react-helmet-async";
 import { submitLead } from "@/utils/leads";
@@ -29,23 +36,100 @@ import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { trackContactFormSubmit, trackBookCall } from "@/utils/analytics";
 import { getAttribution } from "@/utils/attribution";
 import { EXPERTISE_DOMAINS } from "@/data/technicalExpertise";
+import { fadeUp, stagger } from "@/components/homeMotion";
+import AvatarImage from "@/assets/elan-avatar-lit.webp";
 
 const LocationMap = lazy(() => import("@/components/LocationMap"));
 
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
+const FIELD =
+  "w-full border-0 border-b-2 border-slate-300 bg-transparent px-0 py-2 text-base text-slate-900 transition-colors placeholder:text-slate-500 focus:border-blue-700 focus:outline-none focus:ring-0 dark:border-slate-600 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-blue-400 theme-green:focus:border-green-700 theme-green:dark:focus:border-green-400";
+const FIELD_LABEL = "block text-sm font-semibold text-slate-700 dark:text-slate-200";
+const LINK_HOVER =
+  "transition-colors hover:text-blue-700 dark:hover:text-blue-300 theme-green:hover:text-green-700 theme-green:dark:hover:text-green-300";
+const FOCUS_RING =
+  "rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 theme-green:focus-visible:ring-green-500";
+
+const INQUIRY_TYPES = [
+  { value: "Job Opportunity", icon: Briefcase },
+  { value: "Freelance Project", icon: Laptop },
+  { value: "Collaboration", icon: Handshake },
+  { value: "Consultation", icon: Lightbulb },
+  { value: "Other", icon: MessageCircle },
+];
+const ACCENT_ICON =
+  "shrink-0 text-blue-700 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300";
+
+/** Current time in Coimbatore. Set after mount so the pre-rendered HTML never holds a stale time. */
+const useLocalTime = () => {
+  const [time, setTime] = useState<string | null>(null);
+  useEffect(() => {
+    const update = () =>
+      setTime(
+        new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Kolkata",
+          hour: "numeric",
+          minute: "2-digit",
+        }).format(new Date()),
+      );
+    update();
+    const timer = setInterval(update, 30_000);
+    return () => clearInterval(timer);
+  }, []);
+  return time;
 };
 
-const stagger = (staggerChildren: number): Variants => ({
-  hidden: {},
-  show: { transition: { staggerChildren, delayChildren: 0.05 } },
-});
-
-const VIEWPORT = { once: true, margin: "-80px" };
+/** Postage stamp with the avatar, cancelled by a Coimbatore postmark. */
+const Stamp: React.FC<{ animate: boolean }> = ({ animate }) => (
+  <div className="relative h-32 w-32 shrink-0 sm:h-40 sm:w-44" aria-hidden="true">
+    <div className="absolute right-0 top-0 h-40 w-44 origin-top-right scale-75 sm:scale-100">
+      <div className="absolute right-0 top-0 rotate-2 drop-shadow-md">
+        <div className="stamp-edge bg-slate-200 p-2.5 dark:bg-white">
+          <div className="relative h-[8.25rem] w-24 overflow-hidden bg-gradient-to-b from-blue-600 to-indigo-900 theme-green:from-green-600 theme-green:to-emerald-900">
+            <img
+              src={AvatarImage}
+              alt=""
+              width={695}
+              height={1000}
+              className="absolute left-1/2 top-3 w-[8.5rem] max-w-none -translate-x-1/2"
+            />
+            <span className="absolute inset-x-0 bottom-0 bg-indigo-950/80 py-1 text-center font-mono text-[9px] font-semibold text-white theme-green:bg-emerald-950/80">
+              codebyelan.in
+            </span>
+          </div>
+        </div>
+      </div>
+      <motion.svg
+        viewBox="0 0 120 120"
+        className="absolute -left-3 top-10 h-28 w-28 text-slate-700 dark:text-slate-200"
+        initial={animate ? { opacity: 0, scale: 1.6, rotate: -24 } : false}
+        animate={{ opacity: 0.85, scale: 1, rotate: -14 }}
+        transition={{ delay: 0.7, duration: 0.25, ease: "easeIn" }}
+      >
+        <defs>
+          <path id="postmark-top" d="M 19 60 A 41 41 0 0 1 101 60" />
+          <path id="postmark-bottom" d="M 12 60 A 48 48 0 0 0 108 60" />
+        </defs>
+        <g fill="none" stroke="currentColor" strokeWidth="2">
+          <circle cx="60" cy="60" r="57" />
+          <circle cx="60" cy="60" r="34" />
+        </g>
+        <g fill="currentColor" className="font-mono" fontSize="10.5" fontWeight="600" textAnchor="middle">
+          <text letterSpacing="1.5">
+            <textPath href="#postmark-top" startOffset="50%">COIMBATORE</textPath>
+          </text>
+          <text letterSpacing="1.5">
+            <textPath href="#postmark-bottom" startOffset="50%">TAMIL NADU</textPath>
+          </text>
+          <text x="60" y="57">11.0 N</text>
+          <text x="60" y="71">77.0 E</text>
+        </g>
+      </motion.svg>
+    </div>
+  </div>
+);
 
 /**
- * "What I Can Help With" reuses the same 6 capability domains defined for
+ * The subject suggestions reuse the same 6 capability domains defined for
  * the Technical Expertise section (single source of truth) — Data &
  * Persistence is left out here since it reads more as a skill than
  * something someone would reach out about.
@@ -57,13 +141,6 @@ const HELP_DOMAIN_IDS = [
   "architecture-practices",
   "devops-reliability",
 ];
-const HELP_ICONS: Record<string, React.FC<{ className?: string }>> = {
-  "cloud-azure": Cloud,
-  "dotnet-backend": Server,
-  "api-integration": Plug,
-  "architecture-practices": Layers,
-  "devops-reliability": Activity,
-};
 const helpDomains = HELP_DOMAIN_IDS.map((id) =>
   EXPERTISE_DOMAINS.find((d) => d.id === id)
 ).filter((d): d is (typeof EXPERTISE_DOMAINS)[number] => !!d);
@@ -122,7 +199,7 @@ const Contact = () => {
   const { toast } = useToast();
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     setFormData({
       ...formData,
@@ -216,29 +293,21 @@ const Contact = () => {
     [formData, toast, turnstileToken, requestedOffer?.id],
   );
 
+  const localTime = useLocalTime();
+
+  const pickTopic = (title: string) => {
+    setFormData((data) => ({ ...data, subject: title }));
+    scrollToForm();
+  };
+
   const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "info@codebyelan.in",
-      href: "mailto:info@codebyelan.in",
-    },
-    {
-      icon: Mail,
-      label: "Email (job opportunities)",
-      value: "elanche97@gmail.com",
-      href: "mailto:elanche97@gmail.com",
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: "+91 9942644999",
-      href: "tel:+919942644999",
-    },
+    { icon: Mail, label: "Projects", value: "info@codebyelan.in", href: "mailto:info@codebyelan.in" },
+    { icon: Briefcase, label: "Job opportunities", value: "elanche97@gmail.com", href: "mailto:elanche97@gmail.com" },
+    { icon: Phone, label: "Phone", value: "+91 9942644999", href: "tel:+919942644999" },
     {
       icon: Linkedin,
       label: "LinkedIn",
-      value: "linkedin.com/in/Elanchezhiyan-P",
+      value: "Elanchezhiyan-P",
       href: "https://linkedin.com/in/Elanchezhiyan-P",
       external: true,
     },
@@ -406,6 +475,7 @@ const Contact = () => {
   const isFormValid =
     formData.name.trim() !== "" &&
     formData.email.trim() !== "" &&
+    formData.inquiryType !== "" &&
     formData.subject.trim() !== "" &&
     formData.message.trim() !== "" &&
     isValidEmail(formData.email);
@@ -434,124 +504,46 @@ const Contact = () => {
         <link rel="canonical" href="https://codebyelan.in/contact/" />
       </Helmet>
 
-      <div className="container mx-auto px-4 py-8 md:py-16">
-        {/* Hero / intro */}
-        <motion.section
-          initial="hidden"
+      <div className="container mx-auto max-w-6xl px-4 py-8 md:py-14">
+        <motion.header
+          initial={prefersReducedMotion ? false : "hidden"}
           animate="show"
           variants={stagger(0.08)}
-          className="text-center max-w-2xl mx-auto mb-10 md:mb-14"
+          className="mb-8 flex flex-col gap-5 md:mb-10 lg:flex-row lg:items-end lg:justify-between"
         >
           <motion.h1
             variants={fadeUp}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-4"
+            className="font-plex text-4xl font-bold leading-[1.1] tracking-tight text-slate-900 dark:text-white md:text-6xl"
           >
-            Let's Build Something
+            Drop me a line
           </motion.h1>
           <motion.p
             variants={fadeUp}
-            className="text-base md:text-lg text-slate-500 dark:text-slate-400 leading-relaxed mb-6"
+            className="max-w-md text-base leading-relaxed text-slate-600 dark:text-slate-300"
           >
-            Have a project, architecture challenge, or technical problem to
-            discuss? I'm open to conversations around Azure, .NET, cloud
-            architecture, integrations, backend systems, and technical
-            consulting.
-          </motion.p>
-          <motion.div
-            variants={fadeUp}
-            className="flex flex-col sm:flex-row items-center justify-center gap-3"
-          >
-            <Button
-              onClick={scrollToForm}
-              size="lg"
-              className="bg-blue-700 theme-green:bg-green-700 hover:bg-blue-800 theme-green:hover:bg-green-800 text-white font-semibold"
-            >
-              Start a Conversation
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
+            Tell me what you're building or where you're stuck. Prefer to talk?{" "}
             <a
               href="https://topmate.io/elanchezhiyan_poosamani"
               target="_blank"
               rel="noopener noreferrer"
               onClick={trackBookCall}
+              className={`font-semibold text-blue-700 underline underline-offset-4 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300 ${FOCUS_RING}`}
             >
-              <Button size="lg" variant="outline" className="font-semibold">
-                Book a Call
-              </Button>
+              Book a call
             </a>
-            <a
-              href="mailto:info@codebyelan.in"
-              className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors underline-offset-4 hover:underline"
-            >
-              or email me directly
-            </a>
-          </motion.div>
-        </motion.section>
+          </motion.p>
+        </motion.header>
 
-        {/* Contact info + form */}
-        <motion.section
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-          variants={stagger(0.1)}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto mb-14 md:mb-20"
+        {/* Postcard: message on the left, address side on the right */}
+        <motion.form
+          onSubmit={handleSubmit}
+          aria-label="Send a message"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 24, rotate: -1 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="airmail-edge relative rounded-2xl p-2.5 shadow-xl shadow-slate-900/10 md:p-3.5"
         >
-          {/* Contact info */}
-          <motion.div variants={fadeUp} className="space-y-6">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-gray-900 p-6 md:p-8">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-5">
-                Contact
-              </h3>
-              <div className="space-y-4">
-                {contactInfo.map((info) => (
-                  <a
-                    key={info.label}
-                    href={info.href}
-                    target={info.external ? "_blank" : undefined}
-                    rel={info.external ? "noopener noreferrer" : undefined}
-                    className="group flex items-center gap-3.5"
-                  >
-                    <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-900/20 theme-green:bg-green-50 theme-green:dark:bg-green-900/20 flex items-center justify-center flex-shrink-0 text-blue-600 dark:text-blue-400 theme-green:text-green-600">
-                      <info.icon className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs text-slate-400 dark:text-slate-500">
-                        {info.label}
-                      </div>
-                      <div className="text-sm font-medium text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 theme-green:group-hover:text-green-600 transition-colors truncate">
-                        {info.value}
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-
-              <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 space-y-1.5 text-sm text-slate-500 dark:text-slate-400">
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
-                  Based in Coimbatore, Tamil Nadu, India
-                </div>
-                <div className="pl-[22px] text-slate-400 dark:text-slate-500">
-                  Available for remote collaboration
-                </div>
-              </div>
-
-              <div className="mt-4">
-                <Suspense fallback={<div className="h-56 rounded-xl bg-slate-100 dark:bg-slate-800" />}>
-                  <LocationMap />
-                </Suspense>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Form */}
-          <motion.div variants={fadeUp}>
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-gray-900 p-6 md:p-8">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-5">
-                Send a Message
-              </h3>
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <input
+          <input
                   type="text"
                   name="company"
                   value={formData.company}
@@ -561,108 +553,122 @@ const Contact = () => {
                   className="absolute opacity-0 pointer-events-none h-0 w-0"
                   aria-hidden="true"
                 />
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-[minmax(0,1fr)] rounded-lg bg-white dark:bg-slate-900 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+            <div className="flex flex-col p-5 md:p-9">
+              <label
+                htmlFor="message"
+                className="mb-3 font-plex text-2xl font-semibold text-slate-900 dark:text-white"
+              >
+                Hi Elan,
+                <span className="sr-only"> (your message)</span>
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                required
+                rows={8}
+                className="ruled-paper min-h-64 w-full flex-1 resize-none border-0 bg-transparent p-0 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-0 dark:text-white dark:placeholder:text-slate-400"
+                placeholder="We're building..."
+              />
+            </div>
+
+            <div className="border-t-2 border-dashed border-slate-300 p-5 dark:border-slate-700 md:p-9 lg:border-l-2 lg:border-t-0">
+              <div className="mb-4 flex items-start justify-between gap-3">
+                <p className="pt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                  <span className="block font-semibold text-slate-900 dark:text-white">
+                    To: Elanchezhiyan P
+                  </span>
+                  Coimbatore, India
+                  <span className="block min-h-6">{localTime && `${localTime} there now`}</span>
+                </p>
+                <Stamp animate={!prefersReducedMotion} />
+              </div>
+
+              <div className="space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label
-                      htmlFor="name"
-                      className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-                    >
-                      Name
-                    </label>
+                    <label htmlFor="name" className={FIELD_LABEL}>From</label>
                     <input
                       type="text"
                       id="name"
                       name="name"
+                      autoComplete="name"
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-400 theme-green:focus:ring-green-400 focus:border-transparent bg-white dark:bg-slate-800 text-sm transition-shadow"
-                      placeholder="John Doe"
+                      className={FIELD}
+                      placeholder="Your name"
                     />
                   </div>
                   <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-                    >
-                      Email
-                    </label>
+                    <label htmlFor="email" className={FIELD_LABEL}>Reply to</label>
                     <input
                       type="email"
                       id="email"
                       name="email"
+                      autoComplete="email"
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-400 theme-green:focus:ring-green-400 focus:border-transparent bg-white dark:bg-slate-800 text-sm transition-shadow"
-                      placeholder="john@example.com"
+                      className={FIELD}
+                      placeholder="you@company.com"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-5">
+                  <div>
+                    <label htmlFor="inquiryType" className={FIELD_LABEL}>Type</label>
+                    <Select
+                      name="inquiryType"
+                      value={formData.inquiryType}
+                      onValueChange={(inquiryType) =>
+                        setFormData((data) => ({ ...data, inquiryType }))
+                      }
+                    >
+                      <SelectTrigger
+                        id="inquiryType"
+                        className={`${FIELD} h-11 rounded-none focus:ring-offset-0 data-[placeholder]:text-slate-500 data-[state=open]:border-blue-700 dark:data-[placeholder]:text-slate-400 dark:data-[state=open]:border-blue-400 theme-green:data-[state=open]:border-green-700 theme-green:dark:data-[state=open]:border-green-400`}
+                      >
+                        <SelectValue placeholder="Choose one" />
+                      </SelectTrigger>
+                      <SelectContent
+                        position="popper"
+                        sideOffset={6}
+                        className="w-[var(--radix-select-trigger-width)] rounded-xl border-slate-300 bg-white shadow-xl [&_[data-radix-select-viewport]]:min-w-0 dark:border-slate-700 dark:bg-slate-900"
+                      >
+                        {INQUIRY_TYPES.map(({ value, icon: Icon }) => (
+                          <SelectItem
+                            key={value}
+                            value={value}
+                            className="rounded-lg py-3 text-base focus:bg-blue-50 focus:text-blue-900 dark:focus:bg-blue-950 dark:focus:text-blue-100 theme-green:focus:bg-green-50 theme-green:focus:text-green-900 theme-green:dark:focus:bg-green-950 theme-green:dark:focus:text-green-100"
+                          >
+                            <span className="flex items-center gap-3">
+                              <Icon className={`h-5 w-5 ${ACCENT_ICON}`} aria-hidden="true" />
+                              {value}
+                            </span>
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label htmlFor="subject" className={FIELD_LABEL}>Subject</label>
+                    <input
+                      type="text"
+                      id="subject"
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      required
+                      className={FIELD}
+                      placeholder="What it's about"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="inquiryType"
-                    className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-                  >
-                    Project Type
-                  </label>
-                  <select
-                    id="inquiryType"
-                    name="inquiryType"
-                    value={formData.inquiryType}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-400 theme-green:focus:ring-green-400 focus:border-transparent bg-white dark:bg-slate-800 text-sm transition-shadow"
-                  >
-                    <option value="">Select an option</option>
-                    <option value="Job Opportunity">Job Opportunity</option>
-                    <option value="Freelance Project">Freelance Project</option>
-                    <option value="Collaboration">Collaboration</option>
-                    <option value="Consultation">Consultation</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="subject"
-                    className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-                  >
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-400 theme-green:focus:ring-green-400 focus:border-transparent bg-white dark:bg-slate-800 text-sm transition-shadow"
-                    placeholder="Project discussion"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={6}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-400 theme-green:focus:ring-green-400 focus:border-transparent bg-white dark:bg-slate-800 text-sm resize-none transition-shadow"
-                    placeholder="Tell me what you're building, or where you're stuck..."
-                  />
-                </div>
-
-                <div className="space-y-2 pt-1">
+                <div className="space-y-2">
                   <Turnstile
                     ref={turnstileRef}
                     siteKey="0x4AAAAAACewOzRpVzmZoHfo"
@@ -685,7 +691,7 @@ const Contact = () => {
                     }}
                   />
                   {formError && (
-                    <p role="alert" className="text-sm text-red-600 dark:text-red-400 flex items-start gap-1.5">
+                    <p role="alert" className="text-sm text-red-700 dark:text-red-400">
                       {formError}
                     </p>
                   )}
@@ -694,126 +700,123 @@ const Contact = () => {
                 <Button
                   type="submit"
                   disabled={isSubmitting || !isFormValid || !turnstileToken}
-                  className="w-full bg-blue-700 theme-green:bg-green-700 hover:bg-blue-800 theme-green:hover:bg-green-800 text-white font-semibold"
+                  className="w-full bg-blue-700 font-semibold text-white hover:bg-blue-800 theme-green:bg-green-700 theme-green:hover:bg-green-800"
                   size="lg"
                 >
                   {isSubmitting ? (
-                    <>
-                      <div
-                        className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"
-                        aria-hidden="true"
-                      />
-                      Sending...
-                    </>
+                    "Sending..."
                   ) : (
                     <>
-                      <Send className="h-4 w-4 mr-2" />
-                      Send Message
+                      <Send className="mr-2 h-4 w-4" aria-hidden="true" />
+                      Send message
                     </>
                   )}
                 </Button>
-              </form>
-            </div>
-          </motion.div>
-        </motion.section>
-
-        {/* What I Can Help With */}
-        <motion.section
-          aria-labelledby="help-heading"
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-          variants={stagger(0.08)}
-          className="max-w-5xl mx-auto mb-14 md:mb-20"
-        >
-          <motion.h3
-            id="help-heading"
-            variants={fadeUp}
-            className="text-center text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-8"
-          >
-            What I Can Help With
-          </motion.h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {helpDomains.map((domain) => {
-              const Icon = HELP_ICONS[domain.id] ?? Layers;
-              return (
-                <motion.div
-                  key={domain.id}
-                  variants={fadeUp}
-                  whileHover={{ y: -3 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-gray-900 p-5"
-                >
-                  <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-900/20 theme-green:bg-green-50 theme-green:dark:bg-green-900/20 flex items-center justify-center mb-3 text-blue-600 dark:text-blue-400 theme-green:text-green-600">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-1.5 leading-tight">
-                    {domain.title}
-                  </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                    {domain.description}
+                {!isFormValid && (
+                  <p className="text-center text-xs text-slate-600 dark:text-slate-300">
+                    Fill in both sides of the card to send it.
                   </p>
-                </motion.div>
-              );
-            })}
+                )}
+              </div>
+            </div>
           </div>
-        </motion.section>
+        </motion.form>
 
-        {/* FAQ */}
-        <motion.section
-          aria-labelledby="faq-heading"
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-          variants={fadeUp}
-          className="max-w-2xl mx-auto mb-14 md:mb-20"
-        >
-          <h3
-            id="faq-heading"
-            className="text-center text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-6"
-          >
-            Frequently Asked Questions
-          </h3>
+        {/* Direct contact details */}
+        <section aria-label="Other ways to reach me" className="mb-14 mt-8 md:mb-20">
+          <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+            {contactInfo.map((info) => (
+              <li key={info.label} className="flex items-center gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-500/20 theme-green:bg-green-100 theme-green:dark:bg-green-500/20">
+                  <info.icon className={`h-5 w-5 ${ACCENT_ICON}`} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block text-sm text-slate-600 dark:text-slate-300">{info.label}</span>
+                  <a
+                    href={info.href}
+                    target={info.external ? "_blank" : undefined}
+                    rel={info.external ? "noopener noreferrer" : undefined}
+                    className={`inline-flex min-h-9 items-center gap-1 break-all font-semibold text-slate-900 dark:text-white ${LINK_HOVER} ${FOCUS_RING}`}
+                  >
+                    {info.value}
+                    {info.external && <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="mb-14 grid gap-12 md:mb-20 lg:grid-cols-2 lg:gap-16">
+          <section aria-labelledby="help-heading">
+            <h2
+              id="help-heading"
+              className="mb-2 font-plex text-2xl font-bold text-slate-900 dark:text-white md:text-3xl"
+            >
+              Not sure what to write?
+            </h2>
+            <p className="mb-5 text-sm text-slate-600 dark:text-slate-300">
+              Pick a topic I can help with and it becomes your subject line.
+            </p>
+            <ul className="border-t border-slate-300 dark:border-slate-700">
+              {helpDomains.map((domain) => (
+                <li key={domain.id} className="border-b border-slate-300 dark:border-slate-700">
+                  <button
+                    type="button"
+                    onClick={() => pickTopic(domain.title)}
+                    className={`group flex w-full items-start justify-between gap-4 py-4 text-left ${FOCUS_RING}`}
+                  >
+                    <span>
+                      <span className="block font-semibold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-blue-300 theme-green:group-hover:text-green-700 theme-green:dark:group-hover:text-green-300">
+                        {domain.title}
+                      </span>
+                      <span className="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        {domain.description}
+                      </span>
+                    </span>
+                    <Plus
+                      className="mt-0.5 h-5 w-5 shrink-0 text-blue-700 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="faq-heading">
+            <h2
+              id="faq-heading"
+              className="mb-5 font-plex text-2xl font-bold text-slate-900 dark:text-white md:text-3xl"
+            >
+              Before you ask
+            </h2>
           <Accordion type="single" collapsible className="w-full">
             {FAQS.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="mb-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-colors data-[state=open]:border-blue-300 dark:border-slate-800 dark:bg-slate-900 dark:data-[state=open]:border-blue-700 last:mb-0">
-                <AccordionTrigger className="text-left text-sm font-semibold text-slate-800 dark:text-slate-100 px-5 py-4 md:text-base hover:no-underline data-[state=open]:text-blue-700 dark:data-[state=open]:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500">
+              <AccordionItem key={index} value={`item-${index}`} className="mb-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-colors data-[state=open]:border-blue-300 theme-green:data-[state=open]:border-green-300 dark:border-slate-800 dark:bg-slate-900 dark:data-[state=open]:border-blue-700 theme-green:dark:data-[state=open]:border-green-700 last:mb-0">
+                <AccordionTrigger className="text-left text-sm font-semibold text-slate-800 dark:text-slate-100 px-5 py-4 md:text-base hover:no-underline data-[state=open]:text-blue-700 theme-green:data-[state=open]:text-green-700 dark:data-[state=open]:text-blue-300 theme-green:dark:data-[state=open]:text-green-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 theme-green:focus-visible:ring-green-500">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed px-5">
+                <AccordionContent className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed px-5">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-        </motion.section>
+          </section>
+        </div>
 
-        {/* Final CTA */}
-        <motion.section
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-          variants={fadeUp}
-          className="text-center"
-        >
-          <div className="max-w-xl mx-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-gray-900 p-8 md:p-10">
-            <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-2">
-              Have a Technical Challenge?
-            </h2>
-            <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
-              Tell me what you're building, what you're trying to solve, or
-              where you're stuck.
-            </p>
-            <Button
-              onClick={scrollToForm}
-              size="lg"
-              className="bg-blue-700 theme-green:bg-green-700 hover:bg-blue-800 theme-green:hover:bg-green-800 text-white font-semibold"
-            >
-              Start a Conversation
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-          </div>
-        </motion.section>
+        <section aria-labelledby="map-heading">
+          <h2
+            id="map-heading"
+            className="mb-4 font-plex text-2xl font-bold text-slate-900 dark:text-white md:text-3xl"
+          >
+            Based in Coimbatore, working remotely
+          </h2>
+          <Suspense fallback={<div className="h-56 rounded-xl bg-slate-100 dark:bg-slate-800" />}>
+            <LocationMap />
+          </Suspense>
+        </section>
       </div>
     </>
   );
