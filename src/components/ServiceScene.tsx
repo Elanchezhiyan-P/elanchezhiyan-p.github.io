@@ -1,37 +1,7 @@
 import React from "react";
 import type { OfferId } from "@/data/offers";
-
-// Shared inks, so the drawings read as one set in every theme.
-const PAPER = "fill-white stroke-slate-400 dark:fill-slate-800 dark:stroke-slate-500";
-const INK = "fill-none stroke-slate-400 dark:stroke-slate-500";
-const SOFT = "fill-slate-300 dark:fill-slate-600";
-const MAIN = "fill-blue-700 dark:fill-blue-400 theme-green:fill-green-700 theme-green:dark:fill-green-400";
-const MAIN_LINE = "fill-none stroke-blue-700 dark:stroke-blue-400 theme-green:stroke-green-700 theme-green:dark:stroke-green-400";
-const SPOT = "fill-amber-400";
-const TICK = "fill-none stroke-white dark:stroke-slate-950";
-
-interface BarProps {
-  x: number;
-  y: number;
-  width: number;
-  height?: number;
-  className?: string;
-}
-
-const Bar: React.FC<BarProps> = ({ x, y, width, height = 5, className = SOFT }) => (
-  <rect x={x} y={y} width={width} height={height} rx={Math.min(height / 2, 4)} className={className} />
-);
-
-const Box: React.FC<BarProps> = ({ x, y, width, height = 36, className = PAPER }) => (
-  <rect x={x} y={y} width={width} height={height} rx={7} className={className} />
-);
-
-const Done: React.FC<{ x: number; y: number }> = ({ x, y }) => (
-  <g transform={`translate(${x} ${y})`}>
-    <circle r={11} className={MAIN} />
-    <path d="M-5 0 L-1.5 4 L5 -4" className={TICK} />
-  </g>
-);
+import { Bar, Box, Done } from "@/components/SceneParts";
+import { INK, MAIN, MAIN_LINE, PAPER, SOFT, SPOT } from "@/lib/sceneInks";
 
 const SCENES: Record<OfferId, React.ReactNode> = {
   // A filled-in form becomes rows of data.

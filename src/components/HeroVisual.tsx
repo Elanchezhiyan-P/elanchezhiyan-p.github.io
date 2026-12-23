@@ -97,7 +97,7 @@ const SCENES = [
     background:
       "from-blue-700 via-indigo-800 to-indigo-950 theme-green:from-green-700 theme-green:via-emerald-800 theme-green:to-emerald-950",
     caption: "See how I made it faster",
-    href: "/blog/dotnet-api-8-seconds-to-200ms/",
+    href: "https://elanchezhiyan-p.medium.com/our-net-api-was-taking-8-seconds-to-respond-heres-how-i-brought-it-down-to-200ms-850e064a59f2",
   },
   {
     name: "System",
