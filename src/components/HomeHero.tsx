@@ -1,15 +1,15 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
+import { motion } from "@/lib/motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCountUp } from "@/hooks/useCountUp";
 import { trackBookCall } from "@/utils/analytics";
+import { HeroVisual } from "./HeroVisual";
 import { fadeUp, heroRise, pressable, stagger } from "./homeMotion";
 
 interface HomeHeroProps {
   yearsOfExperience: number;
-  prefersReducedMotion: boolean;
   /** True when rendered to static HTML at build time (see src/prerender). */
   prerender?: boolean;
 }
@@ -22,7 +22,6 @@ interface HomeHeroProps {
  */
 export const HomeHero: React.FC<HomeHeroProps> = ({
   yearsOfExperience,
-  prefersReducedMotion,
   prerender = false,
 }) => {
   const [skipIntro] = useState(
@@ -31,7 +30,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
   // Above the fold, so it plays on mount rather than on scroll.
   return (
     <motion.section
-      className="relative container mx-auto px-4 py-4 md:py-6 overflow-hidden"
+      className="relative container mx-auto px-4 py-4 md:py-8 overflow-hidden"
       variants={stagger(0.1)}
       initial={skipIntro ? false : "hidden"}
       animate="show"
@@ -42,7 +41,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
         className="absolute inset-0 -z-10 opacity-60 dark:opacity-40"
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(59,130,246,0.35) 1px, transparent 1.4px)",
+            "radial-gradient(circle, hsl(var(--primary) / 0.35) 1px, transparent 1.4px)",
           backgroundSize: "28px 28px",
           maskImage:
             "radial-gradient(ellipse 60% 60% at 30% 30%, black 40%, transparent 80%)",
@@ -56,7 +55,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
         aria-hidden="true"
       />
 
-      <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-10 items-start">
+      <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-12 lg:items-center">
         <div className="space-y-4">
           <div className="space-y-3">
             <motion.div variants={heroRise} className="flex items-center gap-2">
@@ -71,25 +70,25 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
 
             <motion.h1
               variants={heroRise}
-              className="font-mono font-bold text-[clamp(1.5rem,8vw,2.25rem)] md:text-5xl lg:text-6xl leading-[1.02] tracking-tight text-balance text-gray-900 dark:text-gray-100"
+              className="font-plex text-4xl font-bold leading-[1.08] tracking-tight text-balance text-gray-900 dark:text-white sm:text-5xl lg:text-6xl"
             >
-              Elanchezhiyan P
-              <span className="sr-only"> — Team Lead | Full Stack .NET Developer | Azure Cloud &amp; Distributed Systems | AI Engineering</span>
+              I build and rescue .NET and Azure systems
             </motion.h1>
 
             <motion.p
               variants={heroRise}
-              className="font-plex text-lg md:text-xl font-semibold text-blue-700 dark:text-blue-400 theme-green:text-green-700 theme-green:dark:text-green-400"
+              className="font-plex text-lg font-semibold text-blue-700 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300 md:text-xl"
             >
-              Team Lead | Full Stack .NET Developer | Azure Cloud &amp; Distributed Systems | AI Engineering
+              Elanchezhiyan P, Team Lead and Full Stack .NET Developer
             </motion.p>
 
             <motion.p
               variants={heroRise}
-              className="font-plex text-base leading-relaxed text-gray-600 dark:text-gray-400 max-w-[46ch]"
+              className="font-plex text-base leading-relaxed text-gray-600 dark:text-gray-300 max-w-[50ch]"
             >
-              I help teams build scalable, secure .NET and Azure applications and AI features. With {yearsOfExperience}+ years of experience and a background leading 20+ engineers across six concurrent products, I bring technical leadership to your project.
-                          </motion.p>
+              New applications, slow APIs, cloud moves and AI features: I help
+              teams design them, fix them and get them safely into production.
+            </motion.p>
           </div>
 
           <motion.div variants={stagger(0.05)} className="grid grid-cols-2 gap-2">
@@ -139,7 +138,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
         </div>
 
         <motion.div variants={heroRise}>
-          <TerminalHero prefersReducedMotion={prefersReducedMotion} />
+          <HeroVisual />
         </motion.div>
       </div>
     </motion.section>
@@ -159,25 +158,16 @@ const AnimatedStats: React.FC<{ yearsOfExperience: number }> = ({
     duration: 2200,
     suffix: "+",
   });
-  const performanceCounter = useCountUp({
-    end: 30,
+  const engineersCounter = useCountUp({
+    end: 20,
     duration: 1800,
-    suffix: "%",
+    suffix: "+",
   });
 
   const stats = [
-    {
-      ...yearsCounter,
-      label: "Years",
-    },
-    {
-      ...projectsCounter,
-      label: "Shipped",
-    },
-    {
-      ...performanceCounter,
-      label: "Faster APIs",
-    },
+    { ...yearsCounter, label: "years of experience" },
+    { ...projectsCounter, label: "projects shipped" },
+    { ...engineersCounter, label: "engineers led" },
   ];
 
   return (
@@ -185,134 +175,18 @@ const AnimatedStats: React.FC<{ yearsOfExperience: number }> = ({
     // runs its own tighter 0.05s stagger across the three tiles.
     <motion.div
       variants={stagger(0.05)}
-      className="flex flex-wrap gap-x-6 gap-y-2 pt-3 border-t border-gray-200 dark:border-gray-800"
+      className="grid grid-cols-3 gap-4 pt-4 border-t border-gray-300 dark:border-gray-700"
     >
-      {stats.map((stat, index) => (
-        <motion.div
-          key={index}
-          variants={fadeUp}
-          className="group flex flex-col items-center gap-1"
-          ref={stat.ref}
-        >
-          <div className="relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16">
-            <span
-              className="absolute inset-0 rounded-full border-2 border-dashed border-blue-400/40 dark:border-blue-500/40 theme-green:border-green-400/40 group-hover:animate-spin"
-              style={{ animationDuration: "3s" }}
-              aria-hidden="true"
-            />
-            <div className="font-mono font-semibold text-xl md:text-2xl tabular-nums text-gray-900 dark:text-gray-100">
-              {stat.displayValue}
-            </div>
+      {stats.map((stat) => (
+        <motion.div key={stat.label} variants={fadeUp} ref={stat.ref}>
+          <div className="font-plex text-2xl font-bold tabular-nums text-gray-900 dark:text-white md:text-3xl">
+            {stat.displayValue}
           </div>
-          <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-gray-500 dark:text-gray-400">
+          <div className="text-xs leading-snug text-gray-600 dark:text-gray-300 md:text-sm">
             {stat.label}
           </div>
         </motion.div>
       ))}
     </motion.div>
-  );
-};
-
-const TerminalHero: React.FC<{
-  prefersReducedMotion: boolean;
-}> = ({ prefersReducedMotion }) => {
-  const scriptLines = [
-    "$ whoami",
-    "elanchezhiyan-p — team lead | full stack .net developer",
-    "",
-    "$ cat status",
-    "● open for freelance projects",
-    "",
-    "$ _",
-  ];
-  const fullScript = scriptLines.join("\n");
-
-  const [charCount, setCharCount] = useState(
-    prefersReducedMotion ? fullScript.length : 0,
-  );
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setCharCount(fullScript.length);
-      return;
-    }
-    setCharCount(0);
-    const interval = window.setInterval(() => {
-      setCharCount((prev) => {
-        if (prev >= fullScript.length) {
-          window.clearInterval(interval);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, 16);
-    return () => window.clearInterval(interval);
-  }, [fullScript, prefersReducedMotion]);
-
-  const revealedLines = fullScript.slice(0, charCount).split("\n");
-
-  return (
-    <div className="rounded-sm border border-gray-200 dark:border-gray-800 bg-gray-900 dark:bg-black overflow-hidden shadow-xl">
-      {/* title bar */}
-      <div className="flex items-center gap-2 md:gap-3 px-3 py-1.5 md:px-4 md:py-2.5 bg-gray-800 dark:bg-gray-950 border-b border-gray-700/60">
-        <div className="flex gap-1 md:gap-1.5">
-          <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-red-500/70" />
-          <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-yellow-500/70" />
-          <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-green-500/70" />
-        </div>
-        <img
-          src="/Elan-48.webp"
-          alt="Elanchezhiyan P"
-          width={18}
-          height={18}
-          className="w-4 h-4 md:w-[18px] md:h-[18px] rounded-full object-cover"
-        />
-        <span className="font-mono text-[11px] md:text-xs text-gray-400">elan@cloud — zsh</span>
-      </div>
-
-      {/* body */}
-      <div className="px-3.5 py-3 md:px-5 md:py-5 font-mono text-[11px] leading-snug md:text-sm md:leading-relaxed">
-        {/* Invisible copy of the finished script reserves its final height, so the
-            typing animation never pushes the content below it down (CLS). */}
-        <div className="relative">
-        <div aria-hidden="true" className="invisible">
-          {scriptLines.map((line, index) => (
-            <div key={index} className="whitespace-pre-wrap break-words">
-              {line || " "}
-            </div>
-          ))}
-        </div>
-        <div className="absolute inset-0">
-        {revealedLines.map((line, index) => {
-          const isLast = index === revealedLines.length - 1;
-          const isPrompt = line.startsWith("$ ");
-          const isStatus = line.startsWith("●");
-          return (
-            <div key={index} className="whitespace-pre-wrap break-words">
-              {isPrompt ? (
-                <>
-                  <span className="text-blue-400 theme-green:text-green-400">$ </span>
-                  <span className="text-gray-100">{line.slice(2)}</span>
-                </>
-              ) : isStatus ? (
-                <span className="text-green-400">{line}</span>
-              ) : (
-                <span className="text-gray-400">{line || " "}</span>
-              )}
-              {isLast && (
-                <span
-                  aria-hidden="true"
-                  className={`inline-block w-2 h-4 bg-gray-300 ml-0.5 align-text-bottom ${
-                    prefersReducedMotion ? "" : "animate-pulse"
-                  }`}
-                />
-              )}
-            </div>
-          );
-        })}
-        </div>
-        </div>
-      </div>
-    </div>
   );
 };

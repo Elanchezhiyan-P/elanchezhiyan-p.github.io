@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "@/lib/motion";
+import { hasPrerenderedContent } from "@/utils/prerendered";
 import { ArrowRight, Check, GitMerge, GitPullRequest, Linkedin } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { fadeUp, stagger } from "@/components/homeMotion";
@@ -153,6 +154,7 @@ const Review: React.FC<{ testimonial: Testimonial; isLead: boolean }> = ({
 
 const Testimonials = () => {
   const prefersReducedMotion = useReducedMotion();
+  const [skipIntro] = useState(() => prefersReducedMotion || hasPrerenderedContent());
   const [label, setLabel] = useState<string | null>(null);
   const visible = label
     ? testimonials.filter((t) => t.tags?.includes(label))
@@ -190,7 +192,7 @@ const Testimonials = () => {
 
       <div className="container mx-auto max-w-6xl px-4 py-8 md:py-14">
         <motion.header
-          initial={prefersReducedMotion ? false : "hidden"}
+          initial={skipIntro ? false : "hidden"}
           animate="show"
           variants={stagger(0.08)}
           className="mb-8 border-b border-slate-300 pb-8 dark:border-slate-700 md:mb-10 md:pb-10"

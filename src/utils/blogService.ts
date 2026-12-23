@@ -1,5 +1,3 @@
-import axios from "axios";
-
 const BLOG_CACHE_KEY = "blog_posts_cache";
 const BLOG_CACHE_TIMESTAMP_KEY = "blog_posts_cache_timestamp";
 const CACHE_DURATION = 30 * 60 * 1000; // 30 minutes in milliseconds
@@ -124,6 +122,13 @@ const STATIC_FALLBACK_POSTS: BlogPost[] = [
   },
 ];
 
+/** Asks Medium's CDN for a card-sized WebP instead of the full-size original. */
+const resizedMediumImage = (url: string): string =>
+  url.replace(
+    /^https:\/\/(?:cdn-images-1|miro)\.medium\.com\/(?:max\/\d+|v2\/resize:fit:\d+)\/([^/]+\.(?:png|jpe?g))$/i,
+    "https://miro.medium.com/v2/resize:fit:800/format:webp/$1",
+  );
+
 interface RssItem {
   title: string;
   description: string;
@@ -135,19 +140,21 @@ interface RssItem {
 
 export const fetchBlogPosts = async (): Promise<{ posts: BlogPost[]; mediumLink: string }> => {
   try {
-    const res = await axios.get(
+    const res = await fetch(
       `https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@${MEDIUM_USERNAME}`,
-      { timeout: 8000 }
+      { signal: AbortSignal.timeout(8000) }
     );
+    if (!res.ok) throw new Error(`rss2json responded with ${res.status}`);
+    const data = await res.json();
 
     // Validate the response has the expected structure
-    if (!res.data || typeof res.data !== "object" || !Array.isArray(res.data.items) || res.data.status === "error") {
+    if (!data || typeof data !== "object" || !Array.isArray(data.items) || data.status === "error") {
       console.warn("rss2json returned an unexpected response, using fallback data.");
       return { posts: STATIC_FALLBACK_POSTS, mediumLink: MEDIUM_PROFILE_URL };
     }
 
-    const items: RssItem[] = res.data.items;
-    const mediumLink = res.data.feed?.link || MEDIUM_PROFILE_URL;
+    const items: RssItem[] = data.items;
+    const mediumLink = data.feed?.link || MEDIUM_PROFILE_URL;
 
     const sortedItems = items.sort(
       (a, b) =>
@@ -163,7 +170,7 @@ export const fetchBlogPosts = async (): Promise<{ posts: BlogPost[]; mediumLink:
 
         const imageUrl =
           !isTrackingImage && extractedImg
-            ? extractedImg
+            ? resizedMediumImage(extractedImg)
             : fallbackImages[index % fallbackImages.length];
 
         const readTimeEstimate = Math.max(

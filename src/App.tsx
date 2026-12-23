@@ -1,7 +1,3 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { Layout } from "./components/Layout";
@@ -9,9 +5,10 @@ import Index from "./pages/Index";
 import { About, Blog, Contact, NotFound, Projects, Services, Testimonials } from "./pages/lazyPages";
 import { JsonLd } from "./components/JsonLd";
 import { Preloader } from "./components/Preloader";
-import React, { Suspense, useEffect } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { preloadBlogData } from "./utils/blogService";
-import { onIdle } from "./utils/idle";
+import { onFirstInteractionOrDelay, onIdle } from "./utils/idle";
+import { LazyMotion } from "./lib/motion";
 import { trackPageView } from "./utils/analytics";
 import { calculateYearsOfExperience } from "./utils/dateUtils";
 import { Helmet } from "react-helmet-async";
@@ -20,7 +17,11 @@ import { Helmet } from "react-helmet-async";
 // chunk would add a round trip before first render); other pages are lazy
 // (see pages/lazyPages).
 
-const queryClient = new QueryClient();
+// The animation engine and the toast UI are not needed for first paint.
+const loadMotionFeatures = () => import("./lib/motionFeatures").then((m) => m.default);
+const Toaster = lazy(() =>
+  import("@/components/ui/toaster").then((m) => ({ default: m.Toaster })),
+);
 
 // Page loading fallback
 const PageLoader = () => (
@@ -56,43 +57,47 @@ const App = () => {
   const yearsOfExperience = calculateYearsOfExperience();
 
   useEffect(() => {
-    // Preload blog data once the browser is idle so the request never competes
-    // with first render — .catch() prevents unhandled rejection warnings
-    return onIdle(() => {
+    // Preload blog data once the visitor starts using the page, so the request
+    // never competes with first load; .catch() prevents unhandled rejection warnings
+    return onFirstInteractionOrDelay(() => {
       preloadBlogData().catch(() => {});
-    }, 4000);
+    }, 10000);
   }, []);
+
+  const [showToaster, setShowToaster] = useState(false);
+  useEffect(() => onIdle(() => setShowToaster(true)), []);
 
   return (
     <HelmetProvider>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <Preloader />
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <ScrollToTop />
-            <Helmet>
-              <meta name="description" content={`Team Lead and Full Stack .NET Developer with ${yearsOfExperience}+ years building scalable cloud applications. Azure, distributed systems and AI engineering.`} />
-            </Helmet>
-            <JsonLd />
-            <Layout>
-              <Suspense fallback={<PageLoader />}>
-                <Routes>
-                  <Route path="/" element={<Index />} />
-                  <Route path="/about" element={<About />} />
-                  <Route path="/projects" element={<Projects />} />
-                  <Route path="/blog" element={<Blog />} />
-                  <Route path="/services" element={<Services />} />
-                  <Route path="/testimonials" element={<Testimonials />} />
-                  <Route path="/contact" element={<Contact />} />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </Suspense>
-            </Layout>
-          </BrowserRouter>
-        </TooltipProvider>
-      </QueryClientProvider>
+      <LazyMotion features={loadMotionFeatures}>
+        <Preloader />
+        {showToaster && (
+          <Suspense fallback={null}>
+            <Toaster />
+          </Suspense>
+        )}
+        <BrowserRouter>
+          <ScrollToTop />
+          <Helmet>
+            <meta name="description" content={`Team Lead and Full Stack .NET Developer with ${yearsOfExperience}+ years building scalable cloud applications. Azure, distributed systems and AI engineering.`} />
+          </Helmet>
+          <JsonLd />
+          <Layout>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/blog" element={<Blog />} />
+                <Route path="/services" element={<Services />} />
+                <Route path="/testimonials" element={<Testimonials />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </Layout>
+        </BrowserRouter>
+      </LazyMotion>
     </HelmetProvider>
   );
 };

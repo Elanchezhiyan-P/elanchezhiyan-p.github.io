@@ -22,8 +22,8 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-				plex: ['"IBM Plex Sans"', 'Inter', '-apple-system', 'sans-serif'],
+				mono: ['"IBM Plex Mono"', '"IBM Plex Mono Fallback"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+				plex: ['"IBM Plex Sans"', '"IBM Plex Sans Fallback"', 'Inter', '-apple-system', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',

@@ -1,16 +1,19 @@
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "@/lib/motion";
+import { hasPrerenderedContent } from "@/utils/prerendered";
 
 /**
  * First-paint boot screen, styled like the terminal hero on the homepage so
  * it reads as one brand rather than a generic spinner. Shows once per tab
  * session (sessionStorage-gated) and for a fixed minimum duration so it never
  * flashes on a fast connection — then fades out and unmounts for good.
+ * Skipped when the page arrived as prerendered HTML: the content is already
+ * readable, so covering it would only delay the visitor.
  */
 export const Preloader: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const [visible, setVisible] = useState(
-    () => typeof window !== "undefined" && !sessionStorage.getItem("preloaderShown"),
+    () => !hasPrerenderedContent() && !sessionStorage.getItem("preloaderShown"),
   );
 
   useEffect(() => {

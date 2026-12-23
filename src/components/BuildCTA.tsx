@@ -51,21 +51,17 @@ export const BuildCTA: React.FC = () => (
       aria-hidden="true"
     />
 
-    <span className="inline-block font-mono text-[11px] tracking-[0.08em] uppercase text-slate-400 mb-3">
-      Let's work together
-    </span>
-    <h2 className="text-white font-extrabold text-4xl mb-4">
-      Ready to build something amazing?
+    <h2 className="mx-auto mb-4 max-w-3xl font-plex text-3xl font-bold leading-tight tracking-tight text-white text-balance md:text-5xl">
+      Got a .NET or Azure system to build, speed up or fix?
     </h2>
-    <p className="text-slate-300 text-sm md:text-base max-w-xl mx-auto mb-8 leading-relaxed">
-      With 7+ years across cloud architecture, DevOps, and full-stack
-      delivery, I'm ready to help bring your next idea to production.
+    <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-slate-200">
+      Send me the details, or start with a free 15-minute call.
     </p>
     <div className="flex flex-col sm:flex-row gap-3 justify-center">
       <Link to="/contact/">
         <Button className="group bg-gradient-to-r from-blue-600 to-indigo-600 theme-green:from-green-600 theme-green:to-emerald-600 text-white hover:from-blue-500 hover:to-indigo-500 theme-green:hover:from-green-500 theme-green:hover:to-emerald-500 px-6 py-2.5 text-sm font-semibold rounded-xl shadow-xl transition-all duration-300 hover:scale-105">
           <span className="flex items-center gap-2">
-            Let's Connect
+            Tell me about it
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
           </span>
         </Button>

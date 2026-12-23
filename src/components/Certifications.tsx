@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, type Variants } from "motion/react";
+import { motion, type Variants } from "@/lib/motion";
 import { ExternalLink, BadgeCheck, ArrowRight } from "lucide-react";
 import { certifications } from "@/data/certifications";
 import csharpCornerLogo from "@/assets/certifications/csharpcorner.png";
@@ -41,6 +41,8 @@ interface CertificationsProps {
    * page); the homepage passes a small limit plus a link to see the rest.
    */
   limit?: number;
+  /** Drop the heading and use one column, for use inside a section that has its own heading. */
+  embedded?: boolean;
 }
 
 /**
@@ -53,7 +55,7 @@ interface CertificationsProps {
  * border that lights up on hover/focus — a distinct, credential-plate look
  * rather than the blue/green accent borders used by the rest of the site.
  */
-export const Certifications: React.FC<CertificationsProps> = ({ limit }) => {
+export const Certifications: React.FC<CertificationsProps> = ({ limit, embedded = false }) => {
   const isCapped = limit !== undefined && limit < certifications.length;
   const visible = isCapped
     ? [...certifications]
@@ -62,46 +64,48 @@ export const Certifications: React.FC<CertificationsProps> = ({ limit }) => {
     : certifications;
 
   return (
-    <section className="pt-4 md:pt-10 mb-8 md:mb-16">
-      <motion.div
-        variants={stagger(0.05)}
-        initial="hidden"
-        whileInView="show"
-        viewport={VIEWPORT}
-        className="flex items-center justify-between flex-wrap gap-2 mb-6 md:mb-8"
-      >
-        <motion.h2
-          variants={fadeUp}
-          className="text-2xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:dark:from-green-400 theme-green:via-emerald-600 theme-green:dark:via-emerald-400 theme-green:to-teal-600 theme-green:dark:to-teal-400 bg-clip-text text-transparent"
+    <section className={embedded ? undefined : "pt-4 md:pt-10 mb-8 md:mb-16"}>
+      {!embedded && (
+        <motion.div
+          variants={stagger(0.05)}
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT}
+          className="flex items-center justify-between flex-wrap gap-2 mb-6 md:mb-8"
         >
-          Certifications &amp; Achievements
-        </motion.h2>
-        {isCapped ? (
-          <motion.div variants={fadeUp}>
-            <Link
-              to="/about/"
-              className="group inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600 hover:gap-1.5 transition-all"
-            >
-              View all {certifications.length} certifications
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </motion.div>
-        ) : (
-          <motion.span
+          <motion.h2
             variants={fadeUp}
-            className="font-mono text-xs text-gray-500 dark:text-gray-400 tracking-wide"
+            className="text-2xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:dark:from-green-400 theme-green:via-emerald-600 theme-green:dark:via-emerald-400 theme-green:to-teal-600 theme-green:dark:to-teal-400 bg-clip-text text-transparent"
           >
-            {certifications.length} verified credentials
-          </motion.span>
-        )}
-      </motion.div>
+            Certifications &amp; Achievements
+          </motion.h2>
+          {isCapped ? (
+            <motion.div variants={fadeUp}>
+              <Link
+                to="/about/"
+                className="group inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600 hover:gap-1.5 transition-all"
+              >
+                View all {certifications.length} certifications
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </motion.div>
+          ) : (
+            <motion.span
+              variants={fadeUp}
+              className="font-mono text-xs text-gray-500 dark:text-gray-400 tracking-wide"
+            >
+              {certifications.length} verified credentials
+            </motion.span>
+          )}
+        </motion.div>
+      )}
 
       <motion.div
         variants={stagger(0.06)}
         initial="hidden"
         whileInView="show"
         viewport={VIEWPORT}
-        className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4"
+        className={`grid grid-cols-1 gap-3 ${embedded ? "h-full" : "sm:grid-cols-2 md:gap-4"}`}
       >
         {visible.map((cert) => (
         <motion.a
@@ -141,18 +145,18 @@ export const Certifications: React.FC<CertificationsProps> = ({ limit }) => {
               {cert.issuer} &middot; {cert.date}
             </p>
 
-            <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
+            <div className={`items-center gap-1.5 flex-wrap pt-0.5 ${embedded ? "hidden md:flex" : "flex"}`}>
               <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-900/30 theme-green:bg-green-50 theme-green:dark:bg-green-900/30 text-blue-700 dark:text-blue-300 theme-green:dark:text-green-300 theme-green:text-green-700">
                 {cert.category}
               </span>
-              {cert.credentialId && (
+              {cert.credentialId && !embedded && (
                 <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-md border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tracking-tight">
                   ID {cert.credentialId}
                 </span>
               )}
             </div>
 
-            <span className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600 group-hover:gap-1.5 group-hover:drop-shadow-[0_0_6px_rgba(37,99,235,0.55)] transition-all">
+            <span className={`${embedded ? "hidden md:inline-flex" : "inline-flex"} items-center gap-1 pt-1 text-xs font-semibold text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600 group-hover:gap-1.5 group-hover:drop-shadow-[0_0_6px_rgba(37,99,235,0.55)] transition-all`}>
               Verify
               <ExternalLink className="w-3.5 h-3.5" />
             </span>

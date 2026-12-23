@@ -72,10 +72,10 @@ const Blog: React.FC = () => {
   const latestPost = blogPosts.find((post) => post.isLatest);
 
   const query = search.trim().toLowerCase();
+  // The latest article has its own section, so the full list leaves it out; a search covers every article.
   const searchedPosts = query
     ? blogPosts.filter(
         (post) =>
-          !post.isLatest &&
           [post.title, post.excerpt, ...post.tags].some((field) =>
             field.toLowerCase().includes(query)
           )
@@ -127,7 +127,8 @@ const Blog: React.FC = () => {
         <div className="pt-14 md:pt-20 pb-10">
           <div className="max-w-6xl mx-auto px-2 sm:px-6 lg:px-8">
             {pageHeader}
-            <div className="text-center py-20">
+            {/* Full height keeps the footer off screen, so it does not jump when posts arrive. */}
+            <div className="min-h-screen text-center py-20">
               <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 theme-green:border-green-600"></div>
               <p className="mt-4 text-gray-600 dark:text-gray-400">Loading blog posts...</p>
             </div>
@@ -198,7 +199,7 @@ const Blog: React.FC = () => {
             </h2>
             <Card className="group overflow-hidden hover:shadow-2xl transition-all duration-500 relative">
               <div className="absolute top-4 right-4 z-10">
-                <Badge className="bg-red-500 text-white shadow-lg">
+                <Badge className="bg-red-700 text-white shadow-lg">
                   Latest
                 </Badge>
               </div>
@@ -208,7 +209,8 @@ const Blog: React.FC = () => {
                   <img
                     src={latestPost.image}
                     alt={latestPost.title}
-                    loading="lazy"
+                    // Anonymous request, so Medium sets no cookies.
+                    crossOrigin="anonymous"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 rounded-t-xl md:rounded-l-xl md:rounded-t-none"
                   />
                   <div className="absolute inset-0 border-4 border-transparent group-hover:border-t-red-500 group-hover:border-l-red-500 transition-colors duration-300" />
@@ -311,6 +313,7 @@ const Blog: React.FC = () => {
                     <img
                       src={post.image}
                       alt={post.title}
+                      crossOrigin="anonymous"
                       loading="lazy"
                       className="w-full h-40 md:h-48 object-cover transition-transform duration-500 group-hover:scale-105 rounded-t-xl"
                     />

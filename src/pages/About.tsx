@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { motion, useInView, useReducedMotion, type Variants } from "motion/react";
+import { motion, useInView, useReducedMotion, type Variants } from "@/lib/motion";
 import {
   MapPin,
   Trophy,
@@ -18,7 +18,8 @@ import { Certifications } from "@/components/Certifications";
 import { TechnicalExpertise } from "@/components/TechnicalExpertise";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import ElanPortrait from "@/assets/elan-portrait-transparent.png";
+import { hasPrerenderedContent } from "@/utils/prerendered";
+import ElanPortrait from "@/assets/elan-portrait-transparent.webp";
 
 const VIEWPORT = { once: true, margin: "-80px" };
 
@@ -36,6 +37,7 @@ const stagger = (staggerChildren: number): Variants => ({
 
 const About = () => {
   const prefersReducedMotion = useReducedMotion();
+  const [skipIntro] = useState(() => prefersReducedMotion || hasPrerenderedContent());
   const [isMobile, setIsMobile] = useState(() => typeof window !== "undefined" && window.innerWidth < 768);
   const yearsOfExperience = calculateYearsOfExperience();
 
@@ -153,7 +155,7 @@ const About = () => {
       <div className="container mx-auto px-4 pt-8 pb-4 md:py-12">
         {/* About Me — pitch + resume CTA on the left, key metrics on the right */}
         <motion.section
-          initial="hidden"
+          initial={skipIntro ? false : "hidden"}
           animate="show"
           variants={stagger(0.1)}
           className="mb-6 md:mb-12"
@@ -261,7 +263,7 @@ const About = () => {
                 variants={fadeUp}
                 className="relative isolate flex h-[360px] md:h-[460px] items-end pt-10 justify-center overflow-hidden rounded-2xl border border-indigo-100 dark:border-slate-800 bg-gradient-to-b from-indigo-50 via-white to-indigo-100 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 theme-green:dark:to-emerald-950 theme-green:from-emerald-50 theme-green:to-emerald-100 shadow-lg shadow-indigo-100/50"
               >
-                <img src={ElanPortrait} alt="Portrait of Elanchezhiyan in a dark suit" className="absolute inset-0 h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_62%,rgba(0,0,0,0.5)_82%,transparent_100%)]" decoding="async" />
+                <img src={ElanPortrait} alt="Portrait of Elanchezhiyan in a dark suit" width={724} height={965} className="absolute inset-0 h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_62%,rgba(0,0,0,0.5)_82%,transparent_100%)]" decoding="async" />
                                 <div className="absolute left-3 bottom-3 z-10 rounded-full border border-white/60 dark:border-white/10 bg-white/70 dark:bg-slate-800/70 backdrop-blur px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
                   Team Lead | Full Stack .NET Developer
                 </div>

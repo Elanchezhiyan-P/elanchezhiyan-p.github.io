@@ -33,8 +33,8 @@ const FloatingSocialSidebar = lazy(() =>
 const FloatingChatbot = lazy(() =>
   import("./FloatingChatbot").then((m) => ({ default: m.FloatingChatbot })),
 );
-const FloatingWhatsApp = lazy(() =>
-  import("./FloatingWhatsApp").then((m) => ({ default: m.FloatingWhatsApp })),
+const WhatsAppLink = lazy(() =>
+  import("./WhatsAppLink").then((m) => ({ default: m.WhatsAppLink })),
 );
 const ParticleBackground = lazy(() =>
   import("./ParticleBackground").then((m) => ({ default: m.ParticleBackground })),
@@ -304,7 +304,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       )}
 
       {/* Footer */}
-      <footer className={`bg-gray-900 dark:bg-black/95 backdrop-blur-sm text-gray-300 ${isCompactNav ? 'py-4 pb-44' : 'py-6 md:py-8'} mt-2`}>
+      <footer className={`bg-gray-900 dark:bg-black/95 backdrop-blur-sm text-gray-300 ${isCompactNav ? 'py-4 pb-28' : 'py-6 md:py-8'} mt-2`}>
         <div className={`container mx-auto px-4 md:px-6 ${isMobile ? 'space-y-3' : 'grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6'}`}>
           {isMobile ? (
             <>
@@ -375,7 +375,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               <NewsletterSignup variant="footer" />
               <div>
                 <h4 className="font-semibold mb-2 md:mb-3 text-xs md:text-sm">Get In Touch</h4>
-                <p className="text-xs md:text-sm mb-1.5">Ready to build something amazing together?</p>
+                <p className="text-xs md:text-sm mb-1.5">Have a .NET or Azure system to build or fix?</p>
                 <Link
                   to="/contact/"
                   className="inline-block mt-1.5 md:mt-2 px-3 md:px-4 py-1 md:py-1.5 bg-blue-700 hover:bg-blue-800 theme-green:bg-green-700 theme-green:hover:bg-green-800 text-white rounded-lg transition-colors text-xs md:text-sm font-semibold"
@@ -387,6 +387,18 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           )}
         </div>
 
+        {/* On phones and tablets these sit here rather than floating over the page. */}
+        {isCompactNav && (
+          <div className="mt-4 flex min-h-11 flex-wrap items-center justify-center gap-3 px-4">
+            {idle && (
+              <Suspense fallback={null}>
+                <WhatsAppLink />
+                <FloatingChatbot isMobile />
+              </Suspense>
+            )}
+          </div>
+        )}
+
         <div className={`${isMobile ? 'mt-3 pt-3' : 'mt-4 md:mt-6 pt-3 md:pt-4'} border-t border-gray-800 text-center text-xs md:text-sm text-gray-400 select-none`}>
           &copy; {new Date().getFullYear()} Elanchezhiyan P. All rights
           reserved.
@@ -394,12 +406,11 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       </footer>
 
       {/* Floating Components */}
-      {idle && (
+      {idle && !isCompactNav && (
         <Suspense fallback={null}>
-          {!isCompactNav && <FloatingSocialSidebar />}
-          <FloatingChatbot isMobile={isCompactNav} />
-          {isCompactNav && <FloatingWhatsApp isMobile={isCompactNav} />}
-                  </Suspense>
+          <FloatingSocialSidebar />
+          <FloatingChatbot />
+        </Suspense>
       )}
 
       {/* Theme Settings Panel */}

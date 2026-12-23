@@ -1,5 +1,7 @@
 import React, { useState, useCallback, useEffect, useRef, lazy, Suspense } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "@/lib/motion";
+import { hasPrerenderedContent } from "@/utils/prerendered";
+import { onFirstInteractionOrDelay } from "@/utils/idle";
 import {
   ArrowUpRight,
   Briefcase,
@@ -37,7 +39,7 @@ import { trackContactFormSubmit, trackBookCall } from "@/utils/analytics";
 import { getAttribution } from "@/utils/attribution";
 import { EXPERTISE_DOMAINS } from "@/data/technicalExpertise";
 import { fadeUp, stagger } from "@/components/homeMotion";
-import AvatarImage from "@/assets/elan-avatar-lit.webp";
+import AvatarImage from "@/assets/elan-avatar-lit-320.webp";
 
 const LocationMap = lazy(() => import("@/components/LocationMap"));
 
@@ -88,8 +90,8 @@ const Stamp: React.FC<{ animate: boolean }> = ({ animate }) => (
             <img
               src={AvatarImage}
               alt=""
-              width={695}
-              height={1000}
+              width={320}
+              height={460}
               className="absolute left-1/2 top-3 w-[8.5rem] max-w-none -translate-x-1/2"
             />
             <span className="absolute inset-x-0 bottom-0 bg-indigo-950/80 py-1 text-center font-mono text-[9px] font-semibold text-white theme-green:bg-emerald-950/80">
@@ -181,6 +183,7 @@ const FAQS = [
 
 const Contact = () => {
   const prefersReducedMotion = useReducedMotion();
+  const [skipIntro] = useState(() => prefersReducedMotion || hasPrerenderedContent());
   const formMountTime = useRef(Date.now());
   const [searchParams] = useSearchParams();
   const requestedOffer = offers.find((o) => o.id === searchParams.get("offer"));
@@ -196,6 +199,10 @@ const Contact = () => {
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const turnstileRef = useRef<TurnstileInstance>();
+  // The spam check downloads about 850 KB, so it waits until the visitor starts
+  // using the page; it is ready well before a message can be written.
+  const [loadTurnstile, setLoadTurnstile] = useState(false);
+  useEffect(() => onFirstInteractionOrDelay(() => setLoadTurnstile(true), 10000), []);
   const { toast } = useToast();
 
   const handleChange = (
@@ -506,7 +513,7 @@ const Contact = () => {
 
       <div className="container mx-auto max-w-6xl px-4 py-8 md:py-14">
         <motion.header
-          initial={prefersReducedMotion ? false : "hidden"}
+          initial={skipIntro ? false : "hidden"}
           animate="show"
           variants={stagger(0.08)}
           className="mb-8 flex flex-col gap-5 md:mb-10 lg:flex-row lg:items-end lg:justify-between"
@@ -538,7 +545,7 @@ const Contact = () => {
         <motion.form
           onSubmit={handleSubmit}
           aria-label="Send a message"
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 24, rotate: -1 }}
+          initial={skipIntro ? false : { opacity: 0, y: 24, rotate: -1 }}
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="airmail-edge relative rounded-2xl p-2.5 shadow-xl shadow-slate-900/10 md:p-3.5"
@@ -669,27 +676,29 @@ const Contact = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Turnstile
-                    ref={turnstileRef}
-                    siteKey="0x4AAAAAACewOzRpVzmZoHfo"
-                    options={{ appearance: "interaction-only" }}
-                    onSuccess={(token) => {
-                      setTurnstileToken(token);
-                      setFormError(null);
-                    }}
-                    onExpire={() => {
-                      setTurnstileToken(null);
-                      setFormError(
-                        "Verification expired. Please complete the verification again.",
-                      );
-                    }}
-                    onError={() => {
-                      setTurnstileToken(null);
-                      setFormError(
-                        "Verification failed. Please refresh the page and try again.",
-                      );
-                    }}
-                  />
+                  {loadTurnstile && (
+                    <Turnstile
+                      ref={turnstileRef}
+                      siteKey="0x4AAAAAACewOzRpVzmZoHfo"
+                      options={{ appearance: "interaction-only" }}
+                      onSuccess={(token) => {
+                        setTurnstileToken(token);
+                        setFormError(null);
+                      }}
+                      onExpire={() => {
+                        setTurnstileToken(null);
+                        setFormError(
+                          "Verification expired. Please complete the verification again.",
+                        );
+                      }}
+                      onError={() => {
+                        setTurnstileToken(null);
+                        setFormError(
+                          "Verification failed. Please refresh the page and try again.",
+                        );
+                      }}
+                    />
+                  )}
                   {formError && (
                     <p role="alert" className="text-sm text-red-700 dark:text-red-400">
                       {formError}

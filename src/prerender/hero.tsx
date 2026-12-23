@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
-import { MotionConfig } from "motion/react";
+import { MotionConfig } from "@/lib/motion";
 import { HomeHero } from "@/components/HomeHero";
 import { calculateYearsOfExperience } from "@/utils/dateUtils";
 
@@ -30,7 +30,6 @@ export const renderHomeShell = (): string =>
             <div className="space-y">
               <HomeHero
                 yearsOfExperience={calculateYearsOfExperience()}
-                prefersReducedMotion={false}
                 prerender
               />
             </div>

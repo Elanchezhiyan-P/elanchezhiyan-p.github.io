@@ -126,7 +126,8 @@ export function PhoneCarousel({
                     "h-full w-full object-cover",
                     variant === "tablet" && "object-top",
                   )}
-                  loading="lazy"
+                  // The first image is on screen at load; the rest can wait.
+                  loading={index === 0 ? "eager" : "lazy"}
                   draggable={false}
                 />
               </span>
@@ -145,20 +146,26 @@ export function PhoneCarousel({
           <ChevronLeft className="h-4 w-4" />
         </button>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center">
           {images.map((_, index) => (
             <button
               key={index}
               type="button"
               aria-label={`Go to slide ${index + 1}`}
               onClick={() => goTo(index)}
-              className={cn(
-                "h-1.5 rounded-full transition-all",
-                index === activeIndex
-                  ? "w-6 bg-foreground"
-                  : "w-1.5 bg-muted-foreground/40",
-              )}
-            />
+              // The button is the 24px tap target; the dot is drawn inside it.
+              className="flex h-6 min-w-6 items-center justify-center"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "h-1.5 rounded-full transition-all",
+                  index === activeIndex
+                    ? "w-6 bg-foreground"
+                    : "w-1.5 bg-muted-foreground/40",
+                )}
+              />
+            </button>
           ))}
         </div>
 

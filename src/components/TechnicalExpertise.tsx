@@ -1,5 +1,5 @@
 import React, { useId, useRef, useState } from "react";
-import { motion, type Variants } from "motion/react";
+import { motion, type Variants } from "@/lib/motion";
 import {
   Cloud,
   Server,

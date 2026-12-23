@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
-import { MotionConfig } from "motion/react";
+import { MotionConfig } from "@/lib/motion";
 import { JsonLd } from "@/components/JsonLd";
 import About from "@/pages/About";
 import Blog from "@/pages/Blog";
@@ -32,7 +32,7 @@ export const renderPageShell = (path: string): string | null => {
     <HelmetProvider context={{}}>
       <StaticRouter location={`${path}/`}>
         <MotionConfig reducedMotion="user">
-          <div className="min-h-screen bg-gradient-to-b from-slate-50 to-blue-50/70 dark:from-slate-900 dark:to-slate-950 theme-green:from-green-50 theme-green:to-emerald-50/70 theme-green:dark:from-green-950 theme-green:dark:to-slate-950">
+          <div id="page-shell" className="min-h-screen bg-gradient-to-b from-slate-50 to-blue-50/70 dark:from-slate-900 dark:to-slate-950 theme-green:from-green-50 theme-green:to-emerald-50/70 theme-green:dark:from-green-950 theme-green:dark:to-slate-950">
             <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-gray-200/50 bg-white/85 dark:border-gray-700/50 dark:bg-black/85 md:sticky md:h-[69px] md:bg-white/80 dark:md:bg-black/80">
               <div className="container mx-auto flex h-full items-center px-6">
                 <span className="text-base font-bold tracking-wide text-blue-700 dark:text-white theme-green:text-green-700 md:text-2xl md:font-extrabold">

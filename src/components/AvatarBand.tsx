@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "@/lib/motion";
 import { ArrowRight, Check } from "lucide-react";
 import { fadeUp, stagger } from "./homeMotion";
 import AvatarImage from "@/assets/elan-avatar-lit.webp";

@@ -1,10 +1,12 @@
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import { X, Mail } from "lucide-react";
-import ChatbotAvatar from "@/assets/chatbot-seated.png";
+import ChatbotAvatar from "@/assets/chatbot-seated.webp";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
 interface FloatingChatbotProps {
+  /** On phones and tablets the button sits in the footer, so it never covers content. */
   isMobile?: boolean;
 }
 
@@ -16,27 +18,37 @@ export const FloatingChatbot: React.FC<FloatingChatbotProps> = ({
   return (
     <>
       {/* Chatbot Button */}
-      <Button
-        className={`fixed z-50 transition-transform duration-300 hover:scale-105 ${isOpen ? "w-14 h-14 rounded-full bg-blue-600 text-white hover:bg-blue-700 theme-green:bg-green-600 theme-green:hover:bg-green-700 shadow-lg hover:shadow-xl" : "w-12 h-12 min-[1200px]:w-24 min-[1200px]:h-24 p-0 rounded-none bg-transparent hover:bg-transparent shadow-none hover:shadow-none"} ${
-          isMobile ? "bottom-[6rem] right-2" : "bottom-6 right-6"
-        }`}
-        onClick={() => setIsOpen(!isOpen)}
-      aria-label={isOpen ? "Close chat" : "Open chat"}
-      >
-        {isOpen ? (
-          <X className="w-6 h-6" />
-        ) : (
-          <img src={ChatbotAvatar} alt="" className="w-full h-full object-contain motion-safe:animate-float" />
-        )}
-      </Button>
+      {isMobile ? (
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <img src={ChatbotAvatar} alt="" className="h-8 w-8 object-contain" />
+          Open chat
+        </button>
+      ) : (
+        <Button
+          className={`fixed bottom-6 right-6 z-50 transition-transform duration-300 hover:scale-105 ${isOpen ? "w-14 h-14 rounded-full bg-blue-600 text-white hover:bg-blue-700 theme-green:bg-green-600 theme-green:hover:bg-green-700 shadow-lg hover:shadow-xl" : "w-12 h-12 min-[1200px]:w-24 min-[1200px]:h-24 p-0 rounded-none bg-transparent hover:bg-transparent shadow-none hover:shadow-none"}`}
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close chat" : "Open chat"}
+        >
+          {isOpen ? (
+            <X className="w-6 h-6" />
+          ) : (
+            <img src={ChatbotAvatar} alt="" className="w-full h-full object-contain motion-safe:animate-float" />
+          )}
+        </Button>
+      )}
 
-      {/* Chatbot Popup */}
-      {isOpen && (
+      {/* Chatbot Popup: rendered in the body, because the footer's blur would otherwise contain it. */}
+      {isOpen && createPortal(
         <div
           className={`fixed z-50 w-[17rem] min-[1200px]:w-80 max-w-[calc(100vw-2rem)] rounded-2xl shadow-2xl animate-fade-in bg-white/80 dark:bg-gray-900/80 backdrop-blur border border-blue-100 theme-green:border-green-100 dark:border-gray-800 flex flex-col overflow-hidden ${
-            isMobile ? "bottom-[10rem] right-6" : "bottom-24 right-6"
+            isMobile ? "bottom-[6.5rem] right-4 text-left" : "bottom-24 right-6"
           }`}
-          style={{ minHeight: isMobile ? 0 : "340px", maxHeight: isMobile ? "min(380px, calc(100dvh - 11rem))" : undefined }}
+          style={{ minHeight: isMobile ? 0 : "340px", maxHeight: isMobile ? "min(380px, calc(100dvh - 12rem))" : undefined }}
         >
           {/* Header */}
           <div className="flex items-center gap-3 px-5 pt-5 pb-3 bg-gradient-to-r from-blue-600 to-blue-500 theme-green:from-green-600 theme-green:to-green-500 text-white">
@@ -117,7 +129,8 @@ export const FloatingChatbot: React.FC<FloatingChatbotProps> = ({
               Close
             </Button>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

@@ -1,4 +1,4 @@
-import type { Variants } from "motion/react";
+import type { Variants } from "@/lib/motion";
 
 /* Motion primitives shared by the home page and its pre-rendered hero.
  * Every variant animates transform and opacity only, so reveals stay on the

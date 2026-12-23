@@ -8,6 +8,7 @@
 // readable without JavaScript. The home page also gets its first screen rendered to static HTML inside #root
 // (src/prerender/hero.tsx), so the hero text paints before any JavaScript runs.
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, extname, join } from "node:path";
 import { createServer } from "vite";
 
@@ -15,7 +16,22 @@ const dist = "dist";
 const { base, routes } = JSON.parse(
   readFileSync("scripts/seo-routes.json", "utf8"),
 );
-const template = readFileSync(join(dist, "index.html"), "utf8");
+// The stylesheet and theme script go inside each page, so the first response is
+// enough to paint: no extra round trip for render-blocking files.
+// Browsers hash inline scripts with LF line endings, whatever the file uses.
+const themeScript = readFileSync(join(dist, "theme-init.js"), "utf8").replace(/\r\n/g, "\n");
+const inlineBlockingFiles = (html) => {
+  const swap = (pattern, build) => {
+    if (!pattern.test(html)) throw new Error(`Nothing to inline for ${pattern}`);
+    html = html.replace(pattern, (_, file) => build(file));
+  };
+  swap(/<link rel="stylesheet"[^>]*href="\/(assets\/[^"]+\.css)"[^>]*>/, (file) =>
+    `<style>${readFileSync(join(dist, file), "utf8")}</style>`,
+  );
+  swap(/<script src="\/theme-init\.js"><\/script>/, () => `<script>${themeScript}</script>`);
+  return html;
+};
+const template = inlineBlockingFiles(readFileSync(join(dist, "index.html"), "utf8"));
 const esc = (s) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -40,12 +56,15 @@ const vite = await createServer({
   mode: "production",
   appType: "custom",
   logLevel: "error",
+  // Its own cache: sharing the default one breaks a dev server that is running
+  // during the build (blank pages, "Outdated Optimize Dep").
+  cacheDir: "node_modules/.vite-prerender",
   server: { middlewareMode: true },
   // CommonJS package with named imports: let Vite process it.
   ssr: { noExternal: ["react-helmet-async"] },
 });
 const { renderHomeShell } = await vite.ssrLoadModule("/src/prerender/hero.tsx");
-const homeShell = renderHomeShell();
+const homeShell = withBuiltAssets(renderHomeShell(), "/");
 const { renderPageShell, renderJsonLd } = await vite.ssrLoadModule("/src/prerender/page.tsx");
 const shells = {};
 const jsonLd = {};
@@ -54,6 +73,31 @@ for (const path of Object.keys(routes)) {
   jsonLd[path] = renderJsonLd(path);
 }
 await vite.close();
+
+// What each page needs for its first screen. Home keeps the font preloads from
+// index.html; every other page swaps them for the fonts its own heading uses.
+const preloadFont = (file) =>
+  `<link rel="preload" href="/fonts/${file}.woff2" as="font" type="font/woff2" crossorigin>`;
+const interOnly = [preloadFont("inter-latin-var")];
+const interAndPlex = [...interOnly, preloadFont("ibm-plex-sans-600")];
+const fontPreloads = { "/testimonials": interAndPlex, "/contact": interAndPlex };
+const extraHints = {
+  "/blog": [
+    '<link rel="preconnect" href="https://api.rss2json.com" crossorigin>',
+    '<link rel="preconnect" href="https://miro.medium.com" crossorigin>',
+  ],
+};
+const withResourceHints = (html, path) => {
+  if (path !== "/") {
+    html = html.replace(/\s*<link rel="preload"[^>]*as="font"[^>]*>/g, "");
+  }
+  const hints = [
+    ...(path === "/" ? [] : (fontPreloads[path] ?? interOnly)),
+    ...(extraHints[path] ?? []),
+  ];
+  if (!hints.length) return html;
+  return html.replace("</title>", () => `</title>\n    ${hints.join("\n    ")}`);
+};
 
 const render = (path, { title, description }, { noindex = false } = {}) => {
   // GitHub Pages serves each route as <route>/index.html and 301-redirects the
@@ -81,7 +125,7 @@ const render = (path, { title, description }, { noindex = false } = {}) => {
     if (!html.includes("<div id=\"root\"></div>")) throw new Error("#root not found in template");
     html = html.replace("<div id=\"root\"></div>", () => `<div id="root">${shells[path]}</div>`);
   }
-  return html;
+  return withResourceHints(html, path);
 };
 
 for (const [path, meta] of Object.entries(routes)) {
@@ -97,6 +141,13 @@ writeFileSync(
     { title: "404 - Page Not Found | Elanchezhiyan P", description: "" },
     { noindex: true },
   ),
+);
+// Allow exactly that inline script in the Content-Security-Policy.
+const headersPath = join(dist, "_headers");
+const themeHash = createHash("sha256").update(themeScript).digest("base64");
+writeFileSync(
+  headersPath,
+  readFileSync(headersPath, "utf8").replace("script-src 'self'", `script-src 'self' 'sha256-${themeHash}'`),
 );
 rmSync(join(dist, ".vite"), { recursive: true });
 console.log(`✓ Prerendered ${Object.keys(routes).length} routes + 404.html`);

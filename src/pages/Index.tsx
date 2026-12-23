@@ -1,61 +1,29 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { motion, MotionConfig, useReducedMotion } from "@/lib/motion";
 import {
-  motion,
-  MotionConfig,
-  useReducedMotion,
-  type Variants,
-} from "motion/react";
-import {
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Github,
   ExternalLink,
-  Database,
-  Shield,
-  Rocket,
-  CheckCircle2,
-  Star,
-  TrendingUp,
+  Github,
 } from "lucide-react";
 import { HomeHero } from "@/components/HomeHero";
 import { SPRING, fadeUp, pressable, stagger } from "@/components/homeMotion";
+import { TechExplorer } from "@/components/TechExplorer";
 import { RecognitionSection } from "@/components/RecognitionSection";
 import { BuildCTA } from "@/components/BuildCTA";
 import { TestimonialsPreview } from "@/components/TestimonialsPreview";
 import { Certifications } from "@/components/Certifications";
 import { calculateYearsOfExperience } from "@/utils/dateUtils";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { trackProjectView, trackCertificationClick } from "@/utils/analytics";
 import projectsData from "@/data/projects.json";
 
 import SeahorseImage from "@/assets/project/Seahorse.webp";
-import MpsImage from "@/assets/project/MPS.webp";
-import QueryBuilderImage from "@/assets/project/Querybuilder.webp";
-import IcsImage from "@/assets/project/ICS.webp";
-import ScoutImage from "@/assets/project/Scout.webp";
-import IOSBackupToolImage from "@/assets/project/Scout-iOS.webp";
-import Qliq1sImage from "@/assets/project/Qliq1s.webp";
-import ExpertConnectImage from "@/assets/project/expertconnectlegal.webp";
-import AnjaneyasAssociatesImage from "@/assets/project/anjaneyas-associates.webp";
-import KuralInsightsImage from "@/assets/project/kural-insights.webp";
-import GitHubUserSearchImage from "@/assets/project/github-user-search.webp";
-import WorldCountryExplorerImage from "@/assets/project/WorldCountryExplorer.webp";
-import TamilSongDownloaderImage from "@/assets/project/tamilsongdownloader.webp";
-import BlogSubscriptionImage from "@/assets/project/BlogSubscriptionSystem.webp";
-import SSOIntegrationImage from "@/assets/project/SSOIntegration.webp";
-import NetimobiledeviceImage from "@/assets/project/Netimobiledevice.webp";
+import ScantronImage from "@/assets/project/Scantron.webp";
 import HeicJpegToolkitImage from "@/assets/project/HeicJpegToolkit.webp";
-import ArcticCodeImage from "@/assets/project/arctic-code.webp";
 import TeleMedixImage from "@/assets/project/telemedix.webp";
-import MathKangarooImage from "@/assets/project/Mathkangaroo.webp";
 import MathKangarooTeamImage from "@/assets/project/Mathkangaroo-Team.webp";
-import InvoicePilotImage from "@/assets/project/invoice-pdf-image.webp";
-import GoHighLevelImage from "@/assets/project/GoHighLevelImage.webp";
-import ClinicalDischargePdfImage from "@/assets/project/ClinicalDischargePdf.webp";
-import PythonPackageVisualizerImage from "@/assets/project/python-package-visualizer.webp";
-import SmartFinanceSystemImage from "@/assets/project/SmartFinanceSystem.webp";
 
 /* --------------------------------------------------------------------------
  * Motion primitives
@@ -85,44 +53,59 @@ const reveal = (staggerChildren = 0.1) => ({
   viewport: VIEWPORT,
 });
 
+const SECTION = "container mx-auto px-4 py-6 md:py-12";
+const HEADING =
+  "font-plex text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl";
+const TEXT_LINK =
+  "group inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300";
+
+/**
+ * Projects shown on the home page, each led by a result taken from that
+ * project's own entry in projects.json.
+ */
+const HIGHLIGHTS = [
+  {
+    id: "scantron",
+    image: ScantronImage,
+    result: "10K+ assessments a month, with reports ready in under 15 minutes",
+  },
+  {
+    id: "telemedix",
+    image: TeleMedixImage,
+    result: "AI decision support across 19 clinical domains",
+  },
+  {
+    id: "seahorse-analytics",
+    image: SeahorseImage,
+    result: "Live charts streamed from lab analyzers",
+  },
+  {
+    id: "math-kangaroo-team",
+    image: MathKangarooTeamImage,
+    result: "Scanned answer sheets scored by AI, with checks on every result",
+  },
+  {
+    id: "HeicJpegToolkit",
+    image: HeicJpegToolkitImage,
+    result: "1.4K+ downloads on NuGet",
+  },
+];
+const featuredProjects = HIGHLIGHTS.flatMap((highlight) => {
+  const project = projectsData.find((p) => p.id === highlight.id && !p.hidden);
+  return project ? [{ ...project, ...highlight }] : [];
+});
+
+const PROOF = [
+  { value: "About 30% faster", detail: "API response times, on services handling 50K+ requests a day" },
+  { value: "2 hours to 15 minutes", detail: "Less than 15 minutes to prepare a Scantron report, down from about 2 hours" },
+  { value: "One secure sign-in", detail: "Single sign-on for Class Climate Parity with SAML 2.0, OpenID Connect and Microsoft Entra ID" },
+];
+
 const Index = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
-  const [selectedTech, setSelectedTech] = useState<number | null>(null);
-  const isMobile = useIsMobile();
   const prefersReducedMotion = useReducedMotion();
-
-  const featuredProjects = projectsData.filter((project) => project.featured);
   const yearsOfExperience = calculateYearsOfExperience();
-
-  const imageMap = {
-    "seahorse-analytics": SeahorseImage,
-    "mps-finance": MpsImage,
-    "query-builder": QueryBuilderImage,
-    ics: IcsImage,
-    remotecom: ScoutImage,
-    "ios-backup-tool": IOSBackupToolImage,
-    qliq1s: Qliq1sImage,
-    "expert-connect-legal": ExpertConnectImage,
-    "anjaneyas-associates": AnjaneyasAssociatesImage,
-    "kural-insights": KuralInsightsImage,
-    "gitHub-user-search": GitHubUserSearchImage,
-    "world-country-explorer": WorldCountryExplorerImage,
-    "tamil-song-downloader": TamilSongDownloaderImage,
-    "blog-subscription-system": BlogSubscriptionImage,
-    SSOIntegrationSolution: SSOIntegrationImage,
-    Netimobiledevice: NetimobiledeviceImage,
-    HeicJpegToolkit: HeicJpegToolkitImage,
-    ArcticCodeVaultContributor: ArcticCodeImage,
-    telemedix: TeleMedixImage,
-    "invoice-pilot": InvoicePilotImage,
-    "math-kangaroo": MathKangarooImage,
-    "math-kangaroo-team": MathKangarooTeamImage,
-    ghl: GoHighLevelImage,
-    "clinical-discharge-pdf-engine": ClinicalDischargePdfImage,
-    "smart-finance-system": SmartFinanceSystemImage,
-    "python-package-visualizer": PythonPackageVisualizerImage,
-  };
 
   useEffect(() => {
     // WCAG 2.2.2 — don't auto-advance for visitors who asked for reduced
@@ -133,7 +116,7 @@ const Index = () => {
       }, 4000);
       return () => clearInterval(interval);
     }
-  }, [isHovered, featuredProjects.length, prefersReducedMotion]);
+  }, [isHovered, prefersReducedMotion]);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % featuredProjects.length);
@@ -170,158 +153,43 @@ const Index = () => {
           <link rel="canonical" href="https://codebyelan.in/" />
         </Helmet>
 
-        <HomeHero
-          yearsOfExperience={yearsOfExperience}
-          prefersReducedMotion={!!prefersReducedMotion}
-        />
+        <HomeHero yearsOfExperience={yearsOfExperience} />
 
-        {/* Technologies Showcase */}
-        <motion.section
-          className="container mx-auto px-4 py-4"
-          {...reveal(0.05)}
-        >
-          <motion.div variants={fadeUp} className="text-center mb-4">
-            <h2 className="text-xl md:text-2xl font-bold mb-2 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent">
-              Core Technologies
-            </h2>
-          </motion.div>
-          {(() => {
-            const techs = [
-              { name: ".NET", icon: "💻" },
-              { name: "React", icon: "⚛️" },
-              { name: "Azure", icon: "☁️" },
-              { name: "SQL", icon: "🗄️" },
-              { name: "TypeScript", icon: "📘", shortName: "TS" },
-              { name: "Docker", icon: "🐳" },
-              { name: "Git", icon: "🔀" },
-              { name: "API", icon: "🔌" },
-            ];
-            const arcCenter = (techs.length - 1) / 2;
-            return (
-              <div className="grid grid-cols-4 gap-x-2 gap-y-4 justify-items-center pb-3 px-1 sm:gap-x-4 md:flex md:justify-center md:gap-6">
-                {techs.map((tech, index) => {
-                  const normalized = (index - arcCenter) / arcCenter; // -1..1
-                  // True arc: a parabola across the whole row, not just the
-                  // middle few — center sits highest, edges settle lowest.
-                  // Arc is desktop-only: on mobile the badges sit in a plain grid.
-                  const lift = isMobile ? 0 : 34 * (1 - normalized * normalized);
-                  const rotate = isMobile ? 0 : normalized * 14;
-                  const isSelected = selectedTech === index;
-                  return (
-                    <motion.button
-                      key={index}
-                      type="button"
-                      variants={fadeUp}
-                      whileHover={{ scale: 1.08 }}
-                      whileTap={{ scale: 0.96 }}
-                      onClick={() =>
-                        setSelectedTech((prev) => (prev === index ? null : index))
-                      }
-                      style={{ y: -lift, rotate: isSelected ? 0 : rotate }}
-                      className="group relative flex flex-col items-center gap-1.5 flex-shrink-0 focus:outline-none"
-                      aria-pressed={isSelected}
-                    >
-                      {/* Circling ring — appears only once clicked, "orbits" the badge */}
-                      <span
-                        className={`absolute -inset-1.5 rounded-full border-2 border-dashed transition-opacity duration-300 ${
-                          isSelected
-                            ? "opacity-100 border-blue-500 dark:border-blue-400 theme-green:border-green-500 motion-safe:animate-spin"
-                            : "opacity-0 border-transparent"
-                        }`}
-                        style={{ animationDuration: "4s" }}
-                        aria-hidden="true"
-                      />
-                      <div
-                        className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-full glass border-2 flex items-center justify-center shadow-md transition-all duration-300 ${
-                          isSelected
-                            ? "border-blue-500 dark:border-blue-400 theme-green:border-green-500 shadow-lg shadow-blue-500/20"
-                            : "border-blue-200/50 dark:border-blue-800/50 theme-green:border-green-200/50 theme-green:dark:border-green-800/50 group-hover:border-blue-400 dark:group-hover:border-blue-600 theme-green:group-hover:border-green-400"
-                        }`}
-                      >
-                        <span className="text-2xl sm:text-3xl">{tech.icon}</span>
-                      </div>
-                      <div className="text-[10px] sm:text-xs font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap">
-                        <span className="hidden sm:inline">{tech.name}</span>
-                        <span className="sm:hidden">{tech.shortName || tech.name}</span>
-                      </div>
-                    </motion.button>
-                  );
-                })}
-              </div>
-            );
-          })()}
+        <motion.section className={SECTION} aria-labelledby="tech-heading" {...reveal(0.05)}>
+          <motion.h2 id="tech-heading" variants={fadeUp} className={`${HEADING} mb-5`}>
+            Pick a technology, see the work
+          </motion.h2>
+          <TechExplorer />
         </motion.section>
 
-        {/* Key Achievements */}
-        <motion.section
-          className="container mx-auto px-4 py-4"
-          {...reveal(0.05)}
-        >
-          <div className="grid md:grid-cols-2 gap-3">
-            {[
-              {
-                icon: <TrendingUp className="w-5 h-5" />,
-                title: "Performance Optimized",
-                desc: "API response times improved ~30% at 50K+ daily requests",
-              },
-              {
-                icon: <Shield className="w-5 h-5" />,
-                title: "Secure by Design",
-                desc: "Enterprise-grade security",
-              },
-            ].map((achievement, index) => (
-              <motion.div
-                key={index}
-                variants={fadeUp}
-                {...pressable}
-                className="group glass rounded-xl p-4 border-2 border-blue-200/50 dark:border-blue-800/50 theme-green:border-green-200/50 theme-green:dark:border-green-800/50 hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 theme-green:dark:hover:border-green-600 transition-colors duration-300 hover:shadow-lg"
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="transition-transform duration-300 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:scale-110 w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 theme-green:from-green-500 theme-green:to-emerald-600 flex items-center justify-center text-white shadow-md">
-                    {achievement.icon}
-                  </div>
-                  <h3 className="text-sm font-bold text-gray-900 dark:text-white">
-                    {achievement.title}
-                  </h3>
-                </div>
-                <p className="text-xs text-gray-600 dark:text-gray-400">
-                  {achievement.desc}
-                </p>
+        <motion.section className="container mx-auto px-4" aria-label="Results" {...reveal(0.05)}>
+          <dl className="grid gap-4 border-y border-slate-300 py-5 dark:border-slate-700 md:grid-cols-3 md:gap-10 md:py-9">
+            {PROOF.map(({ value, detail }) => (
+              <motion.div key={value} variants={fadeUp}>
+                <dt className="font-plex text-xl font-bold text-slate-900 dark:text-white md:text-2xl">
+                  {value}
+                </dt>
+                <dd className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {detail}
+                </dd>
               </motion.div>
             ))}
-          </div>
+          </dl>
         </motion.section>
 
-        {/* Featured Projects Carousel */}
-        <motion.section className="container mx-auto px-4 py-4" {...reveal(0.1)}>
-          <div className="text-center mb-4">
-            <motion.div
-              variants={fadeUp}
-              className="inline-block px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/20 theme-green:bg-green-50 theme-green:dark:bg-green-900/20 border border-blue-200 dark:border-blue-800 theme-green:border-green-200 theme-green:dark:border-green-800 mb-2"
-            >
-              <span className="text-xs font-semibold text-blue-700 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300">
-                ⭐ Featured Work
-              </span>
-            </motion.div>
-            <motion.h2
-              variants={fadeUp}
-              className="text-2xl md:text-4xl lg:text-5xl font-bold mb-2 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent"
-            >
-              Featured Projects
-            </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              className="text-sm md:text-base text-gray-600 dark:text-gray-300 font-medium max-w-2xl mx-auto"
-            >
-              Showcasing scalable solutions and innovative architectures
-            </motion.p>
-            <motion.p
-              variants={fadeUp}
-              className="mt-1 font-mono text-[11px] tracking-wide text-gray-400 dark:text-gray-500"
-            >
-              ↔ drag, or use the arrows
-            </motion.p>
-          </div>
+        <motion.section className={SECTION} aria-labelledby="projects-heading" {...reveal(0.1)}>
+          <motion.div
+            variants={fadeUp}
+            className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-1"
+          >
+            <h2 id="projects-heading" className={HEADING}>
+              Projects and what they achieved
+            </h2>
+            <Link to="/projects/" className={TEXT_LINK}>
+              See all projects
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </motion.div>
 
           <motion.div variants={fadeUp} className="relative">
             <div
@@ -363,26 +231,33 @@ const Index = () => {
                     // (aria-hidden alone leaves them focusable, which axe flags).
                     {...(!isCurrent ? ({ inert: "" } as Record<string, string>) : {})}
                   >
-                    <div className="group grid md:grid-cols-2 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm hover:shadow-xl transition-shadow duration-500">
-                      {/* Image */}
-                      <div className="relative aspect-[16/10] md:aspect-auto overflow-hidden">
-                        <img
-                          src={imageMap[project.id]}
-                          alt={project.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-transparent" />
-                        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 dark:bg-gray-900/95 backdrop-blur text-[11px] font-mono font-semibold text-blue-700 dark:text-blue-300 theme-green:text-green-700 shadow-sm">
-                          ⭐ Featured
-                        </span>
+                    <div className="group grid h-full content-start lg:content-stretch lg:grid-cols-[1.5fr_1fr] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm hover:shadow-xl transition-shadow duration-500">
+                      {/* Whole screenshot in a browser-style frame, never cropped */}
+                      <div className="flex items-center bg-gradient-to-br from-blue-100 to-indigo-200 p-4 dark:from-blue-950 dark:to-indigo-900 theme-green:from-green-100 theme-green:to-emerald-200 theme-green:dark:from-green-950 theme-green:dark:to-emerald-900 md:p-6">
+                        <div className="w-full overflow-hidden rounded-lg bg-slate-800 shadow-xl transition-transform duration-500 group-hover:scale-[1.02] md:rounded-xl">
+                          <div className="flex gap-1.5 px-3 py-2" aria-hidden="true">
+                            <span className="h-2 w-2 rounded-full bg-slate-500" />
+                            <span className="h-2 w-2 rounded-full bg-slate-500" />
+                            <span className="h-2 w-2 rounded-full bg-slate-500" />
+                          </div>
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            loading="lazy"
+                            draggable={false}
+                            className="block h-auto w-full"
+                          />
+                        </div>
                       </div>
                       {/* Content */}
-                      <div className="flex flex-col justify-center p-6 md:p-8 lg:p-10">
-                        <h3 className="font-mono text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                      <div className="flex flex-col justify-center p-5 md:p-6">
+                        <h3 className="mb-2 text-base font-semibold text-blue-700 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300">
                           {project.title}
                         </h3>
-                        <p className="text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                        <p className="mb-3 font-plex text-xl font-bold leading-snug text-gray-900 dark:text-white md:text-2xl">
+                          {project.result}
+                        </p>
+                        <p className="mb-4 hidden text-sm leading-relaxed text-gray-600 dark:text-gray-300 md:block">
                           {project.description}
                         </p>
                         <div className="mb-6">
@@ -396,7 +271,7 @@ const Index = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               tabIndex={isCurrent ? 0 : -1}
-                              className="group/btn inline-flex items-center gap-2 px-5 py-2.5 rounded-sm border-2 border-gray-300 dark:border-gray-700 text-sm font-mono font-semibold text-gray-800 dark:text-gray-200 hover:border-blue-700 dark:hover:border-blue-400 theme-green:hover:border-green-700 hover:text-blue-700 dark:hover:text-blue-400 theme-green:hover:text-green-700 transition-colors duration-200"
+                              className="group/btn inline-flex items-center gap-2 px-5 py-2.5 rounded-sm border-2 border-gray-300 dark:border-gray-700 text-sm font-mono font-semibold text-gray-800 dark:text-gray-200 hover:border-blue-700 dark:hover:border-blue-400 theme-green:dark:hover:border-green-400 theme-green:hover:border-green-700 hover:text-blue-700 dark:hover:text-blue-400 theme-green:dark:hover:text-green-400 theme-green:hover:text-green-700 transition-colors duration-200"
                             >
                               <Github className="w-4 h-4" />
                               View Code
@@ -429,7 +304,7 @@ const Index = () => {
               onClick={prevSlide}
               style={{ y: "-50%" }}
               {...pressable}
-              className="absolute -left-2 md:-left-5 top-1/2 p-2 md:p-2.5 rounded-full bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 shadow-md hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 transition-colors duration-300 z-10"
+              className="absolute -left-2 md:-left-5 top-1/2 p-2 md:p-2.5 rounded-full bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 shadow-md hover:border-blue-400 dark:hover:border-blue-600 theme-green:dark:hover:border-green-600 theme-green:hover:border-green-400 transition-colors duration-300 z-10"
               aria-label="Previous project"
             >
               <ChevronLeft className="w-4 h-4 md:w-5 md:h-5 text-gray-700 dark:text-gray-300" />
@@ -438,7 +313,7 @@ const Index = () => {
               onClick={nextSlide}
               style={{ y: "-50%" }}
               {...pressable}
-              className="absolute -right-2 md:-right-5 top-1/2 p-2 md:p-2.5 rounded-full bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 shadow-md hover:border-blue-400 dark:hover:border-blue-600 theme-green:hover:border-green-400 transition-colors duration-300 z-10"
+              className="absolute -right-2 md:-right-5 top-1/2 p-2 md:p-2.5 rounded-full bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 shadow-md hover:border-blue-400 dark:hover:border-blue-600 theme-green:dark:hover:border-green-600 theme-green:hover:border-green-400 transition-colors duration-300 z-10"
               aria-label="Next project"
             >
               <ChevronRight className="w-4 h-4 md:w-5 md:h-5 text-gray-700 dark:text-gray-300" />
@@ -463,20 +338,22 @@ const Index = () => {
           </motion.div>
         </motion.section>
 
-        {/* Services/Skills Preview */}
-        <motion.section className="container mx-auto px-4 py-4" {...reveal(0.1)}>
+        <TestimonialsPreview />
+
+        <motion.section className={SECTION} aria-labelledby="services-heading" {...reveal(0.1)}>
           <WhatIDoSection />
         </motion.section>
 
-        <div className="container mx-auto px-4">
-          <Certifications limit={4} />
-        </div>
+        <section className={SECTION} aria-labelledby="awards-heading">
+          <h2 id="awards-heading" className={`${HEADING} mb-6`}>
+            Award and certifications
+          </h2>
+          <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+            <RecognitionSection />
+            <Certifications limit={4} embedded />
+          </div>
+        </section>
 
-        <TestimonialsPreview />
-
-        <RecognitionSection />
-
-        {/* Call to Action */}
         <motion.section className="py-4 md:py-6" {...reveal(0.1)}>
           <BuildCTA />
         </motion.section>
@@ -516,7 +393,7 @@ const TechTagList: React.FC<{ technologies: string[] }> = ({ technologies }) => 
         <button
           type="button"
           onClick={() => setExpanded(true)}
-          className="font-mono text-[11px] font-semibold px-2 py-1 rounded-md text-blue-600 dark:text-blue-400 theme-green:text-green-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+          className="font-mono text-[11px] font-semibold px-2 py-1 rounded-md text-blue-600 dark:text-blue-400 theme-green:dark:text-green-400 theme-green:text-green-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
         >
           +{hiddenCount}
         </button>
@@ -525,7 +402,7 @@ const TechTagList: React.FC<{ technologies: string[] }> = ({ technologies }) => 
         <button
           type="button"
           onClick={() => setExpanded(false)}
-          className="font-mono text-[11px] font-semibold px-2 py-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+          className="font-mono text-[11px] font-semibold px-2 py-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 theme-green:focus-visible:ring-green-400"
         >
           Show less
         </button>
@@ -535,10 +412,8 @@ const TechTagList: React.FC<{ technologies: string[] }> = ({ technologies }) => 
 };
 
 /* --------------------------------------------------------------------------
- * "What I Do" — two-column services layout. Left column is the fixed pitch;
- * right column is a clickable list of service cards. Clicking (not just
- * hovering) sets a card active, so the left accent border stays a visible,
- * deliberate state rather than a hover-only affordance touch devices miss.
+ * "What I do": each service links to its matching offer on the Services page.
+ * Hovering or focusing one brings its project screenshot to the front.
  * ------------------------------------------------------------------------ */
 
 type ServiceItem = {
@@ -547,6 +422,7 @@ type ServiceItem = {
   tags: string[];
   icon: React.FC<{ className?: string }>;
   image: string;
+  href: string;
 };
 
 const FullStackIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -589,28 +465,31 @@ const DevOpsIcon: React.FC<{ className?: string }> = ({ className }) => (
 
 const SERVICES: ServiceItem[] = [
   {
-    title: "Full-Stack Development",
+    title: "Full-stack development",
     description:
-      "Building scalable applications with .NET Core, React, and modern JavaScript frameworks.",
-    tags: [".NET Core", "React"],
+      "Web applications and APIs built with .NET and React, and connected to the systems you already use.",
+    tags: [".NET", "React", "APIs"],
     icon: FullStackIcon,
     image: SeahorseImage,
+    href: "/services/#api-integration",
   },
   {
-    title: "Cloud Solutions",
+    title: "Cloud and security",
     description:
-      "Azure expertise in App Services, SQL Database, Blob Storage, and serverless architectures.",
-    tags: ["Azure", ".NET Core"],
+      "Azure reviews that cover private networking, access and secrets, with a clear list of what to fix.",
+    tags: ["Azure", "Private networking"],
     icon: CloudSolutionsIcon,
-    image: MpsImage,
+    image: TeleMedixImage,
+    href: "/services/#azure-security",
   },
   {
-    title: "DevOps & Automation",
+    title: "Deployment and DevOps",
     description:
-      "CI/CD pipelines, Infrastructure as Code, and automated deployment strategies.",
-    tags: ["Azure", "React"],
+      "Get your application running on Azure with a CI/CD pipeline your team can repeat.",
+    tags: ["GitHub Actions", "Docker", "App Service"],
     icon: DevOpsIcon,
-    image: TeleMedixImage,
+    image: ScantronImage,
+    href: "/services/#azure-cloud",
   },
 ];
 
@@ -618,25 +497,16 @@ const WhatIDoSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <div className="grid md:grid-cols-2 gap-8 lg:gap-14 items-start">
-      {/* Left column — heading + pitch */}
-      <motion.div variants={fadeUp} className="md:sticky md:top-24 space-y-4">
-        <span className="inline-block px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/20 theme-green:bg-green-50 theme-green:dark:bg-green-900/20 border border-blue-200 dark:border-blue-800 theme-green:border-green-200 theme-green:dark:border-green-800 text-xs font-semibold text-blue-700 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300">
-          Services &amp; Expertise
-        </span>
-        <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:via-emerald-600 theme-green:to-teal-600 bg-clip-text text-transparent">
-          What I Do
+    <div className="grid items-center gap-6 md:grid-cols-2 lg:gap-14">
+      <motion.div variants={fadeUp}>
+        <h2 id="services-heading" className={HEADING}>
+          What I can do for you
         </h2>
-        <p className="text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-md">
-          Specialized in modern cloud-native development and scalable
-          solutions — from the first line of code to the pipeline that ships
-          it.
-        </p>
-
-        {/* Fanned photo stack — hover/click a service on the right to bring
-            its screenshot to the front; the rest settle into a dimmed fan
-            behind it. Pure state + Framer Motion, no extra library. */}
-        <div className="relative h-40 sm:h-48 md:h-56 max-w-xs overflow-hidden sm:overflow-visible" aria-hidden="true">
+        <Link to="/services/" className={`${TEXT_LINK} mt-2`}>
+          See all services
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </Link>
+        <div className="relative mt-6 hidden h-56 max-w-sm md:block" aria-hidden="true">
           {SERVICES.map((service, index) => {
             const isActive = index === activeIndex;
             const offset = index - activeIndex;
@@ -655,74 +525,53 @@ const WhatIDoSection: React.FC = () => {
                   zIndex: isActive ? 30 : 10 - Math.abs(offset),
                 }}
                 transition={{ type: "spring", stiffness: 260, damping: 26 }}
-                className="absolute inset-0 w-full h-full object-cover rounded-2xl shadow-xl border-4 border-white dark:border-gray-900"
+                className="absolute inset-0 h-full w-full rounded-2xl border-4 border-white object-cover shadow-xl dark:border-gray-900"
               />
             );
           })}
         </div>
       </motion.div>
 
-      {/* Right column — interactive service list */}
-      <motion.div variants={stagger(0.08)} className="space-y-3">
+      <motion.ul variants={stagger(0.08)} className="border-t border-slate-300 dark:border-slate-700">
         {SERVICES.map((service, index) => {
-          const isActive = index === activeIndex;
           const Icon = service.icon;
           return (
-            <motion.button
+            <motion.li
               key={service.title}
-              type="button"
               variants={fadeUp}
-              onClick={() => setActiveIndex(index)}
-              onMouseEnter={() => setActiveIndex(index)}
-              aria-pressed={isActive}
-              className={`group w-full text-left flex items-start gap-4 rounded-xl border-2 border-l-4 bg-white dark:bg-gray-900 p-4 shadow-sm transition-all duration-300 ${
-                isActive
-                  ? "border-blue-600 dark:border-blue-500 theme-green:border-green-600 border-l-blue-600 dark:border-l-blue-500 theme-green:border-l-green-600 shadow-lg shadow-blue-500/10 dark:shadow-blue-500/20 theme-green:shadow-green-500/10"
-                  : "border-gray-200 dark:border-gray-800 border-l-transparent hover:border-blue-300 dark:hover:border-blue-700 theme-green:hover:border-green-300 hover:shadow-md"
-              }`}
+              className="border-b border-slate-300 dark:border-slate-700"
             >
-              <div
-                className={`flex-shrink-0 flex items-center justify-center w-11 h-11 rounded-xl transition-colors duration-300 ${
-                  isActive
-                    ? "bg-gradient-to-br from-blue-500 to-indigo-600 theme-green:from-green-500 theme-green:to-emerald-600 text-white shadow-md"
-                    : "bg-blue-50 dark:bg-blue-900/20 theme-green:bg-green-50 theme-green:dark:bg-green-900/20 text-blue-600 dark:text-blue-400 theme-green:text-green-600"
-                }`}
+              <Link
+                to={service.href}
+                onMouseEnter={() => setActiveIndex(index)}
+                onFocus={() => setActiveIndex(index)}
+                className="group flex items-start gap-4 rounded-lg py-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 theme-green:focus-visible:ring-green-500"
               >
-                <Icon className="w-5 h-5" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-1">
-                  {service.title}
-                </h3>
-                <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed mb-2">
-                  {service.description}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {service.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-gray-100 dark:bg-gray-800 theme-green:bg-green-50 theme-green:dark:bg-green-900/30 text-gray-600 dark:text-gray-300 theme-green:text-green-700 theme-green:dark:text-green-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.button>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white dark:bg-blue-500/20 dark:text-blue-300 theme-green:bg-green-100 theme-green:text-green-700 theme-green:group-hover:bg-green-700 theme-green:group-hover:text-white theme-green:dark:bg-green-500/20 theme-green:dark:text-green-300">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold text-slate-900 dark:text-white md:text-lg">
+                    {service.title}
+                  </span>
+                  <span className="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {service.description}
+                  </span>
+                  <span className="mt-2 block font-mono text-xs text-slate-500 dark:text-slate-400">
+                    {service.tags.join(" / ")}
+                  </span>
+                </span>
+                <ArrowRight
+                  className="mt-3 h-5 w-5 shrink-0 text-blue-700 transition-transform group-hover:translate-x-1 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300"
+                  aria-hidden="true"
+                />
+              </Link>
+            </motion.li>
           );
         })}
-      </motion.div>
+      </motion.ul>
     </div>
   );
 };
-
-// Animated Stats Component with counting animation
-
-/**
- * Terminal-styled hero visual: a boot-sequence readout of who I am, my
- * availability, and my headline stats, typed out like real shell output.
- * Skips the typewriter reveal under reduced-motion — full text renders
- * immediately with a static cursor.
- */
 
 export default Index;

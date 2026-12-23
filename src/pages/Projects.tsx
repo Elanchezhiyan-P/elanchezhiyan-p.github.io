@@ -1,8 +1,9 @@
-import React, { useState } from "react";
-import { ExternalLink, Github, Filter, Star, Search, X } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ExternalLink, Github, Filter, LogIn, Star, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { FilterSelect } from "@/components/FilterSelect";
 import { Helmet } from "react-helmet-async";
+import { useSearchParams } from "react-router-dom";
 import projectsData from "../data/projects.json";
 import SeahorseImage from "@/assets/project/Seahorse.webp";
 import MpsImage from "@/assets/project/MPS.webp";
@@ -37,12 +38,84 @@ import Html2CanvasImage from "@/assets/project/Html2Canvas.webp";
 import ClassClimateParityImage from "@/assets/project/ClassClimateParity.webp";
 import PenvascImage from "@/assets/project/Penvasc.webp";
 import TessaImage from "@/assets/project/tessa.webp";
+import SeahorsePreview from "@/assets/project/preview/Seahorse.webp";
+import ScoutPreview from "@/assets/project/preview/Scout.webp";
+import TelemedixPreview from "@/assets/project/preview/telemedix.webp";
+import SmartFinanceSystemPreview from "@/assets/project/preview/SmartFinanceSystem.webp";
+import ClinicalDischargePdfPreview from "@/assets/project/preview/ClinicalDischargePdf.webp";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { PhoneCarousel } from "@/components/ui/phone-mockups-1-utils/phone-carousel";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "@/lib/motion";
 const MotionCard = motion.create(Card);
 
+interface ProjectLinksProps {
+  links: { github?: string; live?: string; liveRequiresSignIn?: boolean };
+}
+
+/** Says which links exist without guessing why the others do not. */
+const linkNote = ({ github, live, liveRequiresSignIn }: ProjectLinksProps["links"]) => {
+  if (!github && !live) return "No code or live demo link is available for this project.";
+  return [
+    liveRequiresSignIn && "The live site opens a sign-in page and needs an account.",
+    !github && "No code link is available.",
+    !live && "No live demo link is available.",
+  ]
+    .filter(Boolean)
+    .join(" ");
+};
+
+const ProjectLinks: React.FC<ProjectLinksProps> = ({ links }) => {
+  const note = linkNote(links);
+  return (
+    <>
+      {(links.github || links.live) && (
+        <div className="flex gap-3">
+          {links.github && (
+            <Button
+              size="sm"
+              variant="outline"
+              asChild
+              className="flex-1 group/btn transition-all duration-300 hover:bg-gray-50 dark:hover:bg-gray-800 border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500"
+            >
+              <a
+                href={links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 justify-center py-2.5"
+              >
+                <Github className="h-4 w-4 group-hover/btn:scale-110 transition-transform duration-300" />
+                <span className="font-semibold text-gray-700 dark:text-gray-300">
+                  View Code
+                </span>
+              </a>
+            </Button>
+          )}
+          {links.live && (
+            <Button
+              size="sm"
+              asChild
+              className="flex-1 transition-all duration-300 bg-blue-600 hover:bg-blue-700 theme-green:bg-green-700 theme-green:hover:bg-green-800 text-white shadow-sm hover:shadow-md"
+            >
+              <a
+                href={links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 justify-center py-2.5 font-semibold"
+              >
+                {links.liveRequiresSignIn ? <LogIn className="h-4 w-4" /> : <ExternalLink className="h-4 w-4" />}
+                <span>{links.liveRequiresSignIn ? "Live Site (Sign-in)" : "Live Demo"}</span>
+              </a>
+            </Button>
+          )}
+        </div>
+      )}
+      {note && (
+        <p className="mt-3 text-xs leading-relaxed text-gray-600 dark:text-gray-300">{note}</p>
+      )}
+    </>
+  );
+};
 
 const Projects = () => {
   const reduce = useReducedMotion();
@@ -83,20 +156,33 @@ const Projects = () => {
   };
 
   const [filter, setFilter] = useState("all");
-  const [search, setSearch] = useState("");
+  const [searchParams] = useSearchParams();
+  const [search, setSearch] = useState(searchParams.get("search") ?? "");
+  const searchRef = useRef<HTMLDivElement>(null);
+  const openedFromLink = searchParams.has("search");
+  useEffect(() => {
+    // A link such as /projects/?search=TeleMEDix should land on the result.
+    if (!openedFromLink) return;
+    const timer = setTimeout(
+      () => searchRef.current?.scrollIntoView({ block: "start" }),
+      100,
+    );
+    return () => clearTimeout(timer);
+  }, [openedFromLink]);
   const [projects] = useState(() => projectsData.filter((p) => !p.hidden));
 
-  const quickLookIds = [
-    "seahorse-analytics",
-    "remotecom",
-    "telemedix",
-    "smart-finance-system",
-    "clinical-discharge-pdf-engine",
-  ];
-  const quickLookImages = quickLookIds
-    .map((id) => {
+  // Smaller copies: these frames are at most 380px wide and load first.
+  const quickLookPreviews = {
+    "seahorse-analytics": SeahorsePreview,
+    remotecom: ScoutPreview,
+    telemedix: TelemedixPreview,
+    "smart-finance-system": SmartFinanceSystemPreview,
+    "clinical-discharge-pdf-engine": ClinicalDischargePdfPreview,
+  };
+  const quickLookImages = Object.entries(quickLookPreviews)
+    .map(([id, src]) => {
       const project = projects.find((p) => p.id === id);
-      return project ? { src: imageMap[id], alt: project.title } : null;
+      return project ? { src, alt: project.title } : null;
     })
     .filter((item): item is { src: string; alt: string } => item !== null);
 
@@ -113,7 +199,13 @@ const Projects = () => {
 
   // Then narrow further by a free-text search across title, description, and tech stack
   const query = search.trim().toLowerCase();
-  const filteredProjects = query
+  // A full project title shows just that project, so "ICS" does not also match "analytics".
+  const exactMatches = typeFilteredProjects.filter(
+    (p) => p.title.toLowerCase() === query,
+  );
+  const filteredProjects = exactMatches.length
+    ? exactMatches
+    : query
     ? typeFilteredProjects.filter((p) =>
         [p.title, p.description, ...p.technologies].some((field) =>
           field.toLowerCase().includes(query)
@@ -153,77 +245,90 @@ const Projects = () => {
         </p>
       </div>
 
-      {/* Quick Look + Filters */}
-      <div className="mb-8 md:mb-12 glass rounded-2xl md:rounded-3xl p-4 md:p-8 border border-white/20 backdrop-blur-xl">
-        <h2 className="text-center text-lg md:text-xl font-bold mb-4 md:mb-6 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:dark:from-green-400 theme-green:to-emerald-600 theme-green:dark:to-emerald-400 bg-clip-text text-transparent">
-          Quick Look
-        </h2>
-        <PhoneCarousel images={quickLookImages} variant="tablet" />
+      {/* Search + Filters */}
+      <div className="mb-6 md:mb-8 glass rounded-2xl md:rounded-3xl p-4 md:p-8 border border-white/20 backdrop-blur-xl">
+        <div ref={searchRef} className="relative max-w-md mx-auto mb-4 scroll-mt-24 md:mb-6">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search projects…"
+            aria-label="Search projects"
+            className="w-full pl-9 pr-9 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-500 theme-green:dark:focus:ring-green-500 theme-green:focus:ring-green-400 transition-shadow"
+          />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch("")}
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
 
-        <div className="mt-6 md:mt-8 pt-6 md:pt-8 border-t border-gray-200/50 dark:border-gray-700/50">
-          <div className="relative max-w-md mx-auto mb-4 md:mb-6">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search projects…"
-              aria-label="Search projects"
-              className="w-full pl-9 pr-9 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-500 theme-green:dark:focus:ring-green-500 theme-green:focus:ring-green-400 transition-shadow"
-            />
-            {search && (
-              <button
-                type="button"
-                onClick={() => setSearch("")}
-                aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
-
-                    <div className="space-y-2 sm:hidden"><span className="block text-sm font-semibold text-gray-700 dark:text-gray-200">Filter projects</span><Select value={filter} onValueChange={setFilter}><SelectTrigger aria-label="Filter projects" className="h-auto min-h-12 gap-2 rounded-xl [&>span]:line-clamp-2 border-blue-200 theme-green:border-green-200 bg-white px-3 font-medium shadow-sm transition-colors hover:border-blue-400 theme-green:hover:border-green-400 focus:ring-blue-500 theme-green:focus:ring-green-500 dark:border-blue-900 theme-green:dark:border-green-900 dark:bg-gray-900 [&>span]:flex-1 [&>span]:text-left"><Filter className="h-4 w-4 shrink-0 text-blue-600 theme-green:text-green-700 dark:text-blue-400 theme-green:dark:text-green-400" /><SelectValue /></SelectTrigger><SelectContent position="popper" sideOffset={6} className="max-h-[50vh] w-[var(--radix-select-trigger-width)] rounded-xl border-blue-100 theme-green:border-green-100 bg-white p-1 shadow-xl dark:border-blue-900 theme-green:dark:border-green-900 dark:bg-gray-900"><SelectItem value="all" className="my-0.5 rounded-lg py-3 font-medium focus:bg-blue-50 theme-green:focus:bg-green-50 focus:text-blue-700 theme-green:focus:text-green-700 data-[state=checked]:bg-blue-50 theme-green:data-[state=checked]:bg-green-50 data-[state=checked]:text-blue-700 theme-green:data-[state=checked]:text-green-700 dark:focus:bg-blue-950 theme-green:dark:focus:bg-green-950 dark:focus:text-blue-200 theme-green:dark:focus:text-green-200 dark:data-[state=checked]:bg-blue-950 theme-green:dark:data-[state=checked]:bg-green-950 dark:data-[state=checked]:text-blue-200 theme-green:dark:data-[state=checked]:text-green-200">All Projects</SelectItem>{allprojectType.slice(0, 100).sort((a, b) => a.localeCompare(b)).map((tech) => <SelectItem key={tech} value={tech} className="my-0.5 rounded-lg py-3 font-medium focus:bg-blue-50 theme-green:focus:bg-green-50 focus:text-blue-700 theme-green:focus:text-green-700 data-[state=checked]:bg-blue-50 theme-green:data-[state=checked]:bg-green-50 data-[state=checked]:text-blue-700 theme-green:data-[state=checked]:text-green-700 dark:focus:bg-blue-950 theme-green:dark:focus:bg-green-950 dark:focus:text-blue-200 theme-green:dark:focus:text-green-200 dark:data-[state=checked]:bg-blue-950 theme-green:dark:data-[state=checked]:bg-green-950 dark:data-[state=checked]:text-blue-200 theme-green:dark:data-[state=checked]:text-green-200">{tech}</SelectItem>)}</SelectContent></Select></div>
-                              <div className="hidden sm:flex flex-wrap gap-2 justify-center">
-            <div className="group relative">
-              <div className="absolute inset-0 border-2 border-transparent group-hover:border-t-blue-500 group-hover:border-l-blue-500 theme-green:group-hover:border-t-green-500 theme-green:group-hover:border-l-green-500 transition-all duration-300 rounded-md" />
-              <Button
-                variant={filter === "all" ? "default" : "outline"}
-                onClick={() => setFilter("all")}
-                size="sm"
-                className={`relative z-10 transition-all duration-300 ${
-                  filter === "all"
-                    ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700 theme-green:bg-green-700 theme-green:hover:bg-green-800"
-                    : "hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 hover:border-blue-300 dark:hover:border-blue-600 theme-green:hover:bg-green-50 theme-green:hover:text-green-700 theme-green:dark:hover:bg-green-950 theme-green:dark:hover:text-green-300 theme-green:hover:border-green-300 theme-green:dark:hover:border-green-600"
-                }`}
-              >
-                <Filter className="h-4 w-4" />
-                All Projects
-              </Button>
-            </div>
-            {allprojectType
-              .slice(0, 100)
+        <FilterSelect
+          label="Filter projects"
+          value={filter}
+          onChange={setFilter}
+          options={[
+            { value: "all", label: "All Projects" },
+            ...[...allprojectType]
               .sort((a, b) => a.localeCompare(b))
-              .map((tech) => (
-                <div key={tech} className="group relative">
-                  <div className="absolute inset-0 border-2 border-transparent group-hover:border-t-blue-500 group-hover:border-l-blue-500 theme-green:group-hover:border-t-green-500 theme-green:group-hover:border-l-green-500 transition-all duration-300 rounded-md" />
-                  <Button
-                    variant={filter === tech ? "default" : "outline"}
-                    onClick={() => setFilter(tech)}
-                    size="sm"
-                    className={`relative z-10 transition-all duration-300 ${
-                      filter === tech
-                        ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700 theme-green:bg-green-700 theme-green:hover:bg-green-800"
-                        : "hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 hover:border-blue-300 dark:hover:border-blue-600 theme-green:hover:bg-green-50 theme-green:hover:text-green-700 theme-green:dark:hover:bg-green-950 theme-green:dark:hover:text-green-300 theme-green:hover:border-green-300 theme-green:dark:hover:border-green-600"
-                    }`}
-                  >
-                    {tech}
-                  </Button>
-                </div>
-              ))}
+              .map((type) => ({ value: type, label: type })),
+          ]}
+        />
+        <div className="hidden sm:flex flex-wrap gap-2 justify-center">
+          <div className="group relative">
+            <div className="absolute inset-0 border-2 border-transparent group-hover:border-t-blue-500 group-hover:border-l-blue-500 theme-green:group-hover:border-t-green-500 theme-green:group-hover:border-l-green-500 transition-all duration-300 rounded-md" />
+            <Button
+              variant={filter === "all" ? "default" : "outline"}
+              onClick={() => setFilter("all")}
+              size="sm"
+              className={`relative z-10 transition-all duration-300 ${
+                filter === "all"
+                  ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700 theme-green:bg-green-700 theme-green:hover:bg-green-800"
+                  : "hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 hover:border-blue-300 dark:hover:border-blue-600 theme-green:hover:bg-green-50 theme-green:hover:text-green-700 theme-green:dark:hover:bg-green-950 theme-green:dark:hover:text-green-300 theme-green:hover:border-green-300 theme-green:dark:hover:border-green-600"
+              }`}
+            >
+              <Filter className="h-4 w-4" />
+              All Projects
+            </Button>
           </div>
+          {allprojectType
+            .slice(0, 100)
+            .sort((a, b) => a.localeCompare(b))
+            .map((tech) => (
+              <div key={tech} className="group relative">
+                <div className="absolute inset-0 border-2 border-transparent group-hover:border-t-blue-500 group-hover:border-l-blue-500 theme-green:group-hover:border-t-green-500 theme-green:group-hover:border-l-green-500 transition-all duration-300 rounded-md" />
+                <Button
+                  variant={filter === tech ? "default" : "outline"}
+                  onClick={() => setFilter(tech)}
+                  size="sm"
+                  className={`relative z-10 transition-all duration-300 ${
+                    filter === tech
+                      ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700 theme-green:bg-green-700 theme-green:hover:bg-green-800"
+                      : "hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 hover:border-blue-300 dark:hover:border-blue-600 theme-green:hover:bg-green-50 theme-green:hover:text-green-700 theme-green:dark:hover:bg-green-950 theme-green:dark:hover:text-green-300 theme-green:hover:border-green-300 theme-green:dark:hover:border-green-600"
+                  }`}
+                >
+                  {tech}
+                </Button>
+              </div>
+            ))}
         </div>
       </div>
+
+      {/* Quick Look steps aside during a search or filter, so the results follow the controls. */}
+      {!query && filter === "all" && (
+        <div className="mb-8 md:mb-12 glass rounded-2xl md:rounded-3xl p-4 md:p-8 border border-white/20 backdrop-blur-xl">
+          <h2 className="text-center text-lg md:text-xl font-bold mb-4 md:mb-6 bg-gradient-to-r from-blue-600 to-purple-600 theme-green:from-green-600 theme-green:dark:from-green-400 theme-green:to-emerald-600 theme-green:dark:to-emerald-400 bg-clip-text text-transparent">
+            Quick Look
+          </h2>
+          <PhoneCarousel images={quickLookImages} variant="tablet" />
+        </div>
+      )}
 
       {/* All Projects Grid */}
       {filteredProjects.length === 0 && (
@@ -254,6 +359,8 @@ const Projects = () => {
                 <img
                   src={imageMap[project.id]}
                   alt={project.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
               ) : (
@@ -304,67 +411,7 @@ const Projects = () => {
                 )}
               </div>
 
-              <div className="flex gap-3">
-                <Button
-                  size="sm"
-                  variant={project.links?.github ? "outline" : "secondary"}
-                  asChild={!!project.links?.github}
-                  disabled={!project.links?.github}
-                  className={`flex-1 group/btn transition-all duration-300 ${
-                    project.links?.github
-                      ? "hover:bg-gray-50 dark:hover:bg-gray-800 border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500"
-                      : "opacity-50 cursor-not-allowed bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400"
-                  }`}
-                >
-                  {project.links?.github ? (
-                    <a
-                      href={project.links.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 justify-center py-2.5"
-                    >
-                      <Github className="h-4 w-4 group-hover/btn:scale-110 transition-transform duration-300" />
-                      <span className="font-semibold text-gray-700 dark:text-gray-300">
-                        View Code
-                      </span>
-                    </a>
-                  ) : (
-                    <div className="flex items-center gap-2 justify-center py-2.5">
-                      <Github className="h-4 w-4" />
-                      <span className="font-semibold">View Code</span>
-                    </div>
-                  )}
-                </Button>
-
-                <Button
-                  size="sm"
-                  variant={project.links?.live ? "default" : "secondary"}
-                  asChild={!!project.links?.live}
-                  disabled={!project.links?.live}
-                  className={`flex-1 transition-all duration-300 ${
-                    project.links?.live
-                      ? "bg-blue-600 hover:bg-blue-700 theme-green:bg-green-600 theme-green:hover:bg-green-700 text-white shadow-sm hover:shadow-md transform hover:scale-105"
-                      : "opacity-50 cursor-not-allowed bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400"
-                  }`}
-                >
-                  {project.links?.live ? (
-                    <a
-                      href={project.links.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 justify-center py-2.5 font-semibold"
-                    >
-                      <ExternalLink className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
-                      <span>Live Demo</span>
-                    </a>
-                  ) : (
-                    <div className="flex items-center gap-2 justify-center py-2.5 font-semibold">
-                      <ExternalLink className="h-4 w-4" />
-                      <span>Live Demo</span>
-                    </div>
-                  )}
-                </Button>
-              </div>
+              <ProjectLinks links={project.links} />
             </CardContent>
           </MotionCard>
         ))}

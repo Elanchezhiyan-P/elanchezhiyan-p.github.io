@@ -14,7 +14,8 @@
       "Selenium"
     ],
     "links": {
-      "live": "https://seahorseanalytics.agilent.com"
+      "live": "https://seahorseanalytics.agilent.com",
+      "liveRequiresSignIn": true
     },
     "type": "client",
     "featured": true,
@@ -31,9 +32,15 @@
     "title": "MPS Applications - Finance",
     "description": "Enterprise-grade financial module within the MPS platform enabling seamless transaction control, live reporting, and data-driven decision-making for clients.",
     "image": "MpsImage",
-    "technologies": ["JavaScript", "Dotnet Core", "SQL Server", "HangFire"],
+    "technologies": [
+      "JavaScript",
+      "Dotnet Core",
+      "SQL Server",
+      "HangFire"
+    ],
     "links": {
-      "live": "https://mps.secur-serv.com/"
+      "live": "https://mps.secur-serv.com/",
+      "liveRequiresSignIn": true
     },
     "type": "client",
     "featured": true,
@@ -50,7 +57,11 @@
     "title": "Query Builder",
     "description": "A Windows-based GUI application enabling users to construct and test SQL queries visually with drag-and-drop capabilities, syntax validation, and result preview.",
     "image": "QueryBuilderImage",
-    "technologies": ["C#", "WinForms", "SQL Server"],
+    "technologies": [
+      "C#",
+      "WinForms",
+      "SQL Server"
+    ],
     "links": {},
     "type": "client",
     "featured": false,
@@ -67,7 +78,13 @@
     "title": "ICS",
     "description": "A secure locker management system enabling remote access to lockers in hospitals and banks via mobile/web applications, with integrated PLC control.",
     "image": "IcsImage",
-    "technologies": ["Dotnet Core", "C#", "PLC", "IOT", "SQL Server"],
+    "technologies": [
+      "Dotnet Core",
+      "C#",
+      "PLC",
+      "IOT",
+      "SQL Server"
+    ],
     "links": {
       "live": "https://simtraxxwork.com/"
     },
@@ -95,7 +112,8 @@
       "SQLite"
     ],
     "links": {
-      "live": "https://rcomscout.com/login"
+      "live": "https://rcomscout.com/login",
+      "liveRequiresSignIn": true
     },
     "type": "client",
     "featured": true,
@@ -137,7 +155,11 @@
     "title": "Qliq1s",
     "description": "A hybrid social platform combining personal social networking with business engagement features, available on both web and mobile.",
     "image": "Qliq1sImage",
-    "technologies": ["Dotnet Framework", "ZegoCloud", "Firebase"],
+    "technologies": [
+      "Dotnet Framework",
+      "ZegoCloud",
+      "Firebase"
+    ],
     "links": {
       "live": "https://qliq1s.com/"
     },
@@ -205,7 +227,10 @@
     "title": "Kural Insights",
     "description": "A minimalistic React web app that displays a random Thirukural verse with its English and Tamil translations every time the page is refreshed.",
     "image": "KuralInsightsImage",
-    "technologies": ["React.js", "HuggingFace"],
+    "technologies": [
+      "React.js",
+      "HuggingFace"
+    ],
     "links": {
       "github": "https://github.com/Elanchezhiyan-P/KuralInsights",
       "live": "https://kural-insights.netlify.app/"
@@ -226,7 +251,10 @@
     "title": "GitHub User Search",
     "description": "A React-based GitHub user lookup tool that fetches and displays detailed profiles including repositories, followers, and bio.",
     "image": "GitHubUserSearchImage",
-    "technologies": ["React.js", "Github API"],
+    "technologies": [
+      "React.js",
+      "Github API"
+    ],
     "links": {
       "github": "https://github.com/Elanchezhiyan-P/GitHub-User-Search"
     },
@@ -246,7 +274,10 @@
     "title": "World Country Explorer",
     "description": "An educational web app for exploring detailed information about countries around the world with filtering, search, and responsive display.",
     "image": "WorldCountryExplorerImage",
-    "technologies": ["React.js", "MockingAPI"],
+    "technologies": [
+      "React.js",
+      "MockingAPI"
+    ],
     "links": {
       "github": "https://github.com/Elanchezhiyan-P/world-country-explorer"
     },
@@ -266,7 +297,11 @@
     "title": "Tamil Song Downloader",
     "description": "A CLI-based Python tool that scrapes Tamil song listings from online sources for downloading and offline listening.",
     "image": "TamilSongDownloaderImage",
-    "technologies": ["Python", "BeautifulSoup", "Scraping"],
+    "technologies": [
+      "Python",
+      "BeautifulSoup",
+      "Scraping"
+    ],
     "links": {
       "github": "https://github.com/Elanchezhiyan-P/tamil-song-downloader"
     },
@@ -286,7 +321,11 @@
     "title": "Blog Subscription System",
     "description": "A basic console-based blog subscription utility for managing email subscribers and dispatching blog post updates.",
     "image": "BlogSubscriptionImage",
-    "technologies": ["Dotnet", "C#", "Console"],
+    "technologies": [
+      "Dotnet",
+      "C#",
+      "Console"
+    ],
     "links": {
       "github": "https://github.com/Elanchezhiyan-P/BlogSubscriptionSystem",
       "medium": "https://medium.com/@elanchezhiyan-p/build-a-console-blog-subscription-system-in-c-7713eb95f4a7"
@@ -307,7 +346,12 @@
     "title": "SSOIntegrationSolution",
     "description": "A comprehensive .NET Core web application demonstrating two common Single Sign-On (SSO) approaches: one using an interactive login button and another enabling automatic silent authentication. This solution is compatible with major Identity Providers (IdPs), offering seamless and secure login experiences across services.",
     "image": "SSOIntegrationImage",
-    "technologies": ["Dotnet Core", "C#", "Azure AD", "SSO"],
+    "technologies": [
+      "Dotnet Core",
+      "C#",
+      "Azure AD",
+      "SSO"
+    ],
     "links": {
       "github": "https://github.com/Elanchezhiyan-P/SSOIntegrationSolution"
     },
@@ -328,7 +372,12 @@
     "title": "Netimobiledevice",
     "description": "A diagnostic utility that allows access to iOS device metadata from Windows machines using native communication protocols.",
     "image": "NetimobiledeviceImage",
-    "technologies": ["Dotnet Core", "C#", "iOS", "Scraping"],
+    "technologies": [
+      "Dotnet Core",
+      "C#",
+      "iOS",
+      "Scraping"
+    ],
     "links": {
       "github": "https://github.com/artehe/Netimobiledevice"
     },
@@ -424,7 +473,7 @@
       "Percona PMM"
     ],
     "links": {
-      "live": "https://tmx-web-bterbta3czakfpcq.z03.azurefd.net/auth"
+      "live": "https://telemedix.net"
     },
     "type": "client",
     "featured": true,
@@ -535,7 +584,14 @@
     "title": "Python Package Visualizer",
     "description": "A VS Code & Cursor extension to visualize, manage, and audit Python workspace dependencies — with version checks, CVE badges, unused package detection, dependency graph, and one-click updates.",
     "image": "PythonPackageVisualizerImage",
-    "technologies": ["TypeScript", "VS Code Extension API", "D3.js", "Python", "PyPI", "pip"],
+    "technologies": [
+      "TypeScript",
+      "VS Code Extension API",
+      "D3.js",
+      "Python",
+      "PyPI",
+      "pip"
+    ],
     "links": {
       "github": "https://github.com/Elanchezhiyan-P/python-package-visualizer",
       "live": "https://marketplace.visualstudio.com/items?itemName=Elanchezhiyan-P.python-package-visualizer"
