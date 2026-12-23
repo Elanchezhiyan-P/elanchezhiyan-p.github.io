@@ -1,13 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, ExternalLink, Github, Filter, LogIn, Star, Search, X } from "lucide-react";
+import { BookOpen, ExternalLink, Github, Filter, LogIn, Star, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CaseStudyFeature, CaseStudyLink } from "@/components/CaseStudyLinks";
 import { ReviewQuote } from "@/components/ReviewQuote";
 import { ExpertiseScene } from "@/components/ExpertiseScene";
-import { caseStudyFor } from "@/data/caseStudies";
+import { caseStudies, caseStudyFor } from "@/data/caseStudies";
 import { sentenceForProject } from "@/data/relatedTestimonials";
 import { FilterSelect } from "@/components/FilterSelect";
 import { Helmet } from "react-helmet-async";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import projectsData from "../data/projects.json";
 import SeahorseImage from "@/assets/project/Seahorse.webp";
 import MpsImage from "@/assets/project/MPS.webp";
@@ -55,6 +56,8 @@ const MotionCard = motion.create(Card);
 
 interface ProjectLinksProps {
   links: { github?: string; live?: string; liveRequiresSignIn?: boolean };
+  /** The card already has a case study button, so these links step back. */
+  secondary?: boolean;
 }
 
 /** Says which links exist without guessing why the others do not. */
@@ -69,8 +72,8 @@ const linkNote = ({ github, live, liveRequiresSignIn }: ProjectLinksProps["links
     .join(" ");
 };
 
-const ProjectLinks: React.FC<ProjectLinksProps> = ({ links }) => {
-  const note = linkNote(links);
+const ProjectLinks: React.FC<ProjectLinksProps> = ({ links, secondary }) => {
+  const note = secondary && !links.liveRequiresSignIn ? "" : linkNote(links);
   return (
     <>
       {(links.github || links.live) && (
@@ -99,7 +102,12 @@ const ProjectLinks: React.FC<ProjectLinksProps> = ({ links }) => {
             <Button
               size="sm"
               asChild
-              className="flex-1 transition-all duration-300 bg-blue-600 hover:bg-blue-700 theme-green:bg-green-700 theme-green:hover:bg-green-800 text-white shadow-sm hover:shadow-md"
+              variant={secondary ? "outline" : "default"}
+              className={`flex-1 transition-all duration-300 ${
+                secondary
+                  ? "border-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:border-gray-500 dark:hover:bg-gray-800"
+                  : "bg-blue-600 hover:bg-blue-700 theme-green:bg-green-700 theme-green:hover:bg-green-800 text-white shadow-sm hover:shadow-md"
+              }`}
             >
               <a
                 href={links.live}
@@ -173,6 +181,16 @@ const Projects = () => {
     );
     return () => clearTimeout(timer);
   }, [openedFromLink]);
+  const caseStudiesRef = useRef<HTMLElement>(null);
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash !== "#case-studies") return;
+    const timer = setTimeout(
+      () => caseStudiesRef.current?.scrollIntoView({ block: "start" }),
+      100,
+    );
+    return () => clearTimeout(timer);
+  }, [hash]);
   const [projects] = useState(() => projectsData.filter((p) => !p.hidden));
 
   // Smaller copies: these frames are at most 380px wide and load first.
@@ -324,6 +342,32 @@ const Projects = () => {
         </div>
       </div>
 
+      {!query && filter === "all" && (
+        <section
+          ref={caseStudiesRef}
+          id="case-studies"
+          aria-labelledby="case-studies-title"
+          className="mb-10 scroll-mt-24 md:mb-14"
+        >
+          <h2 id="case-studies-title" className="font-plex text-2xl font-bold tracking-tight text-slate-900 dark:text-white md:text-3xl">
+            Case studies
+          </h2>
+          <p className="mt-1 text-gray-600 dark:text-gray-300">What the problem was, what I did and why.</p>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <li className="sm:col-span-2">
+              <CaseStudyFeature study={caseStudyFor("dotnet-api-speed")!} />
+            </li>
+            {caseStudies
+              .filter((study) => study.slug !== "dotnet-api-speed")
+              .map((study) => (
+                <li key={study.slug}>
+                  <CaseStudyLink study={study} layout="card" />
+                </li>
+              ))}
+          </ul>
+        </section>
+      )}
+
       {/* Quick Look steps aside during a search or filter, so the results follow the controls. */}
       {!query && filter === "all" && (
         <div className="mb-8 md:mb-12 glass rounded-2xl md:rounded-3xl p-4 md:p-8 border border-white/20 backdrop-blur-xl">
@@ -353,7 +397,7 @@ const Projects = () => {
                 ? "ring-2 ring-blue-500 ring-opacity-50 dark:ring-blue-400 theme-green:ring-green-500 theme-green:dark:ring-green-400 shadow-lg"
                 : ""
             }`}
-            initial={reduce ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-32px" }} transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : (index % 3) * 0.08 }}
+            initial={reduce || openedFromLink ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-32px" }} transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : (index % 3) * 0.08 }}
           >
             {project.featured && (
               <div className="absolute top-3 right-3 z-10">
@@ -426,14 +470,14 @@ const Projects = () => {
               {caseStudy && (
                 <Link
                   to={`/projects/${caseStudy.slug}/`}
-                  className="mb-4 inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-blue-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:text-blue-300 theme-green:text-green-700 theme-green:focus-visible:ring-green-600 theme-green:dark:text-green-300"
+                  className="mb-3 flex min-h-11 items-center justify-center gap-2 rounded-md bg-blue-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 theme-green:bg-green-700 theme-green:hover:bg-green-800 theme-green:focus-visible:ring-green-600"
                 >
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
                   Read the case study
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               )}
 
-              <ProjectLinks links={project.links} />
+              <ProjectLinks links={project.links} secondary={Boolean(caseStudy)} />
               {review && <ReviewQuote review={review} className="mt-5" />}
             </CardContent>
           </MotionCard>

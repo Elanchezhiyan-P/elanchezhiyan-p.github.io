@@ -651,6 +651,32 @@
     "projectType": "Web Application"
   },
   {
+    "id": "dotnet-api-speed",
+    "title": ".NET API Speed Fix",
+    "description": "A dashboard API cut from about 8 seconds to 200 milliseconds by fixing its queries, indexes, blocking calls and caching.",
+    "image": "",
+    "technologies": [
+      "ASP.NET Core 8",
+      "EF Core 8",
+      "SQL Server",
+      "Redis",
+      "Azure App Service"
+    ],
+    "links": {
+      "medium": "https://elanchezhiyan-p.medium.com/our-net-api-was-taking-8-seconds-to-respond-heres-how-i-brought-it-down-to-200ms-850e064a59f2"
+    },
+    "type": "client",
+    "featured": false,
+    "keyFeatures": [
+      "47 database queries reduced to 5",
+      "Slowest query cut from 250 ms to 12 ms with an index",
+      "Independent queries run in parallel",
+      "In-memory and Redis caching"
+    ],
+    "technicalImplementation": "Profiled with MiniProfiler, SQL Server Profiler and Application Insights. EF Core projections replaced repeated queries, composite indexes replaced full table scans, database calls became asynchronous and parallel, and rarely changing data is cached.",
+    "projectType": "Web API Application"
+  },
+  {
     "id": "cadem",
     "title": "CADEM Ballot Image Portal",
     "description": "A portal for election paper-ballot images, with batch uploads, automatic processing and image search.",

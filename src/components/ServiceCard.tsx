@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, X } from "lucide-react";
+import { CaseStudyLink } from "@/components/CaseStudyLinks";
 import { ReviewQuote } from "@/components/ReviewQuote";
 import { ServiceRouteMap } from "@/components/ServiceRouteMap";
 import { ServiceScene } from "@/components/ServiceScene";
@@ -107,13 +108,10 @@ export const ServiceCard: React.FC<{ offer: Offer }> = ({ offer }) => {
               <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">{offer.forWho}</p>
               <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">{offer.outcome}</p>
               {caseStudy && (
-                <Link
-                  to={`/projects/${caseStudy.slug}/`}
-                  className={`mt-2 inline-flex min-h-11 items-center gap-2 rounded text-[15px] font-semibold text-blue-700 hover:underline dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300 ${FOCUS}`}
-                >
-                  Read the {caseStudy.name} case study
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <div className="mt-6">
+                  <h3 className={HEADING}>Case study</h3>
+                  <CaseStudyLink study={caseStudy} />
+                </div>
               )}
               {review && <ReviewQuote review={review} className="mt-5" />}
             </div>

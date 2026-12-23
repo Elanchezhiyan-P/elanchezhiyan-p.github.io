@@ -199,6 +199,70 @@ const SCENES: Record<string, React.ReactNode> = {
       <Bar x={202} y={150} width={50} />
     </>
   ),
+  // A coded hospital file becomes a readable page.
+  "clinical-pdf": (
+    <>
+      <Box x={36} y={30} width={98} height={140} />
+      <path d="M60 52 L50 60 L60 68 M110 52 L120 60 L110 68 M90 50 L80 70" strokeWidth={3} className={MAIN_LINE} />
+      {[84, 98, 112, 126, 140, 154].map((y, i) => (
+        <Bar key={y} x={[50, 58, 66, 66, 58, 50][i]} y={y} width={[44, 58, 40, 52, 34, 48][i]} />
+      ))}
+      <path d="M146 100 H176 M168 92 L176 100 L168 108" strokeWidth={3} className={MAIN_LINE} />
+      <Box x={188} y={18} width={100} height={164} />
+      <path d="M188 46 V25 a7 7 0 0 1 7 -7 H281 a7 7 0 0 1 7 7 V46 Z" className={MAIN} />
+      <path d="M204 26 V38 M198 32 H210" strokeWidth={4} className={TICK} />
+      <Bar x={220} y={30} width={50} className="fill-white dark:fill-slate-950" />
+      {[60, 94, 128].map((y, i) => (
+        <React.Fragment key={y}>
+          <Bar x={200} y={y} width={34} className={MAIN} />
+          <Bar x={200} y={y + 11} width={[74, 62, 70][i]} />
+          <Bar x={200} y={y + 21} width={[56, 72, 46][i]} />
+        </React.Fragment>
+      ))}
+      <rect x={236} y={156} width={52} height={26} rx={7} className={SPOT} />
+      <path d="M252 169 L259 176 L272 162" strokeWidth={4} className={INK_ON_SPOT} />
+    </>
+  ),
+  // Response time falls with each fix.
+  "api-speed": (
+    <>
+      <path d="M34 176 H288" className={INK} />
+      {[132, 62, 40, 24, 14].map((height, i) => (
+        <Bar key={height} x={42 + i * 34} y={174 - height} width={24} height={height} className={i === 4 ? SPOT : i === 0 ? SOFT : MAIN} />
+      ))}
+      <path d="M84 48 C112 84 140 116 192 142 M180 142 H192 L188 130" strokeWidth={3} className={MAIN_LINE} />
+      <rect x={233} y={24} width={18} height={12} rx={3} className={MAIN} />
+      <circle cx={242} cy={78} r={42} className={PAPER} />
+      <path d="M242 78 L242 44 A34 34 0 0 1 271 61 Z" className={SPOT} />
+      <path d="M242 78 L262 66" strokeWidth={4} className={MAIN_LINE} />
+      <circle cx={242} cy={78} r={5} className={MAIN} />
+      <path d="M242 42 V47 M278 78 H273 M242 114 V109 M206 78 H211" className={INK} />
+    </>
+  ),
+  // Marks on a sheet are read, and an unclear one is flagged.
+  "answer-sheet": (
+    <>
+      <Box x={36} y={16} width={118} height={168} />
+      <Bar x={48} y={30} width={56} className={MAIN} />
+      <Bar x={48} y={41} width={36} />
+      <rect x={43} y={118} width={104} height={22} rx={6} className={SPOT} />
+      {[65, 86, 107, 129, 151, 171].map((y, row) => (
+        <React.Fragment key={y}>
+          <Bar x={49} y={y - 2} width={10} height={4} />
+          {[74, 94, 114, 134].map((x, col) => (
+            <circle key={x} cx={x} cy={y} r={6.5} className={(row === 3 ? [1, 3] : [[2], [0], [3], [], [1], [2]][row]).includes(col) ? MAIN : PAPER} />
+          ))}
+        </React.Fragment>
+      ))}
+      <path d="M154 86 H190 M182 78 L190 86 L182 94 M154 129 H190 M182 121 L190 129 L182 137" strokeWidth={3} className={MAIN_LINE} />
+      <Box x={200} y={64} width={88} height={42} />
+      <Done x={220} y={85} />
+      <Bar x={238} y={82} width={36} />
+      <rect x={200} y={114} width={88} height={42} rx={7} className={SPOT} />
+      <path d="M220 124 V137 M220 145 V146" strokeWidth={5} className={INK_ON_SPOT} />
+      <Bar x={238} y={132} width={36} className="fill-slate-900" />
+    </>
+  ),
   // One image picked out of a set of scanned paper ballots.
   cadem: (
     <>

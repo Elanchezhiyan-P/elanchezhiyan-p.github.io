@@ -18,15 +18,17 @@ type SentenceKey = keyof typeof SENTENCES;
 
 const BY_OFFER: Partial<Record<OfferId, SentenceKey>> = {
   "performance-audit": "scale",
-  "azure-cloud": "scale",
+  "azure-cloud": "architecture",
   "code-review": "architecture",
   "legacy-modernisation": "dotnet",
-  "api-integration": "dotnet",
+  "api-integration": "scale",
   "healthcare-integration": "complexity",
 };
 const BY_PROJECT: Record<string, SentenceKey> = {
   "anjaneyas-associates": "anjaneyas",
-  scantron: "scale",
+  // Matched to the project each person worked on.
+  scantron: "architecture",
+  ghl: "scale",
   telemedix: "mentoring",
 };
 

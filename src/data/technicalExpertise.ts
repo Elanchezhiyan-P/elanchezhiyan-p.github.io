@@ -124,10 +124,7 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         title: "From 8 seconds to 200 ms",
         detail:
           "How I tracked down a slow .NET API and fixed it, step by step.",
-        link: {
-          label: "the article",
-          to: "https://elanchezhiyan-p.medium.com/our-net-api-was-taking-8-seconds-to-respond-heres-how-i-brought-it-down-to-200ms-850e064a59f2",
-        },
+        link: { label: ".NET API Speed Fix", to: "/projects/dotnet-api-speed/" },
       },
       {
         title: "A published NuGet package",
@@ -420,7 +417,7 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         title: "Scanned answer sheets",
         detail:
           "A vision model reads marked answers into structured data, with checks for poor scans and doubtful answers.",
-        link: { label: "Math Kangaroo", to: "/projects/?search=Math%20Kangaroo" },
+        link: { label: "Math Kangaroo", to: "/projects/math-kangaroo/" },
       },
     ],
     core: [
@@ -518,7 +515,7 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         title: "Discharge summaries as PDFs",
         detail:
           "Reads C-CDA discharge files and turns them into clean, printable summaries.",
-        link: { label: "Clinical Discharge PDF Engine", to: "/projects/?search=Clinical%20Discharge%20PDF%20Engine" },
+        link: { label: "Clinical Discharge PDF Engine", to: "/projects/clinical-discharge-pdf-engine/" },
       },
     ],
     core: [
