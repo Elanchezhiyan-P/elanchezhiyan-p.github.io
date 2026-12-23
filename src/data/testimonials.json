@@ -1,5 +1,19 @@
 [
   {
+    "id": 7,
+    "name": "Mahaguru V",
+    "role": "Application Security Engineer",
+    "company": "TeleMEDix project",
+    "quote": "I had the opportunity to work under Elanchezhiyan's mentorship on the Telemedix project, a healthcare-domain application, where I contributed as an Application Security Engineer. He was an excellent mentor who provided valuable guidance, technical insights, and continuous support throughout the project. His ability to guide the team, share knowledge, and approach challenges with a practical mindset made a significant difference in my professional growth. I'm grateful for his mentorship and the opportunity to work with him. I highly recommend Elanchezhiyan for his technical leadership, mentoring abilities, and commitment to team success.",
+    "avatar": "/testimonial-images/mahaguru-v.webp",
+    "rating": 5,
+    "linkedin": "https://www.linkedin.com/in/mahaguruv/",
+    "tags": [
+      "Leadership",
+      "Teamwork"
+    ]
+  },
+  {
     "id": 1,
     "name": "Senthil Kumar D",
     "role": "Founder of Anjaneyas Associates",

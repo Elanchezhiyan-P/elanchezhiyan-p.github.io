@@ -9,6 +9,9 @@ const breadcrumbMap: Record<string, string> = {
   "/": "Home",
   "/about": "About",
   "/projects": "Projects",
+  "/projects/scantron": "Scantron case study",
+  "/projects/telemedix": "TeleMEDix case study",
+  "/projects/ai-document-chatbot": "AI Document Chatbot case study",
   "/services": "Services",
   "/blog": "Blog",
   "/testimonials": "Testimonials",
@@ -18,7 +21,11 @@ const breadcrumbMap: Record<string, string> = {
 export const JsonLd = () => {
   const location = useLocation();
   const currentPath = normalizePath(location.pathname);
-  const currentPageName = breadcrumbMap[currentPath] || "Page";
+  // "/projects/scantron" gives "/projects" then "/projects/scantron".
+  const trail = currentPath
+    .split("/")
+    .filter(Boolean)
+    .map((_, index, parts) => `/${parts.slice(0, index + 1).join("/")}`);
   const yearsOfExperience = calculateYearsOfExperience();
 
   const personSchema = {
@@ -88,16 +95,12 @@ export const JsonLd = () => {
         name: "Home",
         item: BASE_URL,
       },
-      ...(currentPath !== "/"
-        ? [
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: currentPageName,
-              item: `${BASE_URL}${currentPath}/`,
-            },
-          ]
-        : []),
+      ...trail.map((path, index) => ({
+        "@type": "ListItem",
+        position: index + 2,
+        name: breadcrumbMap[path] || "Page",
+        item: `${BASE_URL}${path}/`,
+      })),
     ],
   };
 

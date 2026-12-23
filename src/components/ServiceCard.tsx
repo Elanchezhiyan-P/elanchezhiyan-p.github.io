@@ -1,9 +1,12 @@
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, X } from "lucide-react";
+import { ReviewQuote } from "@/components/ReviewQuote";
 import { ServiceRouteMap } from "@/components/ServiceRouteMap";
 import { ServiceScene } from "@/components/ServiceScene";
+import { caseStudies } from "@/data/caseStudies";
 import { routeTime, type Offer } from "@/data/offers";
+import { sentenceForOffer } from "@/data/relatedTestimonials";
 
 const FOCUS =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 theme-green:focus-visible:ring-green-600";
@@ -16,6 +19,8 @@ const HEADING = "mb-3 font-plex text-lg font-semibold text-slate-900 dark:text-w
  */
 export const ServiceCard: React.FC<{ offer: Offer }> = ({ offer }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const review = sentenceForOffer(offer.id);
+  const caseStudy = caseStudies.find((study) => study.offer === offer.id);
   const titleId = `${offer.id}-title`;
 
   return (
@@ -39,7 +44,10 @@ export const ServiceCard: React.FC<{ offer: Offer }> = ({ offer }) => {
           </h3>
           <p className="mb-5 mt-1 text-sm text-slate-600 dark:text-slate-300">{offer.name}</p>
           <div className="mt-auto flex items-center justify-between gap-3 text-sm">
-            <span className="text-slate-600 dark:text-slate-300">{routeTime(offer)}</span>
+            <span className="text-slate-600 dark:text-slate-300">
+              {offer.price && <strong className="block font-semibold text-slate-900 dark:text-white">{offer.price}</strong>}
+              {routeTime(offer)}
+            </span>
             <span
               aria-hidden="true"
               className="inline-flex items-center gap-1.5 font-semibold text-blue-700 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300"
@@ -98,6 +106,16 @@ export const ServiceCard: React.FC<{ offer: Offer }> = ({ offer }) => {
               <h3 className={HEADING}>Who it suits</h3>
               <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">{offer.forWho}</p>
               <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">{offer.outcome}</p>
+              {caseStudy && (
+                <Link
+                  to={`/projects/${caseStudy.slug}/`}
+                  className={`mt-2 inline-flex min-h-11 items-center gap-2 rounded text-[15px] font-semibold text-blue-700 hover:underline dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300 ${FOCUS}`}
+                >
+                  Read the {caseStudy.name} case study
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
+              {review && <ReviewQuote review={review} className="mt-5" />}
             </div>
           </div>
         </div>

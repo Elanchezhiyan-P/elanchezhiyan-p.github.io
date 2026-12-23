@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ExternalLink, Github, Filter, LogIn, Star, Search, X } from "lucide-react";
+import { ArrowRight, ExternalLink, Github, Filter, LogIn, Star, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ReviewQuote } from "@/components/ReviewQuote";
+import { caseStudyFor } from "@/data/caseStudies";
+import { sentenceForProject } from "@/data/relatedTestimonials";
 import { FilterSelect } from "@/components/FilterSelect";
 import { Helmet } from "react-helmet-async";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import projectsData from "../data/projects.json";
 import SeahorseImage from "@/assets/project/Seahorse.webp";
 import MpsImage from "@/assets/project/MPS.webp";
@@ -337,7 +340,11 @@ const Projects = () => {
         </div>
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-        {filteredProjects.map((project, index) => (
+        {filteredProjects.map((project, index) => {
+          const caseStudy = caseStudyFor(project.id);
+          // The case study page carries the review for projects that have one.
+          const review = caseStudy ? undefined : sentenceForProject(project.id);
+          return (
           <MotionCard
             key={project.id}
             className={`group overflow-hidden hover:shadow-xl transition-shadow duration-500 relative ${
@@ -411,10 +418,22 @@ const Projects = () => {
                 )}
               </div>
 
+              {caseStudy && (
+                <Link
+                  to={`/projects/${caseStudy.slug}/`}
+                  className="mb-4 inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-blue-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:text-blue-300 theme-green:text-green-700 theme-green:focus-visible:ring-green-600 theme-green:dark:text-green-300"
+                >
+                  Read the case study
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
+
               <ProjectLinks links={project.links} />
+              {review && <ReviewQuote review={review} className="mt-5" />}
             </CardContent>
           </MotionCard>
-        ))}
+          );
+        })}
       </div>
     </div>
     </>

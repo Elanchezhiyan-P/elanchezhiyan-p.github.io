@@ -10,6 +10,9 @@ export default {
 		"./components/**/*.{ts,tsx}",
 		"./app/**/*.{ts,tsx}",
 		"./src/**/*.{ts,tsx}",
+		// UI kit files no page uses: scanning them only adds dead CSS to every page.
+		// Take a name off this list when a page starts using it (npm run check:site tests this).
+		"!./src/components/ui/{alert-dialog,alert,aspect-ratio,avatar,breadcrumb,carousel,checkbox,collapsible,context-menu,dialog,dropdown-menu,hover-card,input,label,menubar,navigation-menu,pagination,phone-mockups-1,popover,progress,radio-group,scroll-area,separator,sheet,sidebar,skeleton,slider,sonner,switch,table,tabs,textarea,toggle-group,toggle,tooltip}.tsx",
 	],
 	prefix: "",
 	theme: {

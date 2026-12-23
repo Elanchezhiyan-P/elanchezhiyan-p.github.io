@@ -20,6 +20,9 @@
  * Later additions, and every `work` example, come from the published resume
  * (public/resume) and src/data/projects.json. Keep figures in step with them.
  *
+ * Entries that repeated another one (such as "React with .NET" beside "React")
+ * were merged later; no technology was dropped.
+ *
  * Regrouped from the original 12 flat categories into 6 capability domains
  * that mirror how the work actually breaks down (cloud, backend, APIs,
  * data, reliability, architecture) instead of how the tools happened to be
@@ -73,19 +76,19 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         title: "Scaling with demand",
         detail:
           "Service Bus, Event Grid and Functions handle 10K+ assessments a month, with Container Apps scaling automatically.",
-        link: { label: "Scantron", to: "/projects/?search=Scantron" },
+        link: { label: "Scantron", to: "/projects/scantron/" },
       },
       {
         title: "Ballot image portal",
         detail:
           "Built on .NET 10 and Azure SQL, with AzCopy batch uploads to Blob Storage and processing triggered by Event Grid.",
-        link: { label: "Scantron", to: "/projects/?search=Scantron" },
+        link: { label: "Scantron", to: "/projects/scantron/" },
       },
       {
         title: "Cosmos DB tuning",
         detail:
           "Investigated hot partitions and throttling in a graph database, and planned its move to serverless capacity.",
-        link: { label: "TeleMEDix", to: "/projects/?search=TeleMEDix" },
+        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
     ],
     core: [
@@ -153,19 +156,16 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: ".NET 8 and .NET 10" },
       { name: "ASP.NET MVC" },
       { name: "Entity Framework Core" },
-      { name: ".NET Core Web Applications" },
       { name: "ASP.NET Core Web API" },
-      { name: ".NET Core API Development" },
       { name: ".NET Framework Applications" },
     ],
     supporting: [
       { name: ".NET MAUI" },
       { name: "Android & iOS Development" },
-      { name: ".NET with NHibernate" },
-      { name: ".NET with IoC Pattern" },
+      { name: "NHibernate" },
+      { name: "Dependency Injection (IoC)" },
       { name: "Windows Applications" },
       { name: "Windows Services" },
-      { name: "Node.js (TypeScript) Services" },
       { name: "Node.js" },
       { name: "Python" },
       { name: "FastAPI" },
@@ -173,18 +173,12 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: "Angular" },
       { name: "TypeScript" },
       { name: "JavaScript" },
-      { name: "Environment-Based Configuration" },
-      { name: ".NET with AI/ML Integration" },
       { name: "Adobe ColdFusion" },
       { name: "PHP" },
-      { name: ".NET Core with PLC Integration" },
-      { name: ".NET Core with RFID Readers" },
-      { name: ".NET Core with iOS" },
-      { name: ".NET with ReactJS" },
-      { name: "Angular with .NET" },
-      { name: "React with .NET" },
-      { name: "Next.Js" },
-      { name: "Nest.Js" },
+      { name: "PLC Integration" },
+      { name: "RFID Readers" },
+      { name: "Next.js" },
+      { name: "NestJS" },
       { name: "Hangfire" },
       { name: "SignalR" },
     ],
@@ -206,7 +200,7 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         title: "Claims and eligibility",
         detail:
           "Evaluated and integrated Stedi, Healthie and Medplum for eligibility checks and claims workflows.",
-        link: { label: "TeleMEDix", to: "/projects/?search=TeleMEDix" },
+        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
         title: "Course data from Canvas",
@@ -230,7 +224,6 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: "Healthie (GraphQL / Claims)" },
     ],
     supporting: [
-      { name: ".NET API Applications" },
       { name: "Medplum (FHIR Platform)" },
       { name: "NetSuite" },
       { name: "HubSpot" },
@@ -240,8 +233,6 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: "ProcessMaker" },
       { name: "QuestionPro" },
       { name: "HubSpot Forms & Lead Tracking" },
-      { name: ".NET with Selenium Automation" },
-      { name: ".NET with PhantomJS Scraping" },
       { name: "Selenium Automation" },
       { name: "PhantomJS Scraping" },
       { name: "HTML2Canvas" },
@@ -264,7 +255,7 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         title: "Reports in minutes",
         detail:
           "A Power BI star schema cut report preparation from about 2 hours to under 15 minutes.",
-        link: { label: "Scantron", to: "/projects/?search=Scantron" },
+        link: { label: "Scantron", to: "/projects/scantron/" },
       },
       {
         title: "Less manual reporting",
@@ -275,7 +266,7 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         title: "Clinical knowledge graph",
         detail:
           "Guideline sections, recommendations and the links between them, stored in Cosmos DB Gremlin.",
-        link: { label: "TeleMEDix", to: "/projects/?search=TeleMEDix" },
+        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
         title: "Faster EF Core queries",
@@ -326,13 +317,13 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         title: "Safer releases",
         detail:
           "Blue-green deployments that reduced release downtime, with SAST and DAST checks as quality gates.",
-        link: { label: "Scantron", to: "/projects/?search=Scantron" },
+        link: { label: "Scantron", to: "/projects/scantron/" },
       },
       {
         title: "Problems seen early",
         detail:
           "Prometheus, Grafana and Percona PMM watch the application and its databases, and send alerts to Slack.",
-        link: { label: "TeleMEDix", to: "/projects/?search=TeleMEDix" },
+        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
         title: "Build and test pipelines",
@@ -397,7 +388,7 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         title: "Work that runs in the background",
         detail:
           "Submissions and scoring run asynchronously through Service Bus and Functions.",
-        link: { label: "Scantron", to: "/projects/?search=Scantron" },
+        link: { label: "Scantron", to: "/projects/scantron/" },
       },
       {
         title: "Direction for six products",
@@ -440,19 +431,19 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         title: "Answers from your documents",
         detail:
           "A production RAG chatbot with streamed answers, Redis caching and cost tracking per feature. Low-confidence answers go to a person.",
-        link: { label: "AI Document Chatbot", to: "/projects/?search=AI%20Document%20Chatbot" },
+        link: { label: "AI Document Chatbot", to: "/projects/ai-document-chatbot/" },
       },
       {
         title: "Checked before it is shown",
         detail:
           "Clinical recommendations are tested against rules, guidelines and a knowledge graph before anyone sees them.",
-        link: { label: "TeleMEDix", to: "/projects/?search=TeleMEDix" },
+        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
         title: "Safe database access for AI",
         detail:
           "Custom MCP servers that let AI tools read data but never change it.",
-        link: { label: "Scantron", to: "/projects/?search=Scantron" },
+        link: { label: "Scantron", to: "/projects/scantron/" },
       },
       {
         title: "Scanned answer sheets",
@@ -505,7 +496,7 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         title: "Patient data protection",
         detail:
           "HIPAA-aligned handling of health and personal data, with five access roles.",
-        link: { label: "TeleMEDix", to: "/projects/?search=TeleMEDix" },
+        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
         title: "Hardened production systems",
@@ -544,19 +535,19 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         title: "One medical record",
         detail:
           "Records from Kno2, Epic and Fasten Health, plus data from Apple Health, Fitbit, Garmin and Strava, brought together for each patient.",
-        link: { label: "TeleMEDix", to: "/projects/?search=TeleMEDix" },
+        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
         title: "Sharing between organizations",
         detail:
           "Record retrieval across healthcare organizations through TEFCA and Individual Access Services.",
-        link: { label: "TeleMEDix", to: "/projects/?search=TeleMEDix" },
+        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
         title: "Support for clinical decisions",
         detail:
           "Decision support across 19 clinical domains, and AI-assisted checks before a visit.",
-        link: { label: "TeleMEDix", to: "/projects/?search=TeleMEDix" },
+        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
         title: "Discharge summaries as PDFs",

@@ -20,6 +20,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { hasPrerenderedContent } from "@/utils/prerendered";
 import ElanPortrait from "@/assets/elan-portrait-transparent.webp";
+import ElanPortraitSmall from "@/assets/elan-portrait-transparent-540.webp";
 
 const VIEWPORT = { once: true, margin: "-80px" };
 
@@ -263,7 +264,7 @@ const About = () => {
                 variants={fadeUp}
                 className="relative isolate flex h-[360px] md:h-[460px] items-end pt-10 justify-center overflow-hidden rounded-2xl border border-indigo-100 dark:border-slate-800 bg-gradient-to-b from-indigo-50 via-white to-indigo-100 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 theme-green:dark:to-emerald-950 theme-green:from-emerald-50 theme-green:to-emerald-100 shadow-lg shadow-indigo-100/50"
               >
-                <img src={ElanPortrait} alt="Portrait of Elanchezhiyan in a dark suit" width={724} height={965} className="absolute inset-0 h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_62%,rgba(0,0,0,0.5)_82%,transparent_100%)]" decoding="async" />
+                <img src={ElanPortrait} srcSet={`${ElanPortraitSmall} 540w, ${ElanPortrait} 724w`} sizes="(min-width: 768px) 460px, 300px" alt="Portrait of Elanchezhiyan in a dark suit" width={724} height={965} className="absolute inset-0 h-full w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_62%,rgba(0,0,0,0.5)_82%,transparent_100%)]" decoding="async" />
                                 <div className="absolute left-3 bottom-3 z-10 rounded-full border border-white/60 dark:border-white/10 bg-white/70 dark:bg-slate-800/70 backdrop-blur px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
                   Team Lead | Full Stack .NET Developer
                 </div>
@@ -273,7 +274,7 @@ const About = () => {
         </motion.section>
 
         {/* Experience Timeline */}
-        <section className="mb-6 md:mb-12">
+        <section className="skip-offscreen mb-6 md:mb-12">
           <motion.h2 initial={prefersReducedMotion ? false : "hidden"} whileInView="show" viewport={VIEWPORT} variants={fadeUp} className="text-2xl md:text-4xl lg:text-5xl font-bold text-center mb-6 md:mb-12 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 theme-green:from-green-600 theme-green:dark:from-green-400 theme-green:via-emerald-600 theme-green:dark:via-emerald-400 theme-green:to-teal-600 theme-green:dark:to-teal-400 bg-clip-text text-transparent">
             Professional Journey
           </motion.h2>
@@ -288,9 +289,13 @@ const About = () => {
         <AvatarBand />
 
         {/* Technical Expertise Section */}
-        <TechnicalExpertise />
+        <div className="skip-offscreen">
+          <TechnicalExpertise />
+        </div>
 
-        <Certifications />
+        <div className="skip-offscreen">
+          <Certifications />
+        </div>
 
         {/* Call to Action */}
         <BuildCTA />
@@ -486,13 +491,21 @@ const TrailJourney: React.FC<{ experiences: Experience[] }> = ({
         className="absolute inset-0 -z-30 bg-gradient-to-b from-sky-100 via-emerald-50/60 to-teal-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-950 theme-green:dark:to-emerald-950 theme-green:from-green-50 theme-green:via-emerald-50 theme-green:to-teal-100"
         aria-hidden="true"
       />
-      <img
-        src="/about-bg.webp"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 -z-20 w-full h-full object-cover object-top dark:opacity-40"
-      />
+      {/* The static HTML always holds this wide timeline, so phones, which
+          switch to MobileTimeline, get an empty image instead of the backdrop. */}
+      <picture>
+        <source
+          media="(max-width: 767px)"
+          srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+        />
+        <img
+          src="/about-bg.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="absolute inset-0 -z-20 w-full h-full object-cover object-top dark:opacity-40"
+        />
+      </picture>
       <div
         className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-white/50 dark:to-slate-950/60"
         aria-hidden="true"

@@ -138,7 +138,12 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     { name: "Contact", href: "/contact/", icon: Phone },
   ];
 
-  const isActive = (path: string) => normalizePath(location.pathname) === normalizePath(path);
+  // A page inside a section, such as a case study, keeps its section marked.
+  const isActive = (path: string) => {
+    const current = normalizePath(location.pathname);
+    const target = normalizePath(path);
+    return current === target || (target !== "/" && current.startsWith(`${target}/`));
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-blue-50/70 dark:from-slate-900 dark:to-slate-950 theme-green:from-green-50 theme-green:to-emerald-50/70 theme-green:dark:from-green-950 theme-green:dark:to-slate-950 transition-colors duration-500">

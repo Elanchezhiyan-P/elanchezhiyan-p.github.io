@@ -8,8 +8,11 @@
     "build": "vite build && node scripts/prerender.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "check:site": "node scripts/check-site.mjs",
+    "check": "npm run lint && npm run typecheck && npm run build && npm run check:site",
     "preview": "vite preview",
-    "predeploy": "npm run build",
+    "predeploy": "npm run check",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {

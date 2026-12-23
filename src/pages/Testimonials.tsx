@@ -37,6 +37,7 @@ const HIGHLIGHTS: Record<number, string> = {
   4: "consistently exceeded our expectations and delivered on time",
   5: "A great person to work with and learn from",
   6: "consistently drives the delivery of scalable, high-quality solutions",
+  7: "technical leadership, mentoring abilities, and commitment to team success",
 };
 
 const LABELS = Array.from(

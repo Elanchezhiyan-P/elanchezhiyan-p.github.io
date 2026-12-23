@@ -6,10 +6,12 @@ import { MotionConfig } from "@/lib/motion";
 import { JsonLd } from "@/components/JsonLd";
 import About from "@/pages/About";
 import Blog from "@/pages/Blog";
+import CaseStudy from "@/pages/CaseStudy";
 import Contact from "@/pages/Contact";
 import Projects from "@/pages/Projects";
 import Services from "@/pages/Services";
 import Testimonials from "@/pages/Testimonials";
+import { caseStudies } from "@/data/caseStudies";
 
 const pages: Record<string, ComponentType> = {
   "/about": About,
@@ -18,7 +20,13 @@ const pages: Record<string, ComponentType> = {
   "/blog": Blog,
   "/testimonials": Testimonials,
   "/contact": Contact,
+  ...Object.fromEntries(caseStudies.map(({ slug }) => [`/projects/${slug}`, CaseStudy])),
 };
+
+/** Title and description of the case study pages, for scripts/prerender.mjs. */
+export const caseStudyRoutes = Object.fromEntries(
+  caseStudies.map(({ slug, seo }) => [`/projects/${slug}`, seo]),
+);
 
 /**
  * Build-time only (loaded by scripts/prerender.mjs, never bundled into the

@@ -640,3 +640,13 @@ html {
       radial-gradient(farthest-side, #000 97%, transparent) 0 0 / calc(2 * var(--r)) calc(2 * var(--r)) round;
   }
 }
+
+/* Long sections below the first screen: the browser skips their layout until
+   they are close to view. The padding keeps focus rings and shadows, which this
+   would otherwise cut off at the section's edge. */
+.skip-offscreen {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
+}

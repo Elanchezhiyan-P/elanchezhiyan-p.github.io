@@ -173,6 +173,32 @@ const SCENES: Record<string, React.ReactNode> = {
       <path d="M232 104 V114" strokeWidth={5} className={INK_ON_SPOT} />
     </>
   ),
+  // A marked answer sheet becomes a report.
+  scantron: (
+    <>
+      <g transform="rotate(-4 88 100)">
+        <Box x={36} y={18} width={104} height={164} />
+        <path d="M36 44 V25 a7 7 0 0 1 7 -7 H133 a7 7 0 0 1 7 7 V44 Z" className={MAIN} />
+        <Bar x={48} y={29} width={44} className="fill-white dark:fill-slate-950" />
+        {[62, 82, 102, 122, 142, 162].map((y, row) => (
+          <React.Fragment key={y}>
+            <Bar x={48} y={y - 2} width={10} height={4} />
+            {[72, 88, 104, 120].map((x, col) => (
+              <circle key={x} cx={x} cy={y} r={5.5} className={col === [1, 3, 0, 2, 1, 3][row] ? MAIN : INK} />
+            ))}
+          </React.Fragment>
+        ))}
+      </g>
+      <path d="M152 100 H178 M170 92 L178 100 L170 108" strokeWidth={3} className={MAIN_LINE} />
+      <Box x={190} y={34} width={98} height={132} />
+      <Bar x={202} y={47} width={46} className={MAIN} />
+      {[26, 42, 34, 60].map((height, i) => (
+        <Bar key={height} x={204 + i * 19} y={126 - height} width={13} height={height} className={i === 3 ? SPOT : MAIN} />
+      ))}
+      <Bar x={202} y={138} width={74} />
+      <Bar x={202} y={150} width={50} />
+    </>
+  ),
   // Hospital, watch and phone data meet in one patient record.
   healthcare: (
     <>

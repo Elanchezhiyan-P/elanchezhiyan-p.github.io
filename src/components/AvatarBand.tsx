@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "@/lib/motion";
 import { ArrowRight, Check } from "lucide-react";
 import { fadeUp, stagger } from "./homeMotion";
 import AvatarImage from "@/assets/elan-avatar-lit.webp";
+import AvatarSmall from "@/assets/elan-avatar-lit-420.webp";
 
 const POINTS = [
   "Architecture direction and engineering standards for the whole team",
@@ -37,6 +38,8 @@ export const AvatarBand: React.FC = () => {
           />
           <motion.img
             src={AvatarImage}
+            srcSet={`${AvatarSmall} 420w, ${AvatarImage} 695w`}
+            sizes="(min-width: 768px) 288px, 208px"
             alt="3D cartoon avatar of Elanchezhiyan"
             width={695}
             height={1000}

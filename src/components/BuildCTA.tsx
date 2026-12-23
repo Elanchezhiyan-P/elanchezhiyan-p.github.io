@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackBookCall } from "@/utils/analytics";
-import SeahorseImage from "@/assets/project/Seahorse.webp";
+import Backdrop from "@/assets/cta-backdrop.webp";
 
 /**
  * The closing call-to-action, shared across pages so it never drifts —
@@ -14,10 +14,10 @@ import SeahorseImage from "@/assets/project/Seahorse.webp";
  */
 export const BuildCTA: React.FC = () => (
   <section className="relative overflow-hidden rounded-3xl px-6 py-12 md:px-14 md:py-16 text-center bg-slate-900">
-    {/* A real project screenshot, blurred into an abstract backdrop — gives
+    {/* A tiny copy of a real project screenshot, blurred into an abstract backdrop — gives
         the banner texture and color instead of a flat rectangle. */}
     <img
-      src={SeahorseImage}
+      src={Backdrop}
       alt=""
       aria-hidden="true"
       loading="lazy"

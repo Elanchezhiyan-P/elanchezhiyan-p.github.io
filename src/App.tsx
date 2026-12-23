@@ -1,8 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { Layout } from "./components/Layout";
-import Index from "./pages/Index";
-import { About, Blog, Contact, NotFound, Projects, Services, Testimonials } from "./pages/lazyPages";
+import { Home, About, Blog, CaseStudy, Contact, NotFound, Projects, Services, Testimonials, caseStudyPaths } from "./pages/lazyPages";
 import { JsonLd } from "./components/JsonLd";
 import { Preloader } from "./components/Preloader";
 import React, { Suspense, lazy, useEffect, useState } from "react";
@@ -13,9 +12,8 @@ import { trackPageView } from "./utils/analytics";
 import { calculateYearsOfExperience } from "./utils/dateUtils";
 import { Helmet } from "react-helmet-async";
 
-// The home page is bundled with the app (most visits land here, and a lazy
-// chunk would add a round trip before first render); other pages are lazy
-// (see pages/lazyPages).
+// Every page is its own chunk (see pages/lazyPages), so a visitor downloads
+// only the page they opened.
 
 // The animation engine and the toast UI are not needed for first paint.
 const loadMotionFeatures = () => import("./lib/motionFeatures").then((m) => m.default);
@@ -85,9 +83,12 @@ const App = () => {
           <Layout>
             <Suspense fallback={<PageLoader />}>
               <Routes>
-                <Route path="/" element={<Index />} />
+                <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/projects" element={<Projects />} />
+                {caseStudyPaths.map((path) => (
+                  <Route key={path} path={path} element={<CaseStudy />} />
+                ))}
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/services" element={<Services />} />
                 <Route path="/testimonials" element={<Testimonials />} />

@@ -65,7 +65,9 @@ const vite = await createServer({
 });
 const { renderHomeShell } = await vite.ssrLoadModule("/src/prerender/hero.tsx");
 const homeShell = withBuiltAssets(renderHomeShell(), "/");
-const { renderPageShell, renderJsonLd } = await vite.ssrLoadModule("/src/prerender/page.tsx");
+const { renderPageShell, renderJsonLd, caseStudyRoutes } = await vite.ssrLoadModule("/src/prerender/page.tsx");
+// Case study titles live with their content, in src/data/caseStudies.ts.
+Object.assign(routes, caseStudyRoutes);
 const shells = {};
 const jsonLd = {};
 for (const path of Object.keys(routes)) {
@@ -78,9 +80,30 @@ await vite.close();
 // index.html; every other page swaps them for the fonts its own heading uses.
 const preloadFont = (file) =>
   `<link rel="preload" href="/fonts/${file}.woff2" as="font" type="font/woff2" crossorigin>`;
+// Each page's own code and what it imports, announced in the HTML so it
+// downloads together with the app instead of after it.
+const pageFiles = { "/": "Index", "/about": "About", "/projects": "Projects", "/services": "Services", "/blog": "Blog", "/testimonials": "Testimonials", "/contact": "Contact" };
+const pagePreloads = (path) => {
+  const name = pageFiles[path] ?? (caseStudyRoutes[path] && "CaseStudy");
+  if (!name) return [];
+  const loaded = new Set(["index.html", ...manifest["index.html"].imports]);
+  const files = [];
+  const visit = (key) => {
+    if (loaded.has(key)) return;
+    loaded.add(key);
+    files.push(manifest[key].file);
+    manifest[key].imports?.forEach(visit);
+  };
+  visit(`src/pages/${name}.tsx`);
+  return files.map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`);
+};
 const interOnly = [preloadFont("inter-latin-var")];
 const interAndPlex = [...interOnly, preloadFont("ibm-plex-sans-600")];
-const fontPreloads = { "/testimonials": interAndPlex, "/contact": interAndPlex };
+const fontPreloads = {
+  "/testimonials": interAndPlex,
+  "/contact": interAndPlex,
+  ...Object.fromEntries(Object.keys(caseStudyRoutes).map((path) => [path, interAndPlex])),
+};
 const extraHints = {
   "/blog": [
     '<link rel="preconnect" href="https://api.rss2json.com" crossorigin>',
@@ -94,6 +117,7 @@ const withResourceHints = (html, path) => {
   const hints = [
     ...(path === "/" ? [] : (fontPreloads[path] ?? interOnly)),
     ...(extraHints[path] ?? []),
+    ...pagePreloads(path),
   ];
   if (!hints.length) return html;
   return html.replace("</title>", () => `</title>\n    ${hints.join("\n    ")}`);
