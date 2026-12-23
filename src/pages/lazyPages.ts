@@ -20,6 +20,7 @@ const pagesByPath: Record<string, { preload: () => Promise<unknown> }> = {
   "/services": Services,
   "/contact": Contact,
   "/projects/scantron": CaseStudy,
+  "/projects/cadem": CaseStudy,
   "/projects/telemedix": CaseStudy,
   "/projects/ai-document-chatbot": CaseStudy,
 };

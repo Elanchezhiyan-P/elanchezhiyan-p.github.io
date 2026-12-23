@@ -11,17 +11,14 @@
  * e.g. Netimobiledevice, HeicJpegToolkit) but was missing as its own entry
  * in the old skills list even though every ".NET ..." item implies it.
  *
- * Also includes real, user-confirmed additions from the TeleMEDix project
- * that weren't in the original skill lists: Stedi and Healthie (healthcare
- * clearinghouse/claims APIs, core in API & Integration), Medplum (FHIR
- * platform evaluation, supporting), self-hosted/hardened MongoDB, and PMM
- * (Percona Monitoring and Management) for MongoDB query optimization.
+ * TeleMEDix is confidential: describe it in general terms only, and do not name
+ * its partners, vendors, figures, data model, access design or infrastructure.
  *
  * Later additions, and every `work` example, come from the published resume
  * (public/resume) and src/data/projects.json. Keep figures in step with them.
  *
  * Entries that repeated another one (such as "React with .NET" beside "React")
- * were merged later; no technology was dropped.
+ * were merged later.
  *
  * Regrouped from the original 12 flat categories into 6 capability domains
  * that mirror how the work actually breaks down (cloud, backend, APIs,
@@ -81,14 +78,8 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       {
         title: "Ballot image portal",
         detail:
-          "Built on .NET 10 and Azure SQL, with AzCopy batch uploads to Blob Storage and processing triggered by Event Grid.",
-        link: { label: "Scantron", to: "/projects/scantron/" },
-      },
-      {
-        title: "Cosmos DB tuning",
-        detail:
-          "Investigated hot partitions and throttling in a graph database, and planned its move to serverless capacity.",
-        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
+          "Scanned images uploaded in batches, processed automatically and ready to search. Designed with .NET 10 and Azure SQL.",
+        link: { label: "CADEM", to: "/projects/cadem/" },
       },
     ],
     core: [
@@ -188,19 +179,13 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
     title: "API & Integration Engineering",
     label: "APIs",
     description:
-      "Designing REST APIs and connecting systems together — CRM platforms, healthcare clearinghouses, auth, and third-party services.",
+      "Designing REST APIs and connecting systems together — CRM platforms, healthcare systems, auth, and third-party services.",
     work: [
       {
         title: "CRM and lead forms",
         detail:
           "A .NET Core Web API that connects GoHighLevel forms and leads with FreshSales.",
         link: { label: "GoHighLevel", to: "/projects/?search=GoHighLevel" },
-      },
-      {
-        title: "Claims and eligibility",
-        detail:
-          "Evaluated and integrated Stedi, Healthie and Medplum for eligibility checks and claims workflows.",
-        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
         title: "Course data from Canvas",
@@ -220,11 +205,9 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: "JWT & Role-Based Access Control" },
       { name: "SSO Integration" },
       { name: "Middleware & Request Pipelines" },
-      { name: "Stedi (Healthcare Clearinghouse API)" },
-      { name: "Healthie (GraphQL / Claims)" },
+      { name: "Healthcare API Integration" },
     ],
     supporting: [
-      { name: "Medplum (FHIR Platform)" },
       { name: "NetSuite" },
       { name: "HubSpot" },
       { name: "ConnectWise" },
@@ -263,12 +246,6 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
           "SSIS and SSRS pipelines and tuned stored procedures raised reporting efficiency by about 25% and removed 15+ hours of manual work a week.",
       },
       {
-        title: "Clinical knowledge graph",
-        detail:
-          "Guideline sections, recommendations and the links between them, stored in Cosmos DB Gremlin.",
-        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
-      },
-      {
         title: "Faster EF Core queries",
         detail:
           "The Entity Framework Core mistakes that made our queries up to 100 times slower, and how to avoid them.",
@@ -288,7 +265,7 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: "SQL Server Profiler" },
       { name: "AS400" },
       { name: "SQLite" },
-      { name: "MongoDB (Self-Hosted, Hardened)" },
+      { name: "MongoDB" },
       { name: "Cosmos DB Gremlin" },
       { name: "Graph Databases" },
       { name: "Firebird" },
@@ -320,12 +297,6 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
         link: { label: "Scantron", to: "/projects/scantron/" },
       },
       {
-        title: "Problems seen early",
-        detail:
-          "Prometheus, Grafana and Percona PMM watch the application and its databases, and send alerts to Slack.",
-        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
-      },
-      {
         title: "Build and test pipelines",
         detail:
           "CI/CD in Azure DevOps and GitHub Actions, so every change is built and checked the same way.",
@@ -352,7 +323,7 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: "PMM (Percona Monitoring & Management)" },
     ],
     supporting: [
-      { name: "MongoDB Query Optimization (WiredTiger)" },
+      { name: "MongoDB Query Optimization" },
       { name: "Sentry" },
       { name: "SonarCloud" },
       { name: "SAST/DAST" },
@@ -436,7 +407,7 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       {
         title: "Checked before it is shown",
         detail:
-          "Clinical recommendations are tested against rules, guidelines and a knowledge graph before anyone sees them.",
+          "AI suggestions in a healthcare platform are validated before they are shown.",
         link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
@@ -495,7 +466,7 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       {
         title: "Patient data protection",
         detail:
-          "HIPAA-aligned handling of health and personal data, with five access roles.",
+          "Health and personal information handled in line with HIPAA requirements.",
         link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
@@ -534,19 +505,13 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       {
         title: "One medical record",
         detail:
-          "Records from Kno2, Epic and Fasten Health, plus data from Apple Health, Fitbit, Garmin and Strava, brought together for each patient.",
-        link: { label: "TeleMEDix", to: "/projects/telemedix/" },
-      },
-      {
-        title: "Sharing between organizations",
-        detail:
-          "Record retrieval across healthcare organizations through TEFCA and Individual Access Services.",
+          "A healthcare platform that brings patient information together in one place.",
         link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
         title: "Support for clinical decisions",
         detail:
-          "Decision support across 19 clinical domains, and AI-assisted checks before a visit.",
+          "AI-assisted support for clinical decisions, in a healthcare platform.",
         link: { label: "TeleMEDix", to: "/projects/telemedix/" },
       },
       {
@@ -569,13 +534,6 @@ export const EXPERTISE_DOMAINS: ExpertiseDomain[] = [
       { name: "ICD-10" },
       { name: "UMLS" },
       { name: "HIPAA" },
-      { name: "Kno2" },
-      { name: "Epic" },
-      { name: "Fasten Health" },
-      { name: "Apple HealthKit" },
-      { name: "Google Health Connect" },
-      { name: "Fitbit, Garmin and Strava" },
-      { name: "Individual Access Services (IAS)" },
       { name: "Terminology Mapping" },
     ],
   },
@@ -645,8 +603,8 @@ export const WHAT_I_BUILD: BuildCapability[] = [
       "Architecture decisions, CI/CD, and observability that keep shipped systems stable under real usage.",
   },
   {
-    title: "Healthcare Interoperability & Claims",
+    title: "Healthcare Interoperability",
     description:
-      "Evaluating and integrating clearinghouse and FHIR platforms (Stedi, Healthie, Medplum) for eligibility checks and claims workflows on TeleMEDix.",
+      "Connecting healthcare systems using standards such as FHIR and HL7.",
   },
 ];

@@ -72,7 +72,7 @@ const HIGHLIGHTS = [
   {
     id: "telemedix",
     image: TeleMedixImage,
-    result: "AI decision support across 19 clinical domains",
+    result: "Patient information brought together in one place",
   },
   {
     id: "seahorse-analytics",

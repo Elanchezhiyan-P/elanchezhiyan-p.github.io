@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, ExternalLink, Github, Filter, LogIn, Star, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ReviewQuote } from "@/components/ReviewQuote";
+import { ExpertiseScene } from "@/components/ExpertiseScene";
 import { caseStudyFor } from "@/data/caseStudies";
 import { sentenceForProject } from "@/data/relatedTestimonials";
 import { FilterSelect } from "@/components/FilterSelect";
@@ -370,6 +371,10 @@ const Projects = () => {
                   decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
+              ) : caseStudy ? (
+                <div className="h-full bg-blue-100 p-3 dark:bg-slate-800 theme-green:bg-green-100 theme-green:dark:bg-slate-800">
+                  <ExpertiseScene id={caseStudy.scene} />
+                </div>
               ) : (
                 <div
                   className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-700 theme-green:from-green-600 theme-green:to-emerald-700 px-4 text-center text-lg font-bold text-white"

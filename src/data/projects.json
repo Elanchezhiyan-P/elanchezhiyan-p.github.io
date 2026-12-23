@@ -444,33 +444,14 @@
   {
     "id": "telemedix",
     "title": "TeleMEDix",
-    "description": "AI-enabled healthcare platform and Clinical Decision Support System (CDSS) with a longitudinal medical record and decision support across 19 clinical domains.",
+    "description": "A healthcare platform that brings patient information together and supports clinical decisions.",
     "image": "telemedixImage",
     "technologies": [
       ".NET Core",
       "React.js",
+      "React Native",
       "Azure",
-      "Cosmos DB Gremlin",
-      "MongoDB",
-      "Semantic Kernel",
-      "Azure Content Understanding",
-      "MCP Servers",
-      "FHIR",
-      "C-CDA",
-      "Kno2",
-      "Epic",
-      "Fasten Health",
-      "Apple HealthKit",
-      "Google Health Connect",
-      "Strava",
-      "Fitbit",
-      "Garmin",
-      "Stedi",
-      "Healthie",
-      "Medplum",
-      "Prometheus",
-      "Grafana",
-      "Percona PMM"
+      "FHIR"
     ],
     "links": {
       "live": "https://telemedix.net"
@@ -478,22 +459,13 @@
     "type": "client",
     "featured": true,
     "keyFeatures": [
-      "Longitudinal medical record (LMR) assembled from Kno2, Epic and Fasten Health",
-      "Wearable and health-app integrations: Apple HealthKit, Google Health Connect, Strava, Fitbit and Garmin",
-      "TEFCA and Individual Access Services (IAS) support",
-      "AI-assisted pre-visit checks",
-      "CDSS spanning 19 clinical domains, built on Semantic Kernel",
-      "Azure Content Understanding feeding a Cosmos DB Gremlin knowledge graph",
-      "LLM recommendation evaluation and validation",
-      "Custom read-only MCP servers for AI-assisted data access",
-      "FHIR and C-CDA processing, with UMLS terminology pipelines",
-      "HIPAA-aligned handling of PHI and PII",
-      "Multi-tenant, five-role access architecture",
-      "Prometheus, Grafana and Percona PMM monitoring with Slack alerts",
-      "Azure cost optimization across compute, storage, and database tiers",
-      "Distributed India-US team, project-managed end to end"
+      "Patient information brought together in one place",
+      "AI-assisted clinical decision support, with suggestions validated before use",
+      "Health information handled in line with HIPAA requirements",
+      "Web and mobile apps",
+      "Distributed team, project-managed end to end"
     ],
-    "technicalImplementation": "TeleMEDix combines .NET backend services and a React frontend, hosted on Azure. Records from Kno2, Epic and Fasten Health, plus data from Apple HealthKit, Google Health Connect, Strava, Fitbit and Garmin, are consolidated into a longitudinal medical record, with FHIR and C-CDA processing and UMLS terminology pipelines. TEFCA and Individual Access Services are supported, and PHI and PII are handled in a HIPAA-aligned way. The clinical decision support system covers 19 clinical domains and is built on Semantic Kernel. Azure Content Understanding extracts structured data into a Cosmos DB Gremlin knowledge graph, LLM recommendations are evaluated and validated before they are shown, and custom read-only MCP servers give AI tooling controlled access to data. For insurance eligibility and claims, I evaluated Stedi, Healthie and Medplum as build-vs-buy options, verifying Stedi's real-time 270/271 eligibility and insurance-card OCR pipeline and integrating Healthie's GraphQL API for payer selection, policy updates, and CMS-1500/837P claim generation. On the infrastructure side, I diagnosed a Cosmos DB throttling issue as a hot-partition (429) problem rather than a genuine RU capacity ceiling, avoiding an unnecessary capacity upgrade, and reduced monthly Azure spend through serverless SQL, storage tiering, App Service right-sizing, and VM scheduling. Prometheus, Grafana and Percona Monitoring and Management (PMM) monitor the platform, with WiredTiger cache tuning, query profiling and Slack alerting for long-running queries on the self-hosted MongoDB instance.",
+    "technicalImplementation": "TeleMEDix is built with .NET, React and React Native, and hosted on Azure. Further details are not shared, to respect client confidentiality.",
     "projectType": "Web API Application"
   },
   {
@@ -673,10 +645,31 @@
       "Blue-green deployments",
       "Form extraction with Azure Content Understanding",
       "Read-only MCP server for AI-assisted data access",
-      "Power BI star-schema reporting",
-      "CADEM election paper-ballot image portal"
+      "Power BI star-schema reporting"
     ],
-    "technicalImplementation": "Built on .NET 8 and .NET 10 with Azure Service Bus, Functions and Container Apps for event-driven processing, released with blue-green deployments. Azure Content Understanding extracts data from forms, a read-only MCP server exposes data to AI tooling, and a Power BI star schema drives reporting that cut report preparation from about 2 hours to under 15 minutes. The CADEM election paper-ballot image portal runs on .NET 10, Azure SQL, AzCopy, Blob Storage and Event Grid.",
+    "technicalImplementation": "Built on .NET 8 and .NET 10 with Azure Service Bus, Functions and Container Apps for event-driven processing, released with blue-green deployments. Azure Content Understanding extracts data from forms, a read-only MCP server exposes data to AI tooling, and a Power BI star schema drives reporting that cut report preparation from about 2 hours to under 15 minutes.",
+    "projectType": "Web Application"
+  },
+  {
+    "id": "cadem",
+    "title": "CADEM Ballot Image Portal",
+    "description": "A portal for election paper-ballot images, with batch uploads, automatic processing and image search.",
+    "image": "",
+    "technologies": [
+      ".NET 10",
+      "Azure",
+      "Azure SQL"
+    ],
+    "links": {},
+    "type": "client",
+    "featured": false,
+    "keyFeatures": [
+      "Batch uploads of scanned ballot images",
+      "Processing that starts when images arrive",
+      "Image search",
+      "Batches can be processed again"
+    ],
+    "technicalImplementation": "Designed with .NET 10 and Azure SQL, and hosted on Azure. Further details are not shared because this is election work.",
     "projectType": "Web Application"
   },
   {

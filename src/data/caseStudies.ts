@@ -79,11 +79,6 @@ export const caseStudies: CaseStudy[] = [
         detail:
           "Blue-green deployments bring the new version up next to the current one, then move traffic across.",
       },
-      {
-        title: "Handle ballot images in batches",
-        detail:
-          "The CADEM election paper-ballot portal, on .NET 10, takes batch uploads with AzCopy. Event Grid starts the processing, and images can be searched or a batch run again.",
-      },
     ],
     results: [
       { value: "10,000+", detail: "assessments scored every month" },
@@ -97,9 +92,7 @@ export const caseStudies: CaseStudy[] = [
       "Azure Service Bus",
       "Azure Functions",
       "Azure Container Apps",
-      "Event Grid",
       "Azure SQL",
-      "Blob Storage",
       "Azure Content Understanding",
       "MCP",
       "Power BI",
@@ -108,85 +101,115 @@ export const caseStudies: CaseStudy[] = [
     ],
     offer: "azure-cloud",
   },
+  // Election work: keep this one general. No volumes, dates, storage layout,
+  // access design or security details.
+  {
+    slug: "cadem",
+    projectId: "cadem",
+    name: "CADEM",
+    headline: "Finding one paper ballot among many scanned images",
+    summary:
+      "A portal for election paper-ballot images. I designed how scanned images are uploaded in batches, processed and searched. This page stays general because it is election work.",
+    seo: {
+      title: "CADEM Case Study - Ballot Image Portal on .NET 10 | Elanchezhiyan P",
+      description:
+        "An overview of the CADEM election paper-ballot image portal: batch uploads, automatic processing and image search, designed with .NET 10 and Azure.",
+    },
+    role: "Portal design, .NET and Azure",
+    scene: "cadem",
+    need: [
+      "Take in scanned ballot images in batches.",
+      "Process each batch without someone starting it by hand.",
+      "Let people search for the image they need.",
+      "Run a batch again when needed.",
+    ],
+    flow: [
+      { title: "Scans", detail: "Paper ballots become images" },
+      { title: "Batch upload", detail: "Images are sent together" },
+      { title: "Processing", detail: "It starts when images arrive" },
+      { title: "Portal", detail: "Images are ready to look up" },
+      { title: "Search", detail: "People find the image they need" },
+    ],
+    decisions: [
+      {
+        title: "Upload in batches",
+        detail: "Scanned images arrive in groups, so the portal takes them in as batches, not one file at a time.",
+      },
+      {
+        title: "Let arrival start the work",
+        detail: "New images trigger the processing, so nobody has to watch for them.",
+      },
+      {
+        title: "Make a batch repeatable",
+        detail: "A batch can be processed again without starting the whole job over.",
+      },
+      {
+        title: "Put search first",
+        detail: "Images are only useful if people can find the right one, so image search is part of the portal.",
+      },
+    ],
+    results: [
+      { value: "In batches", detail: "images uploaded together" },
+      { value: "Automatic", detail: "processing when images arrive" },
+      { value: "Searchable", detail: "ballot images in one portal" },
+    ],
+    stack: [".NET 10", "Azure", "Azure SQL"],
+    offer: "azure-cloud",
+  },
+  // Client confidentiality: keep this one general. No partner or vendor names,
+  // figures, data model, access design, incidents or infrastructure.
   {
     slug: "telemedix",
     projectId: "telemedix",
     name: "TeleMEDix",
-    headline: "One medical record from eight health data sources",
+    headline: "Bringing patient information together, with care",
     summary:
-      "A healthcare platform that brings a patient's records together and supports clinical decisions. I managed the project for an India and US team, and worked on its design and development.",
+      "A healthcare platform that brings patient information together and supports clinical decisions. I managed the project and worked on its design and development. This page stays general to respect client confidentiality.",
     seo: {
-      title: "TeleMEDix Case Study - Healthcare Records and AI on Azure | Elanchezhiyan P",
+      title: "TeleMEDix Case Study - Healthcare Platform on .NET and Azure | Elanchezhiyan P",
       description:
-        "How TeleMEDix combines eight health data sources into one medical record, supports decisions in 19 clinical domains, and checks AI recommendations before anyone sees them.",
+        "An overview of my work on TeleMEDix, a healthcare platform built with .NET, React and Azure: project management, design and development.",
     },
     role: "Project manager, design and development",
     scene: "healthcare",
     need: [
-      "Bring records from hospitals, health networks and personal devices into one place for each patient.",
-      "Support clinical decisions with AI, without showing advice that has not been checked.",
-      "Handle health and personal data in line with HIPAA.",
-      "Keep the platform healthy and its Azure costs under control.",
+      "Bring patient information together in one place.",
+      "Support clinical decisions with AI.",
+      "Handle health information in line with HIPAA requirements.",
     ],
     flow: [
-      { title: "Sources", detail: "Kno2, Epic, Fasten Health and five wearable and health apps" },
-      { title: "FHIR and C-CDA", detail: "Records are read and their clinical terms matched" },
-      { title: "One medical record", detail: "Everything about a patient, over time" },
-      { title: "Decision support", detail: "AI suggests, using a graph of clinical guidelines" },
-      { title: "Checks", detail: "Rules and guidelines test it before it is shown" },
+      { title: "Information", detail: "Health information arrives" },
+      { title: "Standards", detail: "Common healthcare formats are used" },
+      { title: "One view", detail: "It is brought together for each patient" },
+      { title: "Support", detail: "AI helps with clinical decisions" },
+      { title: "Checks", detail: "Suggestions are checked before use" },
     ],
     decisions: [
       {
-        title: "One record, many sources",
+        title: "Use open standards",
         detail:
-          "Kno2, Epic and Fasten Health bring in clinical records. Apple HealthKit, Google Health Connect, Strava, Fitbit and Garmin add what patients record themselves. Records held by other organizations come through TEFCA and Individual Access Services.",
+          "Healthcare standards such as FHIR make it easier for systems to exchange information.",
       },
       {
-        title: "Guidelines as a graph",
-        detail:
-          "Azure Content Understanding reads clinical guidelines, and their sections, recommendations and links are stored in a Cosmos DB Gremlin graph.",
+        title: "Check AI before people rely on it",
+        detail: "AI suggestions are validated before they are shown.",
       },
       {
-        title: "No unchecked advice",
-        detail:
-          "Semantic Kernel runs the AI steps. Each recommendation is tested against set rules, the guidelines and the graph before a patient or provider sees it.",
+        title: "Protect health information",
+        detail: "Health and personal information is handled in line with HIPAA requirements.",
       },
       {
-        title: "Fix the cause, not the size",
+        title: "Keep the team aligned",
         detail:
-          "Database throttling looked like a capacity limit. I traced it to a hot partition, which avoided paying for an upgrade that was not needed.",
-      },
-      {
-        title: "Test insurance options before building",
-        detail:
-          "I compared Stedi, Healthie and Medplum as build-or-buy options, checked real-time eligibility, and connected Healthie for payer selection and claims.",
-      },
-      {
-        title: "See problems early",
-        detail:
-          "Prometheus, Grafana and Percona PMM watch the platform, and Slack alerts flag slow database queries.",
+          "I managed delivery and priorities for a distributed team, and coordinated the technical work with the client.",
       },
     ],
     results: [
-      { value: "8 sources", detail: "combined into one medical record" },
-      { value: "19 domains", detail: "of clinical decision support" },
-      { value: "Lower spend", detail: "on Azure, with serverless SQL, storage tiers and right-sized plans" },
+      { value: "One view", detail: "of a patient's information" },
+      { value: "Checked AI", detail: "suggestions validated before they are shown" },
+      { value: "Web and mobile", detail: "built with React and React Native" },
     ],
-    stack: [
-      "C# and .NET",
-      "React",
-      "React Native",
-      "Azure",
-      "Cosmos DB Gremlin",
-      "MongoDB",
-      "PostgreSQL",
-      "Redis",
-      "Semantic Kernel",
-      "Azure Content Understanding",
-      "MCP",
-      "FHIR, HL7 and C-CDA",
-      "Prometheus and Grafana",
-    ],
+    stack: ["C# and .NET", "React", "React Native", "Azure", "FHIR"],
     offer: "healthcare-integration",
   },
   {

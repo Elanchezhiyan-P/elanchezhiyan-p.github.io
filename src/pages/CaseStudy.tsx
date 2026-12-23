@@ -168,7 +168,7 @@ const CaseStudy: React.FC = () => {
 
         <nav aria-labelledby="more" className="mt-12 md:mt-16">
           <h2 id="more" className={H2}>More case studies</h2>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((other) => (
               <li key={other.slug}>
                 <Link

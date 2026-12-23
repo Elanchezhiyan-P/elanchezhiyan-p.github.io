@@ -10,6 +10,7 @@ const breadcrumbMap: Record<string, string> = {
   "/about": "About",
   "/projects": "Projects",
   "/projects/scantron": "Scantron case study",
+  "/projects/cadem": "CADEM case study",
   "/projects/telemedix": "TeleMEDix case study",
   "/projects/ai-document-chatbot": "AI Document Chatbot case study",
   "/services": "Services",

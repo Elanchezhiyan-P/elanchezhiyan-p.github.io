@@ -199,6 +199,34 @@ const SCENES: Record<string, React.ReactNode> = {
       <Bar x={202} y={150} width={50} />
     </>
   ),
+  // One image picked out of a set of scanned paper ballots.
+  cadem: (
+    <>
+      <g transform="rotate(-8 84 104)">
+        <Box x={36} y={34} width={92} height={134} />
+      </g>
+      <Box x={44} y={32} width={92} height={140} />
+      <Bar x={56} y={46} width={50} className={MAIN} />
+      {[68, 90, 112, 134].map((y) => (
+        <React.Fragment key={y}>
+          <rect x={56} y={y} width={16} height={10} rx={5} className={INK} />
+          <Bar x={80} y={y + 3} width={42} />
+        </React.Fragment>
+      ))}
+      <Bar x={56} y={156} width={34} />
+      <path d="M148 100 H174 M166 92 L174 100 L166 108" strokeWidth={3} className={MAIN_LINE} />
+      {[[188, 30], [240, 30], [188, 104], [240, 104]].map(([x, y], i) => (
+        <React.Fragment key={`${x}-${y}`}>
+          <rect x={x} y={y} width={42} height={62} rx={5} className={i === 1 ? SPOT : PAPER} />
+          <Bar x={x + 8} y={y + 10} width={20} className={i === 1 ? "fill-slate-900" : MAIN} />
+          <Bar x={x + 8} y={y + 24} width={26} className={i === 1 ? "fill-slate-900" : undefined} />
+          <Bar x={x + 8} y={y + 36} width={26} className={i === 1 ? "fill-slate-900" : undefined} />
+        </React.Fragment>
+      ))}
+      <circle cx={262} cy={64} r={28} strokeWidth={5} className={MAIN_LINE} />
+      <path d="M282 85 L299 104" strokeWidth={9} className={MAIN_LINE} />
+    </>
+  ),
   // Hospital, watch and phone data meet in one patient record.
   healthcare: (
     <>
