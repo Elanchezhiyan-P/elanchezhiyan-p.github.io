@@ -309,7 +309,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       )}
 
       {/* Footer */}
-      <footer className={`bg-gray-900 dark:bg-black/95 backdrop-blur-sm text-gray-300 ${isCompactNav ? 'py-4 pb-28' : 'py-6 md:py-8'} mt-2`}>
+      <footer className={`bg-gray-900 dark:bg-black/95 backdrop-blur-sm text-gray-300 ${isCompactNav ? 'py-4 pb-40' : 'py-6 md:py-8'} mt-2`}>
         <div className={`container mx-auto px-4 md:px-6 ${isMobile ? 'space-y-3' : 'grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6'}`}>
           {isMobile ? (
             <>
@@ -392,18 +392,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           )}
         </div>
 
-        {/* On phones and tablets these sit here rather than floating over the page. */}
-        {isCompactNav && (
-          <div className="mt-4 flex min-h-11 flex-wrap items-center justify-center gap-3 px-4">
-            {idle && (
-              <Suspense fallback={null}>
-                <WhatsAppLink />
-                <FloatingChatbot isMobile />
-              </Suspense>
-            )}
-          </div>
-        )}
-
         <div className={`${isMobile ? 'mt-3 pt-3' : 'mt-4 md:mt-6 pt-3 md:pt-4'} border-t border-gray-800 text-center text-xs md:text-sm text-gray-400 select-none`}>
           &copy; {new Date().getFullYear()} Elanchezhiyan P. All rights
           reserved.
@@ -415,6 +403,14 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         <Suspense fallback={null}>
           <FloatingSocialSidebar />
           <FloatingChatbot />
+        </Suspense>
+      )}
+
+      {/* On phones and tablets: WhatsApp bottom left, chat bottom right, above the navigation. */}
+      {idle && isCompactNav && (
+        <Suspense fallback={null}>
+          <WhatsAppLink />
+          <FloatingChatbot isMobile />
         </Suspense>
       )}
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { BookOpen, ExternalLink, Github, Filter, LogIn, Star, Search, X } from "lucide-react";
+import { BookOpen, ExternalLink, Github, LogIn, MessageSquareQuote, Star, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyFeature, CaseStudyLink } from "@/components/CaseStudyLinks";
 import { ReviewQuote } from "@/components/ReviewQuote";
@@ -54,26 +54,23 @@ import { PhoneCarousel } from "@/components/ui/phone-mockups-1-utils/phone-carou
 import { motion, useReducedMotion } from "@/lib/motion";
 const MotionCard = motion.create(Card);
 
+/** Shown before "Show all projects", in this order. */
+const TOP_PROJECT_IDS = [
+  "telemedix",
+  "math-kangaroo",
+  "anjaneyas-associates",
+  "remotecom",
+  "seahorse-analytics",
+  "mps-finance",
+];
+
 interface ProjectLinksProps {
   links: { github?: string; live?: string; liveRequiresSignIn?: boolean };
   /** The card already has a case study button, so these links step back. */
   secondary?: boolean;
 }
 
-/** Says which links exist without guessing why the others do not. */
-const linkNote = ({ github, live, liveRequiresSignIn }: ProjectLinksProps["links"]) => {
-  if (!github && !live) return "No code or live demo link is available for this project.";
-  return [
-    liveRequiresSignIn && "The live site opens a sign-in page and needs an account.",
-    !github && "No code link is available.",
-    !live && "No live demo link is available.",
-  ]
-    .filter(Boolean)
-    .join(" ");
-};
-
 const ProjectLinks: React.FC<ProjectLinksProps> = ({ links, secondary }) => {
-  const note = secondary && !links.liveRequiresSignIn ? "" : linkNote(links);
   return (
     <>
       {(links.github || links.live) && (
@@ -122,9 +119,6 @@ const ProjectLinks: React.FC<ProjectLinksProps> = ({ links, secondary }) => {
           )}
         </div>
       )}
-      {note && (
-        <p className="mt-3 text-xs leading-relaxed text-gray-600 dark:text-gray-300">{note}</p>
-      )}
     </>
   );
 };
@@ -168,6 +162,8 @@ const Projects = () => {
   };
 
   const [filter, setFilter] = useState("all");
+  const [showAll, setShowAll] = useState(false);
+  const [view, setView] = useState<"case-studies" | "projects">("case-studies");
   const [searchParams] = useSearchParams();
   const [search, setSearch] = useState(searchParams.get("search") ?? "");
   const searchRef = useRef<HTMLDivElement>(null);
@@ -185,6 +181,7 @@ const Projects = () => {
   const { hash } = useLocation();
   useEffect(() => {
     if (hash !== "#case-studies") return;
+    setView("case-studies");
     const timer = setTimeout(
       () => caseStudiesRef.current?.scrollIntoView({ block: "start" }),
       100,
@@ -235,6 +232,20 @@ const Projects = () => {
       )
     : typeFilteredProjects;
 
+  // A search or filter always looks through every project. The default view puts
+  // the top ones first and keeps the rest in the page, hidden until asked for.
+  const isDefaultView = !query && filter === "all";
+  // Case studies and projects share the page, one list at a time. Both stay in
+  // the HTML so links and search engines can reach them.
+  const showCaseStudies = isDefaultView && view === "case-studies";
+  const rank = (id: string) => {
+    const position = TOP_PROJECT_IDS.indexOf(id);
+    return position === -1 ? TOP_PROJECT_IDS.length : position;
+  };
+  const gridProjects = isDefaultView
+    ? [...filteredProjects].sort((a, b) => rank(a.id) - rank(b.id))
+    : filteredProjects;
+
   return (
     <>
       <Helmet>
@@ -258,18 +269,17 @@ const Projects = () => {
         <meta property="og:type" content="website" />
         <link rel="canonical" href="https://codebyelan.in/projects/" />
       </Helmet>
-      <div className="container mx-auto px-4 py-8 md:py-20">
-        <div className="text-center mb-8 md:mb-16">
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6">Projects</h1>
-        <p className="text-base md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-          Explore a portfolio of enterprise-grade applications built for
-          scalability, performance, and impact.
+      <div className="container mx-auto px-4 py-6 md:py-10">
+      <div className="mb-5 text-center">
+        <h1 className="mb-1 text-2xl font-bold md:text-3xl">Projects</h1>
+        <p className="text-sm text-gray-600 dark:text-gray-300 md:text-base">
+          Applications I have built and what they do.
         </p>
       </div>
 
-      {/* Search + Filters */}
-      <div className="mb-6 md:mb-8 glass rounded-2xl md:rounded-3xl p-4 md:p-8 border border-white/20 backdrop-blur-xl">
-        <div ref={searchRef} className="relative max-w-md mx-auto mb-4 scroll-mt-24 md:mb-6">
+      {/* Search + Filter */}
+      <div ref={searchRef} className="mx-auto mb-4 flex max-w-2xl scroll-mt-24 flex-col gap-2 sm:flex-row">
+        <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
           <input
             type="text"
@@ -277,7 +287,7 @@ const Projects = () => {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search projects…"
             aria-label="Search projects"
-            className="w-full pl-9 pr-9 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-500 theme-green:dark:focus:ring-green-500 theme-green:focus:ring-green-400 transition-shadow"
+            className="h-11 w-full pl-9 pr-9 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-500 theme-green:dark:focus:ring-green-500 theme-green:focus:ring-green-400 transition-shadow"
           />
           {search && (
             <button
@@ -290,64 +300,56 @@ const Projects = () => {
             </button>
           )}
         </div>
-
-        <FilterSelect
-          label="Filter projects"
-          value={filter}
-          onChange={setFilter}
-          options={[
-            { value: "all", label: "All Projects" },
-            ...[...allprojectType]
-              .sort((a, b) => a.localeCompare(b))
-              .map((type) => ({ value: type, label: type })),
-          ]}
-        />
-        <div className="hidden sm:flex flex-wrap gap-2 justify-center">
-          <div className="group relative">
-            <div className="absolute inset-0 border-2 border-transparent group-hover:border-t-blue-500 group-hover:border-l-blue-500 theme-green:group-hover:border-t-green-500 theme-green:group-hover:border-l-green-500 transition-all duration-300 rounded-md" />
-            <Button
-              variant={filter === "all" ? "default" : "outline"}
-              onClick={() => setFilter("all")}
-              size="sm"
-              className={`relative z-10 transition-all duration-300 ${
-                filter === "all"
-                  ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700 theme-green:bg-green-700 theme-green:hover:bg-green-800"
-                  : "hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 hover:border-blue-300 dark:hover:border-blue-600 theme-green:hover:bg-green-50 theme-green:hover:text-green-700 theme-green:dark:hover:bg-green-950 theme-green:dark:hover:text-green-300 theme-green:hover:border-green-300 theme-green:dark:hover:border-green-600"
-              }`}
-            >
-              <Filter className="h-4 w-4" />
-              All Projects
-            </Button>
-          </div>
-          {allprojectType
-            .slice(0, 100)
-            .sort((a, b) => a.localeCompare(b))
-            .map((tech) => (
-              <div key={tech} className="group relative">
-                <div className="absolute inset-0 border-2 border-transparent group-hover:border-t-blue-500 group-hover:border-l-blue-500 theme-green:group-hover:border-t-green-500 theme-green:group-hover:border-l-green-500 transition-all duration-300 rounded-md" />
-                <Button
-                  variant={filter === tech ? "default" : "outline"}
-                  onClick={() => setFilter(tech)}
-                  size="sm"
-                  className={`relative z-10 transition-all duration-300 ${
-                    filter === tech
-                      ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700 theme-green:bg-green-700 theme-green:hover:bg-green-800"
-                      : "hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300 hover:border-blue-300 dark:hover:border-blue-600 theme-green:hover:bg-green-50 theme-green:hover:text-green-700 theme-green:dark:hover:bg-green-950 theme-green:dark:hover:text-green-300 theme-green:hover:border-green-300 theme-green:dark:hover:border-green-600"
-                  }`}
-                >
-                  {tech}
-                </Button>
-              </div>
-            ))}
+        <div className="sm:w-64">
+          <FilterSelect
+            label="Filter projects"
+            value={filter}
+            onChange={setFilter}
+            options={[
+              { value: "all", label: "All Projects" },
+              ...[...allprojectType]
+                .sort((a, b) => a.localeCompare(b))
+                .map((type) => ({ value: type, label: type })),
+            ]}
+          />
         </div>
       </div>
 
-      {!query && filter === "all" && (
+      {isDefaultView && (
+        <div
+          role="group"
+          aria-label="Choose what to show"
+          className="mx-auto mb-6 grid max-w-md grid-cols-2 gap-1 rounded-full border border-gray-200 bg-white/80 p-1 dark:border-gray-700 dark:bg-gray-900/80"
+        >
+          {(
+            [
+              ["case-studies", `Case studies (${caseStudies.length})`],
+              ["projects", `Projects (${projects.length})`],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={view === value}
+              onClick={() => setView(value)}
+              className={`min-h-11 rounded-full px-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 theme-green:focus-visible:ring-green-600 ${
+                view === value
+                  ? "bg-blue-700 text-white theme-green:bg-green-700"
+                  : "text-gray-700 hover:bg-blue-50 dark:text-gray-300 dark:hover:bg-gray-800 theme-green:hover:bg-green-50 theme-green:dark:hover:bg-gray-800"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {isDefaultView && (
         <section
           ref={caseStudiesRef}
           id="case-studies"
           aria-labelledby="case-studies-title"
-          className="mb-10 scroll-mt-24 md:mb-14"
+          className={`mb-10 scroll-mt-24 md:mb-14 ${showCaseStudies ? "" : "hidden"}`}
         >
           <h2 id="case-studies-title" className="font-plex text-2xl font-bold tracking-tight text-slate-900 dark:text-white md:text-3xl">
             Case studies
@@ -368,6 +370,7 @@ const Projects = () => {
         </section>
       )}
 
+      <div className={showCaseStudies ? "hidden" : ""}>
       {/* Quick Look steps aside during a search or filter, so the results follow the controls. */}
       {!query && filter === "all" && (
         <div className="mb-8 md:mb-12 glass rounded-2xl md:rounded-3xl p-4 md:p-8 border border-white/20 backdrop-blur-xl">
@@ -379,13 +382,18 @@ const Projects = () => {
       )}
 
       {/* All Projects Grid */}
+      {isDefaultView && (
+        <h2 className="mb-5 font-plex text-2xl font-bold tracking-tight text-slate-900 dark:text-white md:text-3xl">
+          {showAll ? "All projects" : "Key projects"}
+        </h2>
+      )}
       {filteredProjects.length === 0 && (
         <div className="text-center py-16 text-gray-500 dark:text-gray-400">
           No projects match "{search}". Try a different keyword.
         </div>
       )}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-        {filteredProjects.map((project, index) => {
+      <div id="project-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        {gridProjects.map((project, index) => {
           const caseStudy = caseStudyFor(project.id);
           // The case study page carries the review for projects that have one.
           const review = caseStudy ? undefined : sentenceForProject(project.id);
@@ -396,7 +404,7 @@ const Projects = () => {
               project.featured
                 ? "ring-2 ring-blue-500 ring-opacity-50 dark:ring-blue-400 theme-green:ring-green-500 theme-green:dark:ring-green-400 shadow-lg"
                 : ""
-            }`}
+            } ${isDefaultView && !showAll && !TOP_PROJECT_IDS.includes(project.id) ? "hidden" : ""}`}
             initial={reduce || openedFromLink ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-32px" }} transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : (index % 3) * 0.08 }}
           >
             {project.featured && (
@@ -478,11 +486,37 @@ const Projects = () => {
               )}
 
               <ProjectLinks links={project.links} secondary={Boolean(caseStudy)} />
-              {review && <ReviewQuote review={review} className="mt-5" />}
+              {/* The review stays folded behind an icon, so cards keep an even height. */}
+              {review && (
+                <details className="mt-3">
+                  <summary
+                    title={`Review from ${review.name}`}
+                    className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md text-sm font-semibold text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300 theme-green:focus-visible:ring-green-600 [&::-webkit-details-marker]:hidden"
+                  >
+                    <MessageSquareQuote className="h-5 w-5" aria-hidden="true" />
+                    Client review
+                  </summary>
+                  <ReviewQuote review={review} className="mt-2" />
+                </details>
+              )}
             </CardContent>
           </MotionCard>
           );
         })}
+      </div>
+      {isDefaultView && (
+        <div className="mt-8 flex justify-center">
+          <Button
+            variant="outline"
+            onClick={() => setShowAll((current) => !current)}
+            aria-expanded={showAll}
+            aria-controls="project-grid"
+            className="min-h-11"
+          >
+            {showAll ? "Show fewer projects" : `Show all ${projects.length} projects`}
+          </Button>
+        </div>
+      )}
       </div>
     </div>
     </>

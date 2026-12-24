@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
 interface FloatingChatbotProps {
-  /** On phones and tablets the button sits in the footer, so it never covers content. */
+  /** On phones and tablets the button is small and sits above the bottom navigation. */
   isMobile?: boolean;
 }
 
@@ -23,10 +23,14 @@ export const FloatingChatbot: React.FC<FloatingChatbotProps> = ({
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          aria-label={isOpen ? "Close chat" : "Open chat"}
+          className="fixed bottom-24 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white shadow-lg transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-gray-700 dark:bg-gray-900"
         >
-          <img src={ChatbotAvatar} alt="" className="h-8 w-8 object-contain" />
-          Open chat
+          {isOpen ? (
+            <X className="h-5 w-5" />
+          ) : (
+            <img src={ChatbotAvatar} alt="" className="h-9 w-9 object-contain" />
+          )}
         </button>
       ) : (
         <Button
@@ -42,13 +46,13 @@ export const FloatingChatbot: React.FC<FloatingChatbotProps> = ({
         </Button>
       )}
 
-      {/* Chatbot Popup: rendered in the body, because the footer's blur would otherwise contain it. */}
+      {/* Chatbot Popup: rendered in the body so no parent can clip it. */}
       {isOpen && createPortal(
         <div
           className={`fixed z-50 w-[17rem] min-[1200px]:w-80 max-w-[calc(100vw-2rem)] rounded-2xl shadow-2xl animate-fade-in bg-white/80 dark:bg-gray-900/80 backdrop-blur border border-blue-100 theme-green:border-green-100 dark:border-gray-800 flex flex-col overflow-hidden ${
-            isMobile ? "bottom-[6.5rem] right-4 text-left" : "bottom-24 right-6"
+            isMobile ? "bottom-[9.5rem] right-4 text-left" : "bottom-24 right-6"
           }`}
-          style={{ minHeight: isMobile ? 0 : "340px", maxHeight: isMobile ? "min(380px, calc(100dvh - 12rem))" : undefined }}
+          style={{ minHeight: isMobile ? 0 : "340px", maxHeight: isMobile ? "min(380px, calc(100dvh - 15rem))" : undefined }}
         >
           {/* Header */}
           <div className="flex items-center gap-3 px-5 pt-5 pb-3 bg-gradient-to-r from-blue-600 to-blue-500 theme-green:from-green-600 theme-green:to-green-500 text-white">

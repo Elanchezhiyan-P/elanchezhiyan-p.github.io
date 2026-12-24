@@ -198,7 +198,7 @@ const Index = () => {
               onMouseLeave={() => setIsHovered(false)}
             >
               <motion.div
-                className="flex cursor-grab active:cursor-grabbing"
+                className="flex items-start cursor-grab active:cursor-grabbing lg:items-stretch"
                 style={{ willChange: "transform" }}
                 animate={{ x: `${PEEK_CENTERING - currentSlide * PEEK_SLIDE_WIDTH}%` }}
                 transition={SPRING}
@@ -231,7 +231,7 @@ const Index = () => {
                     // (aria-hidden alone leaves them focusable, which axe flags).
                     {...(!isCurrent ? ({ inert: "" } as Record<string, string>) : {})}
                   >
-                    <div className="group grid h-full content-start lg:content-stretch lg:grid-cols-[1.5fr_1fr] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm hover:shadow-xl transition-shadow duration-500">
+                    <div className="group grid content-start lg:h-full lg:content-stretch lg:grid-cols-[1.5fr_1fr] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm hover:shadow-xl transition-shadow duration-500">
                       {/* Whole screenshot in a browser-style frame, never cropped */}
                       <div className="flex items-center bg-gradient-to-br from-blue-100 to-indigo-200 p-4 dark:from-blue-950 dark:to-indigo-900 theme-green:from-green-100 theme-green:to-emerald-200 theme-green:dark:from-green-950 theme-green:dark:to-emerald-900 md:p-6">
                         <div className="w-full overflow-hidden rounded-lg bg-slate-800 shadow-xl transition-transform duration-500 group-hover:scale-[1.02] md:rounded-xl">
@@ -257,9 +257,18 @@ const Index = () => {
                         <p className="mb-3 font-plex text-xl font-bold leading-snug text-gray-900 dark:text-white md:text-2xl">
                           {project.result}
                         </p>
-                        <p className="mb-4 hidden text-sm leading-relaxed text-gray-600 dark:text-gray-300 md:block">
+                        <p className="mb-3 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
                           {project.description}
                         </p>
+                        {/* The first key feature repeats the headline result, so start at the second. */}
+                        <ul className="mb-4 space-y-1 text-sm text-gray-700 dark:text-gray-200">
+                          {project.keyFeatures?.slice(1, 4).map((feature) => (
+                            <li key={feature} className="flex items-start gap-2">
+                              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700 dark:bg-blue-400 theme-green:bg-green-700" />
+                              {feature}
+                            </li>
+                          ))}
+                        </ul>
                         <div className="mb-6">
                           <TechTagList technologies={project.technologies} />
                         </div>
