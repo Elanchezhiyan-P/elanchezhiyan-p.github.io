@@ -133,6 +133,11 @@ const render = (path, { title, description }, { noindex = false } = {}) => {
       /<meta property="og:url"[^>]*>/,
       `<meta property="og:url" content="${url}" />`,
     );
+  // Case studies have their own link preview, in public/previews/<slug>.png.
+  if (caseStudyRoutes[path]) {
+    const image = `${base}/previews/${path.split("/").pop()}.png`;
+    html = html.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*/g, (_, start) => start + image);
+  }
   if (noindex) {
     html = html.replace(
       /<meta name="robots"[^>]*>/,

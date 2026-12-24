@@ -2,6 +2,7 @@
 // - a link, image, script or font points at a file that is not in the build
 // - a link's ?offer=, ?search= or #section does not match anything
 // - a page has no title, description or canonical, or not exactly one <h1>
+// - a page's link preview image is not in the build
 // - sitemap.xml and the built pages do not list the same addresses
 // - a review sentence is not word for word in testimonials.json
 // - a page uses a UI kit file that tailwind.config.ts leaves out
@@ -65,6 +66,9 @@ for (const page of [...pages, join(dist, "404.html")]) {
     checkTarget(unescape(address), page);
   }
   if (isError) continue;
+  const previews = [...html.matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]+)"/g)].map((match) => match[1]);
+  if (previews.length !== 2) problems.push(`${pagePath(page)} has ${previews.length} link preview images instead of 2`);
+  previews.forEach((address) => checkTarget(address, page));
   const headings = (html.match(/<h1[\s>]/g) ?? []).length;
   if (headings !== 1) problems.push(`${pagePath(page)} has ${headings} <h1> headings`);
   if (!/<title>[^<]+<\/title>/.test(html)) problems.push(`${pagePath(page)} has no title`);
