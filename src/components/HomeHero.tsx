@@ -68,68 +68,61 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
               </span>
             </motion.div>
 
+            <motion.p
+              variants={heroRise}
+              className="font-plex text-base font-semibold text-gray-700 dark:text-gray-200 md:text-lg"
+            >
+              Elanchezhiyan P &middot; Coimbatore
+            </motion.p>
+
             <motion.h1
               variants={heroRise}
-              className="font-plex text-4xl font-bold leading-[1.08] tracking-tight text-balance text-gray-900 dark:text-white sm:text-5xl lg:text-6xl"
+              className="font-plex text-5xl font-bold leading-[1.02] tracking-tight text-gray-900 dark:text-white sm:text-6xl lg:text-7xl"
             >
-              I build and rescue .NET and Azure systems
+              <span className="text-blue-700 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300">
+                Team Lead
+              </span>{" "}
+              who delivers software
             </motion.h1>
 
             <motion.p
               variants={heroRise}
-              className="font-plex text-lg font-semibold text-blue-700 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300 md:text-xl"
+              className="font-plex text-lg leading-relaxed text-gray-600 dark:text-gray-300 max-w-[44ch]"
             >
-              Elanchezhiyan P, Team Lead and Full Stack .NET Developer
-            </motion.p>
-
-            <motion.p
-              variants={heroRise}
-              className="font-plex text-base leading-relaxed text-gray-600 dark:text-gray-300 max-w-[50ch]"
-            >
-              New applications, slow APIs, cloud moves and AI features: I help
-              teams design them, fix them and get them safely into production.
+              I plan the work, lead the team and stay hands-on in .NET and Azure, from
+              first requirement to release.
             </motion.p>
           </div>
 
-          <motion.div variants={stagger(0.05)} className="grid grid-cols-2 gap-2">
-            <motion.div variants={fadeUp} {...pressable} className="col-span-2">
-              <a
-                href="https://topmate.io/elanchezhiyan_poosamani/1648346"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={trackBookCall}
+          <motion.div variants={stagger(0.05)} className="flex flex-wrap items-center gap-3">
+            <motion.div variants={fadeUp} {...pressable}>
+              <Button
+                asChild
+                size="lg"
+                className="group h-12 rounded-md bg-blue-700 px-7 text-base font-semibold text-white hover:bg-blue-800 theme-green:bg-green-700 theme-green:hover:bg-green-800"
               >
-                <Button
-                  size="lg"
-                  className="w-full h-auto min-h-11 whitespace-normal text-center bg-blue-700 theme-green:bg-green-700 text-white px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm hover:bg-blue-800 theme-green:hover:bg-green-800"
-                                  >
-                  Book a free 15-minute discovery call
-                </Button>
-              </a>
+                <Link to="/projects/">
+                  See my work
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </Button>
             </motion.div>
             <motion.div variants={fadeUp} {...pressable}>
-              <Link to="/projects/">
-                <Button
-                  size="lg"
-                  variant="outline" className="w-full group border-gray-500 text-gray-800 hover:bg-gray-100 dark:border-gray-400 dark:text-gray-100 dark:hover:bg-gray-800 transition-colors duration-200 px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm"
-                                  >
-                  <span className="flex items-center gap-2">
-                    View my work
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-                </Button>
-              </Link>
-            </motion.div>
-            <motion.div variants={fadeUp} {...pressable}>
-              <Link to="/contact/">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="px-5 md:px-6 py-2.5 md:py-3 text-sm font-mono font-semibold rounded-sm w-full border-gray-500 text-gray-800 hover:bg-gray-100 dark:border-gray-400 dark:text-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-12 rounded-md border-gray-400 px-6 text-base font-semibold text-gray-800 hover:bg-gray-100 dark:border-gray-500 dark:text-gray-100 dark:hover:bg-gray-800"
+              >
+                <a
+                  href="https://topmate.io/elanchezhiyan_poosamani/1648346"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={trackBookCall}
                 >
-                  Get in touch
-                </Button>
-              </Link>
+                  Book a 15-minute call
+                </a>
+              </Button>
             </motion.div>
           </motion.div>
 
@@ -137,7 +130,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
           <AnimatedStats yearsOfExperience={yearsOfExperience} />
         </div>
 
-        <motion.div variants={heroRise}>
+        <motion.div variants={heroRise} className="min-w-0">
           <HeroVisual />
         </motion.div>
       </div>
@@ -164,10 +157,11 @@ const AnimatedStats: React.FC<{ yearsOfExperience: number }> = ({
     suffix: "+",
   });
 
+  // Leading people comes first: it is what the headline promises.
   const stats = [
-    { ...yearsCounter, label: "years of experience" },
-    { ...projectsCounter, label: "projects shipped" },
     { ...engineersCounter, label: "engineers led" },
+    { ...projectsCounter, label: "projects shipped" },
+    { ...yearsCounter, label: "years of experience" },
   ];
 
   return (

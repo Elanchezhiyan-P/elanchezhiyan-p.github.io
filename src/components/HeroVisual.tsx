@@ -77,8 +77,8 @@ const TOOLS = [
 ];
 
 const ToolsScene: React.FC = () => (
-  <ul>
-    {TOOLS.map(({ logo, name, place }) => (
+  <ul className="h-full">
+    {TOOLS.map(({ logo, name, place }, index) => (
       <li
         key={name}
         title={name}
@@ -121,8 +121,8 @@ const FOCUS =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 theme-green:focus-visible:ring-green-600";
 
 /**
- * The portrait stays still while the scene behind it changes. The change stops
- * on request, while someone is pointing at or tabbing through it, and from the
+ * A panel of changing scenes behind the portrait. The scene changes stop on
+ * request, while someone is pointing at or tabbing through it, and from the
  * start for visitors who prefer reduced motion.
  */
 export const HeroVisual: React.FC = () => {
@@ -149,32 +149,40 @@ export const HeroVisual: React.FC = () => {
       onBlur={() => setHeld(false)}
     >
       <div className="relative h-64 sm:h-96 lg:h-[27rem]">
-        <div className="absolute inset-0 overflow-hidden rounded-3xl bg-indigo-950 theme-green:bg-emerald-950">
-          {SCENES.map(({ name, Scene, background }, index) => (
+        <div className="absolute inset-0 overflow-hidden rounded-3xl bg-indigo-950 shadow-2xl shadow-blue-950/40 theme-green:bg-emerald-950">
+          {SCENES.map(({ name, background }, index) => (
             <div
               key={name}
-              aria-hidden={index !== active}
               className={`absolute inset-0 bg-gradient-to-br transition-opacity duration-700 motion-reduce:transition-none ${background} ${
                 index === active ? "opacity-100" : "opacity-0"
               }`}
-            >
-              <Scene />
-            </div>
+            />
           ))}
         </div>
-        <div className="pointer-events-none absolute bottom-0 right-2 h-[calc(100%+2.5rem)] overflow-hidden rounded-br-3xl max-[359px]:-right-4 sm:right-8 md:h-[calc(100%+3.5rem)]">
-          <img
-            src={PortraitImage}
-            srcSet={`${PortraitImageSmall} 360w, ${PortraitImage} 540w`}
-            sizes="(min-width: 1024px) 311px, (min-width: 640px) 270px, 189px"
-            // React 18 only knows this attribute in lowercase.
-            {...{ fetchpriority: "high" }}
-            alt="Elanchezhiyan P"
-            width={540}
-            height={1000}
-            decoding="async"
-            className="h-[118%] w-auto max-w-none"
-          />
+        {SCENES.map(({ name, Scene }, index) => (
+          <div
+            key={name}
+            aria-hidden={index !== active}
+            className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${
+              index === active ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+          >
+            <Scene />
+          </div>
+        ))}
+        <div className="pointer-events-none absolute bottom-0 right-2 h-[calc(100%+2.5rem)] overflow-hidden rounded-br-3xl [transform:translateY(-2.25%)] [transform-origin:bottom] max-[359px]:-right-4 sm:right-8 md:h-[calc(100%+3.5rem)]">
+            <img
+              src={PortraitImage}
+              srcSet={`${PortraitImageSmall} 360w, ${PortraitImage} 540w`}
+              sizes="(min-width: 1024px) 311px, (min-width: 640px) 270px, 189px"
+              // React 18 only knows this attribute in lowercase.
+              {...{ fetchpriority: "high" }}
+              alt="Elanchezhiyan P"
+              width={540}
+              height={1000}
+              decoding="async"
+              className="h-[118%] w-auto max-w-none"
+            />
         </div>
       </div>
       <figcaption className="mt-2 flex min-h-11 items-center justify-between gap-3 text-sm">
