@@ -2,6 +2,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Mail, X } from "lucide-react";
+import { Turnstile } from "@marsidev/react-turnstile";
+import { TURNSTILE_SITE_KEY } from "@/utils/leads";
 import Avatar from "@/assets/chatbot-seated.webp";
 import type { useBrainChat } from "@/hooks/useBrainChat";
 import { useReadAloud } from "@/hooks/useSpeech";
@@ -18,7 +20,7 @@ interface BrainPanelProps {
 }
 
 export const BrainPanel: React.FC<BrainPanelProps> = ({ isMobile, closing, chat, onClose }) => {
-  const { messages, busy, send, intake, finishIntake } = chat;
+  const { messages, busy, send, intake, finishIntake, checker } = chat;
   const reader = useReadAloud();
 
   return (
@@ -84,6 +86,10 @@ export const BrainPanel: React.FC<BrainPanelProps> = ({ isMobile, closing, chat,
         <div className="flex min-h-0 flex-1 flex-col motion-safe:animate-brain-rise">
           <BrainConversation messages={messages} busy={busy} note={intake.note} reader={reader} onAsk={(q) => void send(q)} />
           <div>
+            {/* Stays out of sight unless Cloudflare needs the visitor to tick a box. */}
+            <div className="px-3">
+              <Turnstile ref={checker} siteKey={TURNSTILE_SITE_KEY} options={{ appearance: "interaction-only", size: "flexible" }} />
+            </div>
             <BrainComposer isMobile={isMobile} busy={busy} onSend={(text) => void send(text)} onListen={reader.stop} />
             <div className="flex justify-center py-1.5">
               <Link

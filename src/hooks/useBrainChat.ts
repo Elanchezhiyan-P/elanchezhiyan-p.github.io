@@ -1,5 +1,6 @@
 /** The conversation with Brain. It lasts while the page stays open. */
-import { useState } from "react";
+import { useRef, useState } from "react";
+import type { TurnstileInstance } from "@marsidev/react-turnstile";
 
 export interface BrainMessage {
   role: "user" | "model";
@@ -11,6 +12,7 @@ export interface BrainMessage {
 const CONTACT = "https://codebyelan.in/contact/";
 
 const notices: Record<number, string> = {
+  401: `I couldn't run the spam check. Please refresh the page, or reach Elan here: ${CONTACT}`,
   429: "I'm getting a lot of questions right now. Please try again in a minute.",
   451: `Chat isn't available in your region yet. You can reach Elan here: ${CONTACT}`,
 };
@@ -58,6 +60,9 @@ export const useBrainChat = () => {
   };
   const [messages, setMessages] = useState<BrainMessage[]>([]);
   const [busy, setBusy] = useState(false);
+  /** The spam check widget in the chat window, and the pass it has earned. */
+  const checker = useRef<TurnstileInstance>();
+  const pass = useRef("");
 
   const send = async (question: string) => {
     const text = question.trim().slice(0, 500);
@@ -67,20 +72,34 @@ export const useBrainChat = () => {
     setBusy(true);
     let answer: BrainMessage = { role: "model", text: offline, failed: true };
     try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chatId: getChatId(),
-          // Only the recent ones: the Worker refuses a large request.
-          messages: history
-            .filter((m) => !m.failed)
-            .slice(-8)
-            .map(({ role, text }) => ({ role, text: text.slice(0, 1500) })),
-        }),
-        signal: AbortSignal.timeout(25_000),
-      });
+      const post = (token?: string) =>
+        fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chatId: getChatId(),
+            pass: pass.current || undefined,
+            token,
+            // Only the recent ones: the Worker refuses a large request.
+            messages: history
+              .filter((m) => !m.failed)
+              .slice(-8)
+              .map(({ role, text }) => ({ role, text: text.slice(0, 1500) })),
+          }),
+          signal: AbortSignal.timeout(25_000),
+        });
+      let response = await post();
+      // No pass yet, or it ran out: take a token from the widget and ask again.
+      if (response.status === 401) {
+        const token = await checker.current?.getResponsePromise(15_000).catch(() => undefined);
+        if (token) {
+          response = await post(token);
+          // A token works once; get the next one ready.
+          checker.current?.reset();
+        }
+      }
       const data = await response.json().catch(() => null);
+      if (typeof data?.pass === "string") pass.current = data.pass;
       if (response.ok && typeof data?.reply === "string") answer = { role: "model", text: data.reply };
       else answer.text = notices[response.status] ?? offline;
     } catch {
@@ -90,5 +109,5 @@ export const useBrainChat = () => {
     setBusy(false);
   };
 
-  return { messages, busy, send, intake, finishIntake };
+  return { messages, busy, send, intake, finishIntake, checker };
 };

@@ -31,6 +31,7 @@ const store = async (lead: LeadPayload) => {
     keepalive: true,
   });
   if (!res.ok) throw new Error(`lead store failed: ${res.status}`);
+  return res;
 };
 
 const describeSource = (a: Attribution | null) =>
@@ -57,6 +58,15 @@ const notify = (lead: LeadPayload) =>
     EMAILJS.userID,
   );
 
+/**
+ * Saves a lead to the Google Sheet without emailing anyone. Throws unless the
+ * intake Worker confirms the row was written.
+ */
+export const saveLead = async (lead: LeadPayload) => {
+  const { saved } = (await (await store(lead)).json()) as { saved?: boolean };
+  if (!saved) throw new Error("lead was not saved");
+};
+
 const readOutbox = (): Omit<LeadPayload, "turnstileToken">[] => {
   try {
     return JSON.parse(localStorage.getItem(OUTBOX_KEY) ?? "[]");
@@ -82,23 +92,19 @@ const queueLocally = (lead: LeadPayload) => {
  * Persists the lead server-side AND emails a notification. The submission
  * counts as sent if either succeeds, so a lead is no longer lost when
  * EmailJS fails. If both fail it throws, and a copy is kept in
- * localStorage so the visitor's text is not silently discarded, unless
- * `keepCopy` is false.
+ * localStorage so the visitor's text is not silently discarded.
  *
  * `emailed` says whether the notification itself went out. The intake
  * Worker answers ok even with no storage configured, so only that is proof
  * the lead can be read.
  */
-export const submitLead = async (
-  lead: LeadPayload,
-  { keepCopy = true } = {},
-): Promise<{ emailed: boolean }> => {
+export const submitLead = async (lead: LeadPayload): Promise<{ emailed: boolean }> => {
   const [stored, emailed] = await Promise.allSettled([
     store(lead),
     notify(lead),
   ]);
   if (stored.status === "rejected" && emailed.status === "rejected") {
-    if (keepCopy) queueLocally(lead);
+    queueLocally(lead);
     throw new Error("Lead could not be sent");
   }
   return { emailed: emailed.status === "fulfilled" };

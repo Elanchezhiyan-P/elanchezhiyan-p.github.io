@@ -1,12 +1,12 @@
 /**
- * The step before chatting: name, phone and an optional email, sent to Elan through the
- * same private flow as the contact form. Nothing here reaches the AI. As on a
+ * The step before chatting: name, phone and an optional email, saved to Elan's
+ * lead sheet. No email is sent, and nothing here reaches the AI. As on a
  * sign-in screen, each label rises onto the border of its box when in use.
  */
 import React, { useRef, useState } from "react";
 import { Mail, Phone, User } from "lucide-react";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
-import { submitLead, TURNSTILE_SITE_KEY } from "@/utils/leads";
+import { saveLead, TURNSTILE_SITE_KEY } from "@/utils/leads";
 import { getChatId } from "@/hooks/useBrainChat";
 
 const FIELDS = [
@@ -53,21 +53,17 @@ export const BrainIntake: React.FC<{ onDone: (note: string) => void }> = ({ onDo
     setFailure("");
     const name = values.name.trim();
     try {
-      const { emailed } = await submitLead(
-        {
-          name,
-          email: values.email.trim(),
-          inquiryType: "Chat visitor",
-          subject: "Started a chat with Brain",
-          message: `Phone: ${values.phone.trim()}\nStarted a chat with Brain on the website.\nChat ID: ${getChatId()}`,
-          turnstileToken: token,
-        },
-        { keepCopy: false },
-      );
-      if (emailed) return onDone(`Thanks, ${name}. Your details were sent to Elan.`);
-      setFailure("We couldn't confirm that your details reached Elan.");
+      await saveLead({
+        name,
+        email: values.email.trim(),
+        inquiryType: "Chat visitor",
+        subject: "Started a chat with Brain",
+        message: `Phone: ${values.phone.trim()}\nStarted a chat with Brain on the website.\nChat ID: ${getChatId()}`,
+        turnstileToken: token,
+      });
+      return onDone(`Thanks, ${name}. Your details were saved for Elan.`);
     } catch {
-      setFailure("Your details were not sent.");
+      setFailure("Your details were not saved.");
     }
     setSending(false);
     // A token works once.
@@ -120,7 +116,7 @@ export const BrainIntake: React.FC<{ onDone: (note: string) => void }> = ({ onDo
         onExpire={() => setToken("")}
         onError={() => {
           setToken("");
-          setFailure("The spam check didn't load, so your details can't be sent right now.");
+          setFailure("The spam check didn't load, so your details can't be saved right now.");
         }}
       />
       {failure && (
@@ -136,7 +132,7 @@ export const BrainIntake: React.FC<{ onDone: (note: string) => void }> = ({ onDo
         {token && !sending && (
           <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-white/25 motion-safe:animate-brain-shine motion-reduce:hidden" />
         )}
-        {sending ? "Sending..." : token ? "Start chat" : "Checking you're human..."}
+        {sending ? "Saving..." : token ? "Start chat" : "Checking you're human..."}
       </button>
     </form>
   );

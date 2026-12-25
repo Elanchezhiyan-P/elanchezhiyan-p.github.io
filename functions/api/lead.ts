@@ -121,6 +121,8 @@ export const handleLead = async ({
     .join("\n");
 
   const extras: Promise<unknown>[] = [];
+  /** Whether the row reached the Google Sheet; the chat form relies on this, as it sends no email. */
+  let saved = false;
 
   if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
     extras.push(
@@ -144,12 +146,16 @@ export const handleLead = async ({
           receivedAt: new Date().toISOString(),
           ...lead,
         }),
-        signal: AbortSignal.timeout(5000),
-      }).catch(() => undefined),
+        signal: AbortSignal.timeout(10_000),
+      })
+        .then(async (res) => {
+          saved = ((await res.json()) as { ok?: boolean }).ok === true;
+        })
+        .catch(() => undefined),
     );
   }
 
   await Promise.all(extras);
 
-  return json({ ok: true, id });
+  return json({ ok: true, id, saved });
 };

@@ -23,6 +23,10 @@ simple = { limit = 10, period = 60 }
 #   npx wrangler secret put GEMINI_API_KEY --config worker/brain/wrangler.toml
 # For local runs, put GEMINI_API_KEY=... in worker/brain/.dev.vars (ignored by Git).
 #
+# Spam check: the secret key of the Turnstile widget the site uses. Until it is
+# set, anyone can call /api/chat. Publish the site before setting it.
+#   npx wrangler secret put TURNSTILE_SECRET --config worker/brain/wrangler.toml
+#
 # To keep chats in the Google Sheet (see scripts/google-sheet-lead-script.gs),
 # set the same two values the lead Worker uses:
 #   npx wrangler secret put SHEETS_WEBHOOK_URL --config worker/brain/wrangler.toml
