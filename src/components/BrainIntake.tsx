@@ -76,7 +76,7 @@ export const BrainIntake: React.FC<{ onDone: (note: string) => void }> = ({ onDo
   };
 
   return (
-    <form noValidate onSubmit={submit} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-3.5">
+    <form noValidate onSubmit={submit} className="flex min-h-0 flex-auto flex-col gap-3 overflow-y-auto px-4 pb-4 pt-3.5">
       <div className="motion-safe:animate-brain-rise">
         <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Hi, I'm Brain</h2>
         <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">An AI assistant for Elan. Share your details first, then ask me more about Elan.</p>

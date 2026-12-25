@@ -34,8 +34,17 @@ export const BrainPanel: React.FC<BrainPanelProps> = ({ isMobile, closing, chat,
       } ${
         // Between the header and the bottom navigation; it has its own close button.
         isMobile
-          ? "bottom-[calc(6rem+env(safe-area-inset-bottom))] right-3 h-[min(440px,calc(100dvh-12rem-env(safe-area-inset-bottom)))] w-[min(19rem,calc(100vw-1.5rem))] rounded-3xl"
-          : "bottom-32 right-6 h-[min(580px,calc(100dvh-9rem))] w-[22rem] rounded-[1.75rem]"
+          ? "bottom-[calc(6rem+env(safe-area-inset-bottom))] right-3 w-[min(19rem,calc(100vw-1.5rem))] rounded-3xl"
+          : "bottom-32 right-6 w-[22rem] rounded-[1.75rem]"
+      } ${
+        // The form is only as tall as its fields; the conversation needs a fixed height to scroll in.
+        intake.done
+          ? isMobile
+            ? "h-[min(440px,calc(100dvh-12rem-env(safe-area-inset-bottom)))]"
+            : "h-[min(580px,calc(100dvh-9rem))]"
+          : isMobile
+            ? "max-h-[calc(100dvh-12rem-env(safe-area-inset-bottom))]"
+            : "max-h-[calc(100dvh-9rem)]"
       }`}
     >
       <header className={`relative flex items-center gap-3 px-4 text-white ${isMobile ? "pb-6 pt-3" : "pb-8 pt-4"}`}>
@@ -65,7 +74,7 @@ export const BrainPanel: React.FC<BrainPanelProps> = ({ isMobile, closing, chat,
           <X className="h-4 w-4" />
         </button>
       </header>
-      <div className="relative -mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-[1.5rem] bg-white dark:bg-slate-900">
+      <div className="relative -mt-4 flex min-h-0 flex-auto flex-col overflow-hidden rounded-t-[1.5rem] bg-white dark:bg-slate-900">
         {/* A thin band of colour moving along the top of the sheet. */}
         <span aria-hidden="true" className="h-0.5 shrink-0 bg-[linear-gradient(90deg,#60a5fa,#a78bfa,#f472b6,#60a5fa)] bg-[length:200%_100%] motion-safe:animate-brain-flow theme-green:bg-[linear-gradient(90deg,#34d399,#a3e635,#2dd4bf,#34d399)]" />
 
