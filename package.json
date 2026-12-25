@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
+    "build": "node scripts/brain-knowledge.mjs && vite build && node scripts/prerender.mjs",
+    "brain:knowledge": "node scripts/brain-knowledge.mjs",
+    "brain:dev": "npx wrangler dev --config worker/brain/wrangler.toml --port 8787",
+    "brain:deploy": "npm run brain:knowledge && npx wrangler deploy --config worker/brain/wrangler.toml",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",

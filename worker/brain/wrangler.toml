@@ -1,0 +1,34 @@
+# Brain, the chat assistant: answers POST codebyelan.in/api/chat. Kept apart
+# from the lead intake Worker so a chat problem cannot affect leads.
+name = "brain-chat"
+main = "worker.ts"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "codebyelan.in/api/chat", zone_name = "codebyelan.in" }
+]
+
+# knowledge.txt is bundled as a string (see scripts/brain-knowledge.mjs).
+rules = [
+  { type = "Text", globs = ["**/*.txt"], fallthrough = true }
+]
+
+# 10 messages a minute for each visitor.
+[[ratelimits]]
+name = "CHAT_LIMIT"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Secret (set once, not stored in this file):
+#   npx wrangler secret put GEMINI_API_KEY --config worker/brain/wrangler.toml
+# For local runs, put GEMINI_API_KEY=... in worker/brain/.dev.vars (ignored by Git).
+#
+# To keep chats in the Google Sheet (see scripts/google-sheet-lead-script.gs),
+# set the same two values the lead Worker uses:
+#   npx wrangler secret put SHEETS_WEBHOOK_URL --config worker/brain/wrangler.toml
+#   npx wrangler secret put SHEETS_SECRET --config worker/brain/wrangler.toml
+#
+# Optional variables:
+#   GEMINI_MODEL  defaults to the one in chat.ts
+#   GEMINI_PAID   "true" once the key is on a paid plan; until then visitors in
+#                 the EEA, Switzerland and the UK get the contact message

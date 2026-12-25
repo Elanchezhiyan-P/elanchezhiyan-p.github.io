@@ -13,6 +13,10 @@ export interface LeadPayload {
 
 const OUTBOX_KEY = "lead_outbox";
 
+/** Public Turnstile site key; the variable lets local tests use Cloudflare's test key. */
+export const TURNSTILE_SITE_KEY: string =
+  import.meta.env.VITE_TURNSTILE_SITE_KEY || "0x4AAAAAACewOzRpVzmZoHfo";
+
 const EMAILJS = {
   serviceID: "elan_contact_us",
   templateID: "template_contactus",
@@ -78,15 +82,24 @@ const queueLocally = (lead: LeadPayload) => {
  * Persists the lead server-side AND emails a notification. The submission
  * counts as sent if either succeeds, so a lead is no longer lost when
  * EmailJS fails. If both fail it throws, and a copy is kept in
- * localStorage so the visitor's text is not silently discarded.
+ * localStorage so the visitor's text is not silently discarded, unless
+ * `keepCopy` is false.
+ *
+ * `emailed` says whether the notification itself went out. The intake
+ * Worker answers ok even with no storage configured, so only that is proof
+ * the lead can be read.
  */
-export const submitLead = async (lead: LeadPayload): Promise<void> => {
+export const submitLead = async (
+  lead: LeadPayload,
+  { keepCopy = true } = {},
+): Promise<{ emailed: boolean }> => {
   const [stored, emailed] = await Promise.allSettled([
     store(lead),
     notify(lead),
   ]);
   if (stored.status === "rejected" && emailed.status === "rejected") {
-    queueLocally(lead);
+    if (keepCopy) queueLocally(lead);
     throw new Error("Lead could not be sent");
   }
+  return { emailed: emailed.status === "fulfilled" };
 };

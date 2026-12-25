@@ -7,6 +7,8 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    // Brain's Worker, started with `npm run brain:dev`.
+    proxy: { "/api/chat": "http://127.0.0.1:8787" },
   },
   plugins: [react()].filter(Boolean),
   resolve: {

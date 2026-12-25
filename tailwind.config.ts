@@ -120,6 +120,35 @@ export default {
 						height: '0'
 					}
 				},
+				// Brain's chat window opening and closing, and each new message.
+				'brain-in': {
+					'0%': { opacity: '0', transform: 'translateY(16px) scale(0.96)' },
+					'100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+				},
+				'brain-out': {
+					'0%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+					'100%': { opacity: '0', transform: 'translateY(12px) scale(0.97)' },
+				},
+				'brain-aurora': {
+					'0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+					'50%': { transform: 'translate(2.5rem, 0.75rem) scale(1.25)' },
+				},
+				'brain-pop': {
+					'0%': { opacity: '0', transform: 'translateY(10px) scale(0.9)' },
+					'100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+				},
+				'brain-shine': {
+					'0%': { transform: 'translateX(-120%) skewX(-20deg)' },
+					'40%, 100%': { transform: 'translateX(420%) skewX(-20deg)' },
+				},
+				'brain-flow': {
+					'0%': { backgroundPosition: '0% 50%' },
+					'100%': { backgroundPosition: '200% 50%' },
+				},
+				'brain-rise': {
+					'0%': { opacity: '0', transform: 'translateY(8px)' },
+					'100%': { opacity: '1', transform: 'translateY(0)' },
+				},
 				'float': {
 					'0%, 100%': { transform: 'translateY(0px)' },
 					'50%': { transform: 'translateY(-20px)' }
@@ -144,6 +173,13 @@ export default {
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
+				'brain-in': 'brain-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both',
+				'brain-out': 'brain-out 180ms ease-in both',
+				'brain-rise': 'brain-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both',
+				'brain-pop': 'brain-pop 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both',
+				'brain-shine': 'brain-shine 2.8s ease-in-out infinite',
+				'brain-flow': 'brain-flow 4s linear infinite',
+				'brain-aurora': 'brain-aurora 9s ease-in-out infinite',
 				'float': 'float 6s ease-in-out infinite',
 				'glow': 'glow 2s ease-in-out infinite alternate',
 				'pulse-border': 'pulse-border 2s ease-in-out infinite',

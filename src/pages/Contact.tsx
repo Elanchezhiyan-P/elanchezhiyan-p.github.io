@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Helmet } from "react-helmet-async";
-import { submitLead } from "@/utils/leads";
+import { submitLead, TURNSTILE_SITE_KEY } from "@/utils/leads";
 import { offers } from "@/data/offers";
 import { useSearchParams } from "react-router-dom";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
@@ -679,7 +679,7 @@ const Contact = () => {
                   {loadTurnstile && (
                     <Turnstile
                       ref={turnstileRef}
-                      siteKey="0x4AAAAAACewOzRpVzmZoHfo"
+                      siteKey={TURNSTILE_SITE_KEY}
                       options={{ appearance: "interaction-only" }}
                       onSuccess={(token) => {
                         setTurnstileToken(token);

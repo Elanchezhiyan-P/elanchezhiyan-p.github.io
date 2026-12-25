@@ -73,7 +73,11 @@ export const handleLead = async ({
     offer: clip(body.offer, 100),
     attribution: cleanAttribution(body.attribution),
   };
-  if (!lead.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email) || !lead.message) {
+  // Chat visitors may leave the email out; they always give a phone number.
+  const emailOk = lead.email
+    ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)
+    : lead.inquiryType === "Chat visitor";
+  if (!lead.name || !emailOk || !lead.message) {
     return json({ error: "Missing or invalid fields" }, 400);
   }
 

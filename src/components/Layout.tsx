@@ -289,7 +289,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
       {/* Mobile Bottom Navigation */}
       {isCompactNav && (
-        <nav className="fixed bottom-4 left-2 right-2 sm:left-4 sm:right-4 z-40 bg-white/90 dark:bg-black/90 backdrop-blur-md rounded-3xl shadow-lg flex justify-around items-center py-2.5 px-0 gap-px sm:px-2 sm:gap-0 border border-gray-200 dark:border-gray-700">
+        <nav className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-[max(0.5rem,env(safe-area-inset-left))] right-[max(0.5rem,env(safe-area-inset-right))] sm:left-[max(1rem,env(safe-area-inset-left))] sm:right-[max(1rem,env(safe-area-inset-right))] z-40 bg-white/90 dark:bg-black/90 backdrop-blur-md rounded-3xl shadow-lg flex justify-around items-center py-2.5 px-0 gap-px sm:px-2 sm:gap-0 border border-gray-200 dark:border-gray-700">
           {navigation.map((item) => (
             <Link
               key={item.name}
