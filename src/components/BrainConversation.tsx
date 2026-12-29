@@ -1,10 +1,11 @@
 /** The scrolling part of the chat: greeting, suggestions, messages and typing dots. */
 import React, { useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { ArrowUpRight, Square, Volume2 } from "lucide-react";
 import type { BrainMessage } from "@/hooks/useBrainChat";
 import type { useReadAloud } from "@/hooks/useSpeech";
-
-const SUGGESTIONS = ["What does Elan do?", "Show me a healthcare project", "Is Elan open to freelance work?"];
+import { BrainActions, BrainProjectCards } from "@/components/BrainReplyExtras";
+import { followUps, openingSuggestions } from "@/utils/brainSuggestions";
 
 // Only these hosts become links, whatever a reply contains.
 const LINK = /(https:\/\/(?:www\.)?(?:codebyelan\.in|github\.com|linkedin\.com|[\w-]+\.medium\.com|topmate\.io|wa\.me)(?:\/[^\s)\]]*)?|info@codebyelan\.in)/g;
@@ -30,6 +31,23 @@ const withLinks = (text: string) =>
   });
 
 const RISE = "motion-safe:animate-brain-rise";
+
+const Suggestions: React.FC<{ questions: string[]; onAsk: (question: string) => void }> = ({ questions, onAsk }) => (
+  <div className="flex flex-wrap gap-1.5 pt-1">
+    {questions.map((question, index) => (
+      <button
+        key={question}
+        type="button"
+        onClick={() => onAsk(question)}
+        style={{ animationDelay: `${150 + index * 90}ms` }}
+        className={`group inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50/60 px-3 py-1.5 text-left text-[11px] font-medium text-indigo-900 transition hover:border-indigo-400 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 motion-safe:hover:-translate-y-0.5 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 theme-green:border-green-200 theme-green:bg-green-50 theme-green:text-green-900 theme-green:dark:border-slate-700 theme-green:dark:bg-slate-800 theme-green:dark:text-slate-100 ${RISE}`}
+      >
+        {question}
+        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-50 transition-transform duration-200 group-hover:opacity-100 motion-safe:group-hover:translate-x-0.5" />
+      </button>
+    ))}
+  </div>
+);
 const BUBBLE = "whitespace-pre-line break-words px-3.5 py-2 text-xs leading-relaxed rounded-2xl";
 
 const BotRow: React.FC<{ children: React.ReactNode; last?: boolean }> = ({ children, last }) => (
@@ -46,10 +64,16 @@ interface Props {
   note: string;
   reader: ReturnType<typeof useReadAloud>;
   onAsk: (question: string) => void;
+  onClose: () => void;
 }
 
-export const BrainConversation: React.FC<Props> = ({ messages, busy, note, reader, onAsk }) => {
+export const BrainConversation: React.FC<Props> = ({ messages, busy, note, reader, onAsk, onClose }) => {
   const log = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
+  const last = messages[messages.length - 1];
+  const asked = messages.filter((m) => m.role === "user").map((m) => m.text);
+  // Offered under a finished reply, not under a notice or one still arriving.
+  const answered = !busy && last?.role === "model" && !last.failed;
 
   // Show the start of a new reply, and the end of everything else.
   useEffect(() => {
@@ -65,6 +89,8 @@ export const BrainConversation: React.FC<Props> = ({ messages, busy, note, reade
     <div
       ref={log}
       aria-live="polite"
+      // Read out once the reply is complete, not on every piece of it.
+      aria-busy={busy}
       className="relative min-h-0 flex-1 space-y-2.5 overflow-y-auto overscroll-contain px-3.5 py-4"
     >
       {note && (
@@ -78,22 +104,7 @@ export const BrainConversation: React.FC<Props> = ({ messages, busy, note, reade
         </div>
       </BotRow>
 
-      {messages.length === 0 && (
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {SUGGESTIONS.map((question, index) => (
-            <button
-              key={question}
-              type="button"
-              onClick={() => onAsk(question)}
-              style={{ animationDelay: `${150 + index * 90}ms` }}
-              className={`group inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50/60 px-3 py-1.5 text-left text-[11px] font-medium text-indigo-900 transition hover:border-indigo-400 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 motion-safe:hover:-translate-y-0.5 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 theme-green:border-green-200 theme-green:bg-green-50 theme-green:text-green-900 theme-green:dark:border-slate-700 theme-green:dark:bg-slate-800 theme-green:dark:text-slate-100 ${RISE}`}
-            >
-              {question}
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-50 transition-transform duration-200 group-hover:opacity-100 motion-safe:group-hover:translate-x-0.5" />
-            </button>
-          ))}
-        </div>
-      )}
+      {messages.length === 0 && <Suggestions questions={openingSuggestions(pathname)} onAsk={onAsk} />}
 
       {messages.map((message, index) =>
         message.role === "user" ? (
@@ -105,7 +116,10 @@ export const BrainConversation: React.FC<Props> = ({ messages, busy, note, reade
         ) : (
           <BotRow key={index} last={index === messages.length - 1}>
             <div className={BOT_BUBBLE}>{withLinks(message.text)}</div>
-            {reader.supported && (
+            {!(busy && index === messages.length - 1) && !message.failed && (
+              <BrainProjectCards reply={message.text} onOpen={onClose} />
+            )}
+            {reader.supported && !(busy && index === messages.length - 1) && (
               <button
                 type="button"
                 onClick={() => reader.toggle(index, message.text)}
@@ -120,7 +134,14 @@ export const BrainConversation: React.FC<Props> = ({ messages, busy, note, reade
         ),
       )}
 
-      {busy && (
+      {answered && (
+        <div className="space-y-1.5">
+          <BrainActions />
+          <Suggestions questions={followUps(asked[asked.length - 1] ?? "", last.text, asked)} onAsk={onAsk} />
+        </div>
+      )}
+
+      {busy && last?.role === "user" && (
         <BotRow>
           <div className={`${BOT_BUBBLE} flex items-center gap-1 py-3.5`} role="status" aria-label="Brain is typing">
             {[0, 0.15, 0.3].map((delay) => (

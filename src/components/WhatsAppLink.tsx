@@ -1,7 +1,7 @@
 import React from "react";
 import { trackWhatsAppClick } from "@/utils/analytics";
 
-const PHONE_NUMBER = "919942644999";
+export const PHONE_NUMBER = "919942644999";
 const MESSAGE = encodeURIComponent(
   "Hi Elanchezhiyan! I visited your portfolio and would like to discuss a project.",
 );

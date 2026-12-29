@@ -80,6 +80,7 @@ export const useBrainChat = () => {
             chatId: getChatId(),
             pass: pass.current || undefined,
             token,
+            stream: true,
             // Only the recent ones: the Worker refuses a large request.
             messages: history
               .filter((m) => !m.failed)
@@ -98,10 +99,27 @@ export const useBrainChat = () => {
           checker.current?.reset();
         }
       }
-      const data = await response.json().catch(() => null);
-      if (typeof data?.pass === "string") pass.current = data.pass;
-      if (response.ok && typeof data?.reply === "string") answer = { role: "model", text: data.reply };
-      else answer.text = notices[response.status] ?? offline;
+      const streamed = response.ok && response.headers.get("Content-Type")?.startsWith("text/plain");
+      if (streamed && response.body) {
+        pass.current = response.headers.get("X-Brain-Pass") ?? pass.current;
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let reply = "";
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          reply += decoder.decode(value, { stream: true });
+          if (!reply.trim()) continue;
+          // Kept as the answer, so what arrived stays if the connection drops.
+          answer = { role: "model", text: reply };
+          setMessages([...history, answer]);
+        }
+      } else {
+        const data = await response.json().catch(() => null);
+        if (typeof data?.pass === "string") pass.current = data.pass;
+        if (response.ok && typeof data?.reply === "string") answer = { role: "model", text: data.reply };
+        else answer.text = notices[response.status] ?? offline;
+      }
     } catch {
       // Offline or timed out: the notice above stands.
     }

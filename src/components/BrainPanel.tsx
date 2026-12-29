@@ -84,7 +84,7 @@ export const BrainPanel: React.FC<BrainPanelProps> = ({ isMobile, closing, chat,
         <BrainIntake onDone={finishIntake} />
       ) : (
         <div className="flex min-h-0 flex-1 flex-col motion-safe:animate-brain-rise">
-          <BrainConversation messages={messages} busy={busy} note={intake.note} reader={reader} onAsk={(q) => void send(q)} />
+          <BrainConversation messages={messages} busy={busy} note={intake.note} reader={reader} onAsk={(q) => void send(q)} onClose={onClose} />
           <div>
             {/* Stays out of sight unless Cloudflare needs the visitor to tick a box. */}
             <div className="px-3">
