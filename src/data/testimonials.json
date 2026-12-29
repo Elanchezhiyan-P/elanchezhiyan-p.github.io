@@ -55,19 +55,6 @@
     ]
   },
   {
-    "id": 4,
-    "name": "Santhosh",
-    "role": "Tech Lead",
-    "company": "Freelance",
-    "quote": "Working with Elanchezhiyan was a game-changer for our project. His ability to turn complex requirements into elegant solutions in .NET was invaluable. He consistently exceeded our expectations and delivered on time.",
-    "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7",
-    "rating": 5,
-    "tags": [
-      "Problem Solving",
-      "Delivery"
-    ]
-  },
-  {
     "id": 5,
     "name": "Premanand K",
     "role": "Software Engineer",

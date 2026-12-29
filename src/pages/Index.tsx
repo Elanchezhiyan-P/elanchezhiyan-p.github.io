@@ -10,6 +10,7 @@ import {
   Github,
 } from "lucide-react";
 import { HomeHero } from "@/components/HomeHero";
+import { HowItWorks } from "@/components/HowItWorks";
 import { SPRING, fadeUp, pressable, stagger } from "@/components/homeMotion";
 import { TechExplorer } from "@/components/TechExplorer";
 import { RecognitionSection } from "@/components/RecognitionSection";
@@ -19,6 +20,7 @@ import { Certifications } from "@/components/Certifications";
 import { calculateYearsOfExperience } from "@/utils/dateUtils";
 import projectsData from "@/data/projects.json";
 
+import AiDocumentImage from "@/assets/project/AiDocumentChatbot.webp";
 import SeahorseImage from "@/assets/project/Seahorse.webp";
 import ScantronImage from "@/assets/project/Scantron.webp";
 import HeicJpegToolkitImage from "@/assets/project/HeicJpegToolkit.webp";
@@ -347,11 +349,13 @@ const Index = () => {
           </motion.div>
         </motion.section>
 
-        <TestimonialsPreview />
-
         <motion.section className={SECTION} aria-labelledby="services-heading" {...reveal(0.1)}>
           <WhatIDoSection />
         </motion.section>
+
+        <TestimonialsPreview />
+
+        <HowItWorks className={SECTION} />
 
         <section className={SECTION} aria-labelledby="awards-heading">
           <h2 id="awards-heading" className={`${HEADING} mb-6`}>
@@ -474,31 +478,31 @@ const DevOpsIcon: React.FC<{ className?: string }> = ({ className }) => (
 
 const SERVICES: ServiceItem[] = [
   {
-    title: "Full-stack development",
+    title: ".NET performance audit",
     description:
-      "Web applications and APIs built with .NET and React, and connected to the systems you already use.",
-    tags: [".NET", "React", "APIs"],
-    icon: FullStackIcon,
+      "Find what is making your .NET API or database slow, and get a prioritised fix list.",
+    tags: [".NET", "SQL Server", "1-2 weeks"],
+    icon: DevOpsIcon,
     image: SeahorseImage,
+    href: "/services/#performance-audit",
+  },
+  {
+    title: "API and integration sprint",
+    description:
+      "Connect your apps and partner tools, for your own product or as extra capacity for your agency.",
+    tags: [".NET", "Node.js", "1-3 weeks"],
+    icon: FullStackIcon,
+    image: ScantronImage,
     href: "/services/#api-integration",
   },
   {
-    title: "Cloud and security",
+    title: "AI document processing and chat",
     description:
-      "Azure reviews that cover private networking, access and secrets, with a clear list of what to fix.",
-    tags: ["Azure", "Private networking"],
+      "Pull data out of forms and PDFs, or ask questions of your own documents and get answers with sources.",
+    tags: ["Azure OpenAI", "RAG", "2-4 weeks"],
     icon: CloudSolutionsIcon,
-    image: TeleMedixImage,
-    href: "/services/#azure-security",
-  },
-  {
-    title: "Deployment and DevOps",
-    description:
-      "Get your application running on Azure with a CI/CD pipeline your team can repeat.",
-    tags: ["GitHub Actions", "Docker", "App Service"],
-    icon: DevOpsIcon,
-    image: ScantronImage,
-    href: "/services/#azure-cloud",
+    image: AiDocumentImage,
+    href: "/services/#ai-documents",
   },
 ];
 

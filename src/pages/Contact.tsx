@@ -52,10 +52,10 @@ const FOCUS_RING =
   "rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 theme-green:focus-visible:ring-green-500";
 
 const INQUIRY_TYPES = [
-  { value: "Job Opportunity", icon: Briefcase },
   { value: "Freelance Project", icon: Laptop },
   { value: "Collaboration", icon: Handshake },
   { value: "Consultation", icon: Lightbulb },
+  { value: "Job Opportunity", icon: Briefcase },
   { value: "Other", icon: MessageCircle },
 ];
 const ACCENT_ICON =

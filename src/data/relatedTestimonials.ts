@@ -10,7 +10,6 @@ const SENTENCES = {
   anjaneyas: { id: 1, text: "The website is user-friendly, informative, and perfectly reflects the nature of our services." },
   dotnet: { id: 2, text: "I recommend Elanchezhiyan for his exceptional skills in .NET development." },
   scale: { id: 3, text: "Elanchezhiyan's ability to architect scalable solutions is remarkable." },
-  complexity: { id: 4, text: "His ability to turn complex requirements into elegant solutions in .NET was invaluable." },
   architecture: { id: 6, text: "His deep understanding of the .NET ecosystem, combined with strong architectural thinking, consistently drives the delivery of scalable, high-quality solutions." },
   mentoring: { id: 7, text: "His ability to guide the team, share knowledge, and approach challenges with a practical mindset made a significant difference in my professional growth." },
 };
@@ -22,7 +21,6 @@ const BY_OFFER: Partial<Record<OfferId, SentenceKey>> = {
   "code-review": "architecture",
   "legacy-modernisation": "dotnet",
   "api-integration": "scale",
-  "healthcare-integration": "complexity",
 };
 const BY_PROJECT: Record<string, SentenceKey> = {
   "anjaneyas-associates": "anjaneyas",

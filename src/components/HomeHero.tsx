@@ -77,20 +77,21 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
 
             <motion.h1
               variants={heroRise}
-              className="font-plex text-5xl font-bold leading-[1.02] tracking-tight text-gray-900 dark:text-white sm:text-6xl lg:text-7xl"
+              className="font-plex text-4xl font-bold leading-[1.08] tracking-tight text-balance text-gray-900 dark:text-white sm:text-5xl"
             >
               <span className="text-blue-700 dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300">
                 Team Lead
               </span>{" "}
-              who delivers software
+              and .NET developer, open to freelance work
             </motion.h1>
 
             <motion.p
               variants={heroRise}
               className="font-plex text-lg leading-relaxed text-gray-600 dark:text-gray-300 max-w-[44ch]"
             >
-              I plan the work, lead the team and stay hands-on in .NET and Azure, from
-              first requirement to release.
+              I plan the work, lead the team and stay hands-on in .NET and Azure. Through
+              CodeByElan I take on API, Azure and AI projects, with a written scope before
+              any code.
             </motion.p>
           </div>
 
@@ -120,7 +121,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
                   rel="noopener noreferrer"
                   onClick={trackBookCall}
                 >
-                  Book a 15-minute call
+                  Book a free 15-minute call
                 </a>
               </Button>
             </motion.div>
