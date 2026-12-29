@@ -10,6 +10,10 @@ import { followUps, openingSuggestions } from "@/utils/brainSuggestions";
 // Only these hosts become links, whatever a reply contains.
 const LINK = /(https:\/\/(?:www\.)?(?:codebyelan\.in|github\.com|linkedin\.com|[\w-]+\.medium\.com|topmate\.io|wa\.me)(?:\/[^\s)\]]*)?|info@codebyelan\.in)/g;
 
+// Booking addresses end in an account name and number, so they show as words.
+const linkLabel = (href: string) =>
+  href.startsWith("https://topmate.io/") ? "booking page" : href.replace(/^https:\/\/(www\.)?/, "");
+
 const withLinks = (text: string) =>
   text.split(LINK).map((part, i) => {
     if (i % 2 === 0) return part;
@@ -23,7 +27,7 @@ const withLinks = (text: string) =>
           rel="noopener noreferrer"
           className="font-semibold text-blue-700 underline underline-offset-2 [overflow-wrap:anywhere] dark:text-blue-300 theme-green:text-green-700 theme-green:dark:text-green-300"
         >
-          {href.replace(/^https:\/\/(www\.)?/, "")}
+          {linkLabel(href)}
         </a>
         {rest}
       </React.Fragment>
