@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { Layout } from "./components/Layout";
-import { Home, About, Blog, CaseStudy, Contact, NotFound, Projects, Services, Testimonials, caseStudyPaths } from "./pages/lazyPages";
+import { Home, About, Article, Blog, CaseStudy, Contact, NotFound, Projects, Services, Testimonials, articlePaths, caseStudyPaths } from "./pages/lazyPages";
 import { JsonLd } from "./components/JsonLd";
 import { Preloader } from "./components/Preloader";
 import React, { Suspense, lazy, useEffect, useState } from "react";
@@ -90,6 +90,9 @@ const App = () => {
                   <Route key={path} path={path} element={<CaseStudy />} />
                 ))}
                 <Route path="/blog" element={<Blog />} />
+                {articlePaths.map((path) => (
+                  <Route key={path} path={path} element={<Article />} />
+                ))}
                 <Route path="/services" element={<Services />} />
                 <Route path="/testimonials" element={<Testimonials />} />
                 <Route path="/contact" element={<Contact />} />

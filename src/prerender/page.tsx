@@ -5,12 +5,14 @@ import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import { MotionConfig } from "@/lib/motion";
 import { JsonLd } from "@/components/JsonLd";
 import About from "@/pages/About";
+import Article from "@/pages/Article";
 import Blog from "@/pages/Blog";
 import CaseStudy from "@/pages/CaseStudy";
 import Contact from "@/pages/Contact";
 import Projects from "@/pages/Projects";
 import Services from "@/pages/Services";
 import Testimonials from "@/pages/Testimonials";
+import { articles } from "@/data/articles";
 import { caseStudies } from "@/data/caseStudies";
 
 const pages: Record<string, ComponentType> = {
@@ -20,12 +22,18 @@ const pages: Record<string, ComponentType> = {
   "/blog": Blog,
   "/testimonials": Testimonials,
   "/contact": Contact,
+  ...Object.fromEntries(articles.map(({ slug }) => [`/blog/${slug}`, Article])),
   ...Object.fromEntries(caseStudies.map(({ slug }) => [`/projects/${slug}`, CaseStudy])),
 };
 
 /** Title and description of the case study pages, for scripts/prerender.mjs. */
 export const caseStudyRoutes = Object.fromEntries(
   caseStudies.map(({ slug, seo }) => [`/projects/${slug}`, seo]),
+);
+
+/** Title and description of the article pages, for scripts/prerender.mjs. */
+export const articleRoutes = Object.fromEntries(
+  articles.map(({ slug, title, summary }) => [`/blog/${slug}`, { title: `${title} | Elanchezhiyan P`, description: summary }]),
 );
 
 /**

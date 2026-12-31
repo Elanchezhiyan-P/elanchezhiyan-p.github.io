@@ -18,6 +18,7 @@ const breadcrumbMap: Record<string, string> = {
   "/projects/ai-document-chatbot": "AI Document Chatbot case study",
   "/services": "Services",
   "/blog": "Blog",
+  "/blog/app-service-access-restrictions": "Deploying to a restricted App Service",
   "/testimonials": "Testimonials",
   "/contact": "Contact",
 };
@@ -51,7 +52,7 @@ export const JsonLd = () => {
     sameAs: [
       "https://github.com/Elanchezhiyan-P",
       "https://linkedin.com/in/Elanchezhiyan-P",
-      "https://medium.com/@elanchezhiyan",
+      "https://medium.com/@elanchezhiyan-p",
     ],
     knowsAbout: [
       ".NET Core",

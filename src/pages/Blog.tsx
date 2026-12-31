@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import { Calendar, ExternalLink, Clock, Search, X } from "lucide-react";
 import {
   getCachedBlogData,
@@ -11,6 +12,37 @@ import {
 } from "@/utils/blogService";
 import { trackBlogClick } from "@/utils/analytics";
 import { OfferCTA } from "@/components/OfferCTA";
+import { articles, readTime } from "@/data/articles";
+
+const SITE_SOURCE = "This site";
+
+/** Articles written here. They need no request, so they show at once. */
+const siteArticles: BlogPost[] = articles.map((article, index) => ({
+  // Negative, so they never clash with the Medium ids.
+  id: -(index + 1),
+  title: article.title,
+  excerpt: article.summary,
+  date: article.date,
+  readTime: readTime(article),
+  author: "Elanchezhiyan P",
+  tags: article.tags,
+  image: article.image,
+  isLatest: false,
+  source: SITE_SOURCE,
+  url: `/blog/${article.slug}/`,
+  views: "",
+}));
+
+/** A link to an article: same tab for this site, a new one for Medium. */
+const PostLink = React.forwardRef<HTMLAnchorElement, React.AnchorHTMLAttributes<HTMLAnchorElement> & { post: BlogPost }>(
+  ({ post, ...props }, ref) =>
+    post.source === SITE_SOURCE ? (
+      <Link ref={ref} to={post.url} {...props} />
+    ) : (
+      <a ref={ref} href={post.url} target="_blank" rel="noopener noreferrer" {...props} />
+    ),
+);
+PostLink.displayName = "PostLink";
 
 const Blog: React.FC = () => {
   const [hoveredPost, setHoveredPost] = useState<number | null>(null);
@@ -69,18 +101,26 @@ const Blog: React.FC = () => {
     }
   };
 
-  const latestPost = blogPosts.find((post) => post.isLatest);
+  // An article imported into Medium comes back through the feed, so keep only the copy written here.
+  const sameTitle = (title: string) => title.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const siteTitles = new Set(siteArticles.map((post) => sameTitle(post.title)));
+  const mediumPosts = blogPosts.filter((post) => !siteTitles.has(sameTitle(post.title)));
+
+  const allPosts = [...siteArticles, ...mediumPosts].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+  const latestPost = allPosts[0];
 
   const query = search.trim().toLowerCase();
   // The latest article has its own section, so the full list leaves it out; a search covers every article.
   const searchedPosts = query
-    ? blogPosts.filter(
+    ? allPosts.filter(
         (post) =>
           [post.title, post.excerpt, ...post.tags].some((field) =>
             field.toLowerCase().includes(query)
           )
       )
-    : blogPosts.filter((post) => !post.isLatest);
+    : allPosts.slice(1);
 
   // Shared by the loading and loaded views, so the heading never waits for Medium.
   const pageHead = (
@@ -119,25 +159,6 @@ const Blog: React.FC = () => {
     </section>
   );
 
-  // Show loading state only if no cache and still loading
-  if (isLoading && blogPosts.length === 0) {
-    return (
-      <>
-        {pageHead}
-        <div className="pt-14 md:pt-20 pb-10">
-          <div className="max-w-6xl mx-auto px-2 sm:px-6 lg:px-8">
-            {pageHeader}
-            {/* Full height keeps the footer off screen, so it does not jump when posts arrive. */}
-            <div className="min-h-screen text-center py-20">
-              <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 theme-green:border-green-600"></div>
-              <p className="mt-4 text-gray-600 dark:text-gray-400">Loading blog posts...</p>
-            </div>
-          </div>
-        </div>
-      </>
-    );
-  }
-
   return (
     <>
       {pageHead}
@@ -151,7 +172,7 @@ const Blog: React.FC = () => {
             <Card className="text-center">
               <CardContent className="p-3 md:p-4">
                 <div className="text-xl md:text-2xl font-bold text-blue-600 mb-1">
-                  {blogPosts.length}+
+                  {allPosts.length}+
                 </div>
                 <p className="text-xs md:text-sm text-muted-foreground">
                   Articles Published
@@ -181,10 +202,10 @@ const Blog: React.FC = () => {
             <Card className="text-center">
               <CardContent className="p-3 md:p-4">
                 <div className="text-xl md:text-2xl font-bold text-orange-600 mb-1">
-                  1
+                  2
                 </div>
                 <p className="text-xs md:text-sm text-muted-foreground">
-                  Platform
+                  Platforms
                 </p>
               </CardContent>
             </Card>
@@ -249,18 +270,16 @@ const Blog: React.FC = () => {
                       className="relative inline-flex items-center gap-2 px-4 py-2 md:px-5 md:py-2.5 rounded-lg text-white font-semibold shadow-md bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-400 transition duration-200 text-sm md:text-base"
                       asChild
                     >
-                      <a
-                        href={latestPost.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      <PostLink post={latestPost}>
                         <ExternalLink className="h-4 w-4" />
                         Read Article
-                      </a>
+                      </PostLink>
                     </Button>
-                    <span className="text-xs md:text-sm text-muted-foreground">
-                      {latestPost.views} views
-                    </span>
+                    {latestPost.views && (
+                      <span className="text-xs md:text-sm text-muted-foreground">
+                        {latestPost.views} views
+                      </span>
+                    )}
                   </div>
                   <OfferCTA title={latestPost.title} tags={latestPost.tags} />
                 </CardContent>
@@ -295,7 +314,14 @@ const Blog: React.FC = () => {
               </button>
             )}
           </div>
-          {searchedPosts.length === 0 && (
+          {isLoading && blogPosts.length === 0 && (
+            // Full height keeps the footer off screen, so it does not jump when posts arrive.
+            <div className="min-h-screen text-center py-12">
+              <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 theme-green:border-green-600"></div>
+              <p className="mt-4 text-gray-600 dark:text-gray-400">Loading Medium articles...</p>
+            </div>
+          )}
+          {query && searchedPosts.length === 0 && (
             <div className="text-center py-12 text-gray-500 dark:text-gray-400">
               No articles match "{search}". Try a different keyword.
             </div>
@@ -330,9 +356,11 @@ const Blog: React.FC = () => {
                       <Badge className={getSourceBadgeColor(post.source)}>
                         {post.source}
                       </Badge>
-                      <span className="text-xs text-muted-foreground">
-                        {post.views} views
-                      </span>
+                      {post.views && (
+                        <span className="text-xs text-muted-foreground">
+                          {post.views} views
+                        </span>
+                      )}
                     </div>
                     <h3 className="font-bold mb-2 md:mb-3 group-hover:text-blue-600 theme-green:group-hover:text-green-700 transition-colors line-clamp-2 text-base md:text-lg">
                       {post.title}
@@ -363,14 +391,10 @@ const Blog: React.FC = () => {
                       className="bg-blue-600 theme-green:bg-green-700 hover:bg-blue-700 theme-green:hover:bg-green-800 text-white px-4 py-2 md:px-5 md:py-2 rounded-md font-semibold shadow-sm transition duration-200 inline-flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 theme-green:focus:ring-green-500 text-sm md:text-base"
                       asChild
                     >
-                      <a
-                        href={post.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      <PostLink post={post}>
                         Read Article
                         <ExternalLink className="h-4 w-4" />
-                      </a>
+                      </PostLink>
                     </Button>
                     <OfferCTA title={post.title} tags={post.tags} />
                   </CardContent>

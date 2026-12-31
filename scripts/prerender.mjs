@@ -65,9 +65,9 @@ const vite = await createServer({
 });
 const { renderHomeShell } = await vite.ssrLoadModule("/src/prerender/hero.tsx");
 const homeShell = withBuiltAssets(renderHomeShell(), "/");
-const { renderPageShell, renderJsonLd, caseStudyRoutes } = await vite.ssrLoadModule("/src/prerender/page.tsx");
+const { renderPageShell, renderJsonLd, caseStudyRoutes, articleRoutes } = await vite.ssrLoadModule("/src/prerender/page.tsx");
 // Case study titles live with their content, in src/data/caseStudies.ts.
-Object.assign(routes, caseStudyRoutes);
+Object.assign(routes, caseStudyRoutes, articleRoutes);
 const shells = {};
 const jsonLd = {};
 for (const path of Object.keys(routes)) {
@@ -84,7 +84,7 @@ const preloadFont = (file) =>
 // downloads together with the app instead of after it.
 const pageFiles = { "/": "Index", "/about": "About", "/projects": "Projects", "/services": "Services", "/blog": "Blog", "/testimonials": "Testimonials", "/contact": "Contact" };
 const pagePreloads = (path) => {
-  const name = pageFiles[path] ?? (caseStudyRoutes[path] && "CaseStudy");
+  const name = pageFiles[path] ?? (caseStudyRoutes[path] ? "CaseStudy" : articleRoutes[path] && "Article");
   if (!name) return [];
   const loaded = new Set(["index.html", ...manifest["index.html"].imports]);
   const files = [];
@@ -102,7 +102,7 @@ const interAndPlex = [...interOnly, preloadFont("ibm-plex-sans-600")];
 const fontPreloads = {
   "/testimonials": interAndPlex,
   "/contact": interAndPlex,
-  ...Object.fromEntries(Object.keys(caseStudyRoutes).map((path) => [path, interAndPlex])),
+  ...Object.fromEntries(Object.keys({ ...caseStudyRoutes, ...articleRoutes }).map((path) => [path, interAndPlex])),
 };
 const extraHints = {
   "/blog": [
@@ -133,8 +133,8 @@ const render = (path, { title, description }, { noindex = false } = {}) => {
       /<meta property="og:url"[^>]*>/,
       `<meta property="og:url" content="${url}" />`,
     );
-  // Case studies have their own link preview, in public/previews/<slug>.png.
-  if (caseStudyRoutes[path]) {
+  // Case studies and articles have their own link preview, in public/previews/<slug>.png.
+  if (caseStudyRoutes[path] || articleRoutes[path]) {
     const image = `${base}/previews/${path.split("/").pop()}.png`;
     html = html.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*/g, (_, start) => start + image);
   }
