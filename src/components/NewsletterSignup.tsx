@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { Mail, CheckCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import emailjs from "emailjs-com";
+
+// The Kit form that collects subscribers.
+const KIT_FORM_URL = "https://app.kit.com/forms/10410406/subscriptions";
 
 interface NewsletterSignupProps {
   variant?: "footer" | "inline";
@@ -19,28 +21,29 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
 
     setStatus("loading");
 
-    const serviceID = "elan_serviceId";
-    const templateID = "template_contactus";
-    const userID = "FYZYdf1_r-enWrKCY";
+    try {
+      const body = new FormData();
+      body.append("email_address", email);
+      const response = await fetch(KIT_FORM_URL, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body,
+      });
+      const result = await response.json();
 
-    const templateParams = {
-      from_name: "Newsletter Subscriber",
-      from_email: email,
-      subject: "New Newsletter Subscription",
-      message: `New newsletter subscription from: ${email}`,
-    };
-
-    emailjs.send(serviceID, templateID, templateParams, userID).then(
-      () => {
-        setStatus("success");
-        setEmail("");
-        setTimeout(() => setStatus("idle"), 5000);
-      },
-      () => {
-        setStatus("error");
-        setTimeout(() => setStatus("idle"), 3000);
+      // Kit asks some visitors to prove they are human on its own page.
+      if (result.status === "quarantined" && result.url) {
+        window.location.assign(result.url);
+        return;
       }
-    );
+      if (result.status !== "success") throw new Error("Subscription failed");
+
+      setStatus("success");
+      setEmail("");
+    } catch {
+      setStatus("error");
+      setTimeout(() => setStatus("idle"), 3000);
+    }
   };
 
   if (variant === "inline") {
@@ -63,7 +66,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
         {status === "success" ? (
           <div className="flex items-center gap-2 text-green-600 dark:text-green-400 py-2">
             <CheckCircle className="w-5 h-5" />
-            <span className="text-sm font-medium">Subscribed! Thank you.</span>
+            <span className="text-sm font-medium">Check your email to confirm your subscription.</span>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex gap-2">
@@ -107,7 +110,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
       {status === "success" ? (
         <div className="flex items-center gap-2 text-green-400 py-1">
           <CheckCircle className="w-4 h-4" />
-          <span className="text-xs">Subscribed!</span>
+          <span className="text-xs">Check your email to confirm.</span>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-2">
